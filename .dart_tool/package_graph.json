@@ -10,6 +10,7 @@
         "flutter",
         "flutter_carousel_widget",
         "flutter_dot_loader",
+        "flutter_spinkit",
         "flutter_web_plugins",
         "intl",
         "line_icons",
@@ -22,6 +23,9 @@
         "sqflite_common_ffi",
         "sqflite_common_ffi_web",
         "stacked_card_carousel",
+        "three_js",
+        "three_js_geometry",
+        "three_js_text",
         "url_launcher",
         "video_player",
         "web"
@@ -86,6 +90,54 @@
         "flutter",
         "line_icons",
         "vector_math"
+      ]
+    },
+    {
+      "name": "three_js_text",
+      "version": "0.3.0",
+      "dependencies": [
+        "flutter",
+        "opentype_dart",
+        "three_js_core",
+        "three_js_core_loaders",
+        "three_js_curves",
+        "three_js_math",
+        "xml"
+      ]
+    },
+    {
+      "name": "three_js_geometry",
+      "version": "0.3.0",
+      "dependencies": [
+        "flutter",
+        "three_js_core",
+        "three_js_curves",
+        "three_js_math"
+      ]
+    },
+    {
+      "name": "three_js",
+      "version": "0.3.0",
+      "dependencies": [
+        "flutter",
+        "three_js_advanced_loaders",
+        "three_js_angle_renderer",
+        "three_js_animations",
+        "three_js_controls",
+        "three_js_core",
+        "three_js_core_loaders",
+        "three_js_curves",
+        "three_js_geometry",
+        "three_js_math",
+        "three_js_simple_loaders",
+        "three_js_text"
+      ]
+    },
+    {
+      "name": "flutter_spinkit",
+      "version": "5.2.2",
+      "dependencies": [
+        "flutter"
       ]
     },
     {
@@ -224,6 +276,7 @@
       "dependencies": [
         "characters",
         "collection",
+        "listen",
         "material_color_utilities",
         "meta",
         "sky_engine",
@@ -301,7 +354,7 @@
     },
     {
       "name": "test_api",
-      "version": "0.7.12",
+      "version": "0.7.14",
       "dependencies": [
         "async",
         "boolean_selector",
@@ -312,6 +365,120 @@
         "stream_channel",
         "string_scanner",
         "term_glyph"
+      ]
+    },
+    {
+      "name": "xml",
+      "version": "6.6.1",
+      "dependencies": [
+        "collection",
+        "meta",
+        "petitparser"
+      ]
+    },
+    {
+      "name": "three_js_core_loaders",
+      "version": "0.3.0",
+      "dependencies": [
+        "flutter",
+        "http",
+        "image",
+        "three_js_core",
+        "three_js_math",
+        "web"
+      ]
+    },
+    {
+      "name": "three_js_curves",
+      "version": "0.3.0",
+      "dependencies": [
+        "flutter",
+        "three_js_math"
+      ]
+    },
+    {
+      "name": "three_js_math",
+      "version": "0.3.0",
+      "dependencies": [
+        "flutter",
+        "uuid"
+      ]
+    },
+    {
+      "name": "three_js_core",
+      "version": "0.3.0",
+      "dependencies": [
+        "flutter",
+        "logger",
+        "three_js_math",
+        "web"
+      ]
+    },
+    {
+      "name": "opentype_dart",
+      "version": "0.0.1",
+      "dependencies": [
+        "flutter"
+      ]
+    },
+    {
+      "name": "three_js_simple_loaders",
+      "version": "0.3.0",
+      "dependencies": [
+        "flutter",
+        "three_js_core",
+        "three_js_core_loaders",
+        "three_js_math"
+      ]
+    },
+    {
+      "name": "three_js_controls",
+      "version": "0.3.0",
+      "dependencies": [
+        "flutter",
+        "three_js_core",
+        "three_js_core_loaders",
+        "three_js_curves",
+        "three_js_geometry",
+        "three_js_math",
+        "three_js_sensors"
+      ]
+    },
+    {
+      "name": "three_js_animations",
+      "version": "0.3.0",
+      "dependencies": [
+        "flutter",
+        "three_js_core",
+        "three_js_math"
+      ]
+    },
+    {
+      "name": "three_js_advanced_loaders",
+      "version": "0.3.0",
+      "dependencies": [
+        "archive",
+        "flutter",
+        "three_js_animations",
+        "three_js_controls",
+        "three_js_core",
+        "three_js_core_loaders",
+        "three_js_curves",
+        "three_js_geometry",
+        "three_js_math",
+        "xml"
+      ]
+    },
+    {
+      "name": "three_js_angle_renderer",
+      "version": "0.0.1",
+      "dependencies": [
+        "flutter",
+        "flutter_angle",
+        "logger",
+        "three_js_core",
+        "three_js_math",
+        "web"
       ]
     },
     {
@@ -634,6 +801,13 @@
       ]
     },
     {
+      "name": "listen",
+      "version": "1.0.1",
+      "dependencies": [
+        "meta"
+      ]
+    },
+    {
       "name": "characters",
       "version": "1.4.1",
       "dependencies": []
@@ -693,6 +867,64 @@
       "dependencies": [
         "source_span",
         "string_scanner"
+      ]
+    },
+    {
+      "name": "petitparser",
+      "version": "7.2.0",
+      "dependencies": [
+        "collection",
+        "meta"
+      ]
+    },
+    {
+      "name": "image",
+      "version": "4.13.1",
+      "dependencies": [
+        "archive"
+      ]
+    },
+    {
+      "name": "uuid",
+      "version": "4.6.0",
+      "dependencies": [
+        "crypto",
+        "fixnum"
+      ]
+    },
+    {
+      "name": "logger",
+      "version": "2.8.0",
+      "dependencies": [
+        "clock",
+        "meta"
+      ]
+    },
+    {
+      "name": "three_js_sensors",
+      "version": "0.2.0",
+      "dependencies": [
+        "flutter",
+        "flutter_web_plugins"
+      ]
+    },
+    {
+      "name": "archive",
+      "version": "4.7.1",
+      "dependencies": [
+        "path",
+        "posix"
+      ]
+    },
+    {
+      "name": "flutter_angle",
+      "version": "0.4.2",
+      "dependencies": [
+        "dylib",
+        "ffi",
+        "flutter",
+        "logger",
+        "web"
       ]
     },
     {
@@ -851,6 +1083,29 @@
       "name": "vm_service",
       "version": "15.4.0",
       "dependencies": []
+    },
+    {
+      "name": "fixnum",
+      "version": "1.1.1",
+      "dependencies": []
+    },
+    {
+      "name": "posix",
+      "version": "6.5.4",
+      "dependencies": [
+        "ffi",
+        "meta",
+        "path"
+      ]
+    },
+    {
+      "name": "dylib",
+      "version": "0.3.3",
+      "dependencies": [
+        "meta",
+        "path",
+        "platform"
+      ]
     },
     {
       "name": "logging",

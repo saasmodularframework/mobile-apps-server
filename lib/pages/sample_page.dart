@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:retro_desktop_ui/retro_desktop_ui.dart';
 
+import '../data/applications.dart';
 import '../models/product.dart';
 import '../routes.dart';
 import '../services/db_service.dart';
@@ -10,7 +11,9 @@ import '../widgets/async_body.dart';
 import '../widgets/breadcrumb.dart';
 import '../widgets/db_image.dart';
 import '../widgets/db_video.dart';
+import '../widgets/geometry_3d.dart';
 import '../widgets/gif_stack_carousel.dart';
+import '../widgets/observe_action.dart';
 import '../widgets/page_shell.dart';
 import 'not_found_page.dart';
 
@@ -102,16 +105,26 @@ class _SamplePageState extends State<SamplePage> {
                 GifStackCarousel(slug: p.slug),
                 const SizedBox(height: 12),
                 RetroDesktopTabBar(
-                  tabs: const ['Overview', 'Video', 'Database'],
+                  tabs: const ['Overview', 'Video', 'Database', 'Applications'],
                   selectedIndex: _tab,
                   onChanged: (index) => setState(() => _tab = index),
                   child: Padding(
                     padding: const EdgeInsets.all(10),
-                    child: switch (_tab) {
-                      0 => _overview(p),
-                      1 => d.videos.isEmpty ? txt('No MP4 stored for this page.') : DbVideo(media: d.videos.first),
-                      _ => _database(p, d),
-                    },
+
+                    child: IndexedStack(
+                      index: _tab,
+                      sizing: StackFit.passthrough,
+                      alignment: Alignment.topLeft,
+                      children: [
+                        for (final (i, tab) in [
+                          _overview(p),
+                          d.videos.isEmpty ? txt('No MP4 stored for this page.') : DbVideo(media: d.videos.first),
+                          _database(p, d),
+                          _applications(p),
+                        ].indexed)
+                          Offstage(offstage: i != _tab, child: tab),
+                      ],
+                    ),
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -141,6 +154,34 @@ class _SamplePageState extends State<SamplePage> {
               Padding(padding: const EdgeInsets.only(bottom: 10), child: txt(para, height: 1.55)),
           ],
         ),
+      );
+
+  Widget _applications(Product p) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AppFrame(padding: const EdgeInsets.all(6), child: GeometryStage(label: p.title, height: 220)),
+          const SizedBox(height: 12),
+          RetroDesktopCard(
+            title: isUtilityProduct(p.slug) ? 'Utility pages' : 'Applications',
+            child: RetroDesktopWell(
+              child: RetroDesktopList(
+                children: [
+                  for (final a in applicationsFor(p.slug))
+                    AppTap(
+                      onTap: () => navigate(context, Routes.application(p.slug, a.slug)),
+                      child: RetroDesktopListTile(
+                        title: a.name,
+                        subtitle: a.blurb,
+                        leading: const Icon(RetroDesktopGlyphs.fileText),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          const Align(alignment: Alignment.centerLeft, child: ObserveButton()),
+        ],
       );
 
   Widget _database(Product p, _Data d) => Column(

@@ -7,7 +7,9 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart' show databaseFactoryFfi, sq
 import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
 
 import 'app_state.dart';
+import 'data/applications.dart';
 import 'pages/about_saas_products.dart';
+import 'pages/application_page.dart';
 import 'pages/doc_pages.dart';
 import 'data/instances.dart';
 import 'pages/home_page.dart';
@@ -81,9 +83,18 @@ Route<void> _onGenerateRoute(RouteSettings settings) {
     title = '${section.label} \u00B7 ${instanceSlug(number)}';
     page = InstancePage(key: ValueKey(path), section: section, number: number);
   } else if (path.startsWith('/p/') && path.length > 3) {
-    final slug = path.substring(3);
-    title = slug.toUpperCase();
-    page = SamplePage(key: ValueKey(slug), slug: slug);
+    final parts = path.substring(3).split('/');
+    final slug = parts.first;
+    if (parts.length == 2 && applicationFor(slug, parts[1]) != null) {
+      title = '${applicationFor(slug, parts[1])!.name} \u00B7 ${slug.toUpperCase()}';
+      page = ApplicationPage(key: ValueKey(path), slug: slug, appSlug: parts[1]);
+    } else if (parts.length == 1) {
+      title = slug.toUpperCase();
+      page = SamplePage(key: ValueKey(slug), slug: slug);
+    } else {
+      title = '404';
+      page = const NotFoundPage();
+    }
   } else {
     title = '404';
     page = const NotFoundPage();
