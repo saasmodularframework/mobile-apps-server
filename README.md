@@ -5,11 +5,37 @@ An "About SaaS Products" site built on the structure of the server application
 It is the Flutter counterpart of `about_saas_products_en.html`: the same fourteen products, version and copyright
 lines and platform tags (REACT, FLUTTER, ANDROID, SWIFTUI, DOTNET, IOS, SERVER, SERVERLESS), plus twenty-six more sample modules.
 
+## Applications pages
+
+Every product page (`/p/<slug>`) has a fourth tab, **Applications**, next to Overview, Video and Database. The four tabs
+live in an `IndexedStack`, so each keeps its state while hidden. The Applications tab lists the product's pages:
+
+* Regular products: Java, React, iOS, Flutter, Node.js, Augmented Reality, Webserver, Virtual Reality, Blazor Application and Application Extensions.
+* `serverside-utility`: UTILITY SPECIFICATION, UTILITY SCHEME, UTILITY CHANGELOG, UTILITY COMPONENTS, UTILITY APPLICATION CASES.
+
+Each entry is its own route, `/p/<product-slug>/<application-slug>` (for example `/p/sticky-timetable/java-application`),
+and all of them are in the generated sitemap. Each page shows a `TetrahedronGeometry` (`three_js_geometry`) with the
+application name as `TextGeometry` (`three_js_text`, font `assets/fonts/LiberationSans-Bold.ttf`), and an **OBSERVE**
+action that redirects to `https://github.com/saasmodularframework/saas-server`.
+
+## Sitemap
+
+```
+dart run tool/make_sitemap.dart                 # writes web/sitemap.xml
+dart run tool/make_sitemap.dart --lastmod       # adds today's date to every URL
+dart run tool/make_sitemap.dart --base-url URL  # different host
+dart run tool/make_sitemap.dart --check         # exit code 1 if web/sitemap.xml is stale (for CI)
+```
+
+It covers the home, about, library, services and case study lists, the nine document pages, every product page,
+every product application page and all service / case study instances.
+
 ## Project Structure
 
 ```
 saas-products/
 ├── assets/
+│   ├── fonts/             # LiberationSans-Bold.ttf, typeface for TextGeometry (three_js_text)
 │   ├── gifs/              # 01.gif ... 14.gif, stored once in SQLite and shared by all pages
 │   ├── images/            # 01.jpg ... 14.jpg, hero pictures and main page JPG carousel
 │   └── videos/            # reel.mp4, it-office.mp4
@@ -25,12 +51,14 @@ saas-products/
 │   │   │   ├── microservices_peculiarities_doc.dart # Per-language cards with documentation links
 │   │   │   ├── terms_of_use_doc.dart              # Developer agreement text
 │   │   │   └── third_party_ads_doc.dart           # Third-party advertising statement
+│   │   ├── applications.dart   # Per-product application list (10 entries; 5 UTILITY pages for serverside-utility), Observe URL
 │   │   ├── instances.dart      # Services / Case Studies sections, 40 instance pages each
 │   │   └── products_seed.dart  # 40 seed products, tags and generated body text
 │   ├── models/
 │   │   ├── doc_block.dart      # Span and DocBlock model: heading, paragraph, bullets, table, code, cards, accordion
 │   │   └── product.dart        # Product, MediaRef and DbStats models
 │   ├── pages/
+│   │   ├── application_page.dart           # /p/<product>/<application>: TetrahedronGeometry + TextGeometry stage, Observe button
 │   │   ├── about_saas_products.dart        # Product rows with sample module list
 │   │   ├── browser_files_page.dart         # /browser-files
 │   │   ├── coding_fragments_page.dart      # /coding-fragments
@@ -44,7 +72,7 @@ saas-products/
 │   │   ├── library_page.dart               # Archive: database contents, palette and window style settings
 │   │   ├── microservices_peculiarities_page.dart # /microservices-peculiarities
 │   │   ├── not_found_page.dart             # 404 page
-│   │   ├── sample_page.dart                # /p/<slug> with Overview, Video and editable Database tabs
+│   │   ├── sample_page.dart                # /p/<slug> with Overview, Video, Database and Applications tabs (IndexedStack)
 │   │   ├── section_page.dart               # Services and Case Studies lists
 │   │   ├── terms_of_use_page.dart          # /terms-of-use
 │   │   └── third_party_ads_page.dart       # /third-party-ads
@@ -65,13 +93,16 @@ saas-products/
 │   │   ├── db_image.dart           # Image read from SQLite with in-memory cache
 │   │   ├── db_video.dart           # MP4 player fed from SQLite
 │   │   ├── doc_view.dart           # Renderer for doc blocks: text, links, tables, code with copy, cards, accordions
+│   │   ├── geometry_3d.dart        # GeometryStage: rotating TetrahedronGeometry + extruded TextGeometry (three_js / three_js_geometry / three_js_text)
+│   │   ├── observe_action.dart     # Volumetric OBSERVE action with notification badge, redirets to https://github.com/saasmodularframework/saas-server
 │   │   ├── footer.dart             # Site and document links, copyright
 │   │   ├── gif_stack_carousel.dart # Left-aligned stacked GIF card carousel, changes every 4 s
 │   │   ├── jpg_carousel.dart       # Main page JPG carousel
 │   │   └── page_shell.dart         # Shared page frame: app bar, breadcrumb, switcher, footer
 │   ├── app_state.dart          # Palette, light / dark and window style notifiers
 │   ├── main.dart               # App entry point, SQLite factory setup, route generation
-│   └── routes.dart             # Route constants, navigation helper, sitemap generator
+│   ├── route_paths.dart        # Dart route constants, all route paths, sitemap XML builder
+│   └── routes.dart             # Re-exports route_paths.dart, adds the navigation helper
 ├── web/
 │   ├── index.html              # Web host template
 │   ├── sitemap.xml             # All routes, generated
@@ -124,6 +155,7 @@ Flutter 3.47+ / Dart 3.13+ is required by retro_desktop_ui.
 * Pages use `WidgetsApp` (supported by retro_desktop_ui) so no Material dependency is needed; pages change in place, as the look prescribes.
 * The breadcrumb is drawn with `RetroDesktopButton.text` links instead of `flutter_breadcrumb`, whose `InkWell` needs a Material ancestor.
 * The 6 MB `saas-subsections.gif` of the old project is not included; `it-office.mp4` is kept and stored in the database.
+
 
 
 

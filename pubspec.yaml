@@ -25,6 +25,10 @@ dependencies:
   web: ^1.0.0
   url_launcher: ^6.3.2
   flutter_dot_loader: ^1.1.0
+  flutter_spinkit: ^5.2.2
+  three_js: ^0.3.0
+  three_js_geometry: ^0.3.0
+  three_js_text: ^0.3.0
   navigation_panel: ^1.0.1
   rounded_expansion_tile: ^0.0.13
   line_icons: ^2.0.3
@@ -43,4 +47,5 @@ flutter:
     - assets/gifs/
     - assets/images/
     - assets/videos/
+    - assets/fonts/
 
