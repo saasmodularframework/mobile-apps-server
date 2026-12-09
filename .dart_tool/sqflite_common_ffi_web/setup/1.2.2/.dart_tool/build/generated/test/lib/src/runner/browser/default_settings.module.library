@@ -1,1 +1,0 @@
-{"isEntrypoint":false,"deps":["test_api|lib/backend.dart","test|lib/src/runner/executable_settings.dart"],"parts":[],"conditionalDeps":[],"sdkDeps":["collection"],"hasMain":false}

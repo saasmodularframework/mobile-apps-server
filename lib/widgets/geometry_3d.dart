@@ -9,10 +9,6 @@ import 'package:three_js/three_js.dart' as three;
 import 'package:three_js_geometry/three_js_geometry.dart';
 import 'package:three_js_text/three_js_text.dart';
 
-/// Draws a Rubik-style mosaic as a PNG: 6x6 blocks of 3x3 small squares
-/// (18x18 squares), separated by dark grooves.
-///
-/// [kind] 0 = colour, 1 = metalness, 2 = roughness, 3 = bump (height).
 Future<Uint8List> _rubikPng(int kind, {int grid = 18, int cell = 32}) async {
   const metals = [0xFF14305E, 0xFF14502F, 0xFF3E1F5C, 0xFF8C5A2B];
   const mattes = [0xFFD9C9A8, 0xFFA67C52];
