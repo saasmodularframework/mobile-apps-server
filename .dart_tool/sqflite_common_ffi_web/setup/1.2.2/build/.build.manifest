@@ -13,8 +13,6 @@ packages/dwds/data/README.md
 packages/dwds/shared/README.md
 packages/lints/core.yaml
 packages/lints/recommended.yaml
-packages/node_preamble/preamble.js
-packages/node_preamble/preamble.min.js
 packages/platform/fix_data.yaml
 packages/sqflite_common_ffi_web/setup.dart
 packages/sqflite_common_ffi_web/sqflite_ffi_web.dart

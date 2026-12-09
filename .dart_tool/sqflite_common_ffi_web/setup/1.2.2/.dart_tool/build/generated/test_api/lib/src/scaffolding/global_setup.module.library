@@ -1,0 +1,1 @@
+{"isEntrypoint":false,"deps":["stream_channel|lib/stream_channel.dart","test_api|lib/src/backend/invoker.dart","test_api|lib/src/backend/remote_exception.dart"],"parts":[],"conditionalDeps":[],"sdkDeps":["async"],"hasMain":false}

@@ -1,4 +1,4 @@
-// Pure Dart (no Flutter imports) so `dart run tool/make_sitemap.dart` can use it.
+
 import 'data/applications.dart';
 import 'data/instances.dart';
 import 'data/products_seed.dart';
@@ -39,7 +39,6 @@ class Routes {
   static String instance(Section s, int number) => '${s.path}/${instanceSlug(number)}';
 }
 
-/// Every route of the site, in sitemap order.
 List<String> allRoutePaths() => [
       Routes.home,
       Routes.about,

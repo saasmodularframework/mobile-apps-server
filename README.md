@@ -18,6 +18,23 @@ and all of them are in the generated sitemap. Each page shows a `TetrahedronGeom
 application name as `TextGeometry` (`three_js_text`, font `assets/fonts/LiberationSans-Bold.ttf`), and an **OBSERVE**
 action that redirects to `https://github.com/saasmodularframework/saas-server`.
 
+## Compliance forms
+
+Four forms share one page layout, one set of field widgets and one validation module:
+
+| Route | Form | Purpose |
+|-------|------|---------|
+| `/inquiry-form` | `inquiry_form` | product, licensing and support questions |
+| `/concern-form` | `concern_form` | compliance, security and ethics reports (anonymous option) |
+| `/opt-out-form` | `opt_out_form` | opt-outs, consent withdrawal, erasure (GDPR, CCPA/CPRA) |
+| `/gdpr-feedback` | `gdpr_feedback` | feedback on privacy notices, consent and rights handling |
+
+* `lib/forms/form_models.dart`, `validation.dart`, `form_specs.dart` are pure Dart: field kinds, rules, the four specs.
+* `lib/forms/form_widgets.dart` and `compliance_page.dart` render any spec, with focus handling, live-region errors and a receipt.
+* Submissions are stored in the `submissions` table of the local SQLite database and answered with a reference such as `INQ-20261209-0K3F2`. Set `kComplianceEmail` in `lib/forms/compliance_config.dart` to also offer "Send by email".
+* Direct links and reloads work through the `/*  /index.html  200` rule in `web/_redirects`.
+* `test/forms_validation_test.dart` covers the validation rules.
+
 ## Sitemap
 
 ```
@@ -35,6 +52,7 @@ every product application page and all service / case study instances.
 ```
 saas-products/
 ├── assets/
+│   ├── brand/             # favicon.png, shown inside every square of the loading spinner
 │   ├── fonts/             # LiberationSans-Bold.ttf, typeface for TextGeometry (three_js_text)
 │   ├── gifs/              # 01.gif ... 14.gif, stored once in SQLite and shared by all pages
 │   ├── images/            # 01.jpg ... 14.jpg, hero pictures and main page JPG carousel
@@ -52,8 +70,14 @@ saas-products/
 │   │   │   ├── terms_of_use_doc.dart              # Developer agreement text
 │   │   │   └── third_party_ads_doc.dart           # Third-party advertising statement
 │   │   ├── applications.dart   # Per-product application list (10 entries; 5 UTILITY pages for serverside-utility), Observe URL
-│   │   ├── instances.dart      # Services / Case Studies sections, 40 instance pages each
-│   │   └── products_seed.dart  # 40 seed products, tags and generated body text
+│   │   └── instances.dart      # Services / Case Studies sections, 50 instance pages each
+│   ├── forms/
+│   │   ├── compliance_config.dart  # Controller name, optional mailbox, regulator links
+│   │   ├── compliance_page.dart    # One page for all four forms: states, validation, receipt
+│   │   ├── form_models.dart        # FieldSpec, ConsentSpec, FormSpec (pure Dart)
+│   │   ├── form_specs.dart         # inquiry_form, concern_form, opt_out_form, gdpr_feedback
+│   │   ├── form_widgets.dart       # Shared field, choice, consent and link widgets
+│   │   └── validation.dart         # Validation rules, payload, reference numbers
 │   ├── models/
 │   │   ├── doc_block.dart      # Span and DocBlock model: heading, paragraph, bullets, table, code, cards, accordion
 │   │   └── product.dart        # Product, MediaRef and DbStats models
@@ -67,7 +91,7 @@ saas-products/
 │   │   ├── components_specification_page.dart # /components-specification
 │   │   ├── doc_pages.dart                  # Registry mapping document routes to pages
 │   │   ├── gdpr_compliance_page.dart       # /gdpr-compliance
-│   │   ├── home_page.dart                  # Main page with the JPG carousel and 40 product cards
+│   │   ├── home_page.dart                  # Main page with the JPG carousel and product cards
 │   │   ├── instance_page.dart              # One service or case study instance
 │   │   ├── library_page.dart               # Archive: database contents, palette and window style settings
 │   │   ├── microservices_peculiarities_page.dart # /microservices-peculiarities
@@ -83,6 +107,7 @@ saas-products/
 │   │   ├── video_source_stub.dart  # Fallback implementation
 │   │   └── video_source_web.dart   # Web: Blob URL wrapper
 │   ├── theme/
+│   │   ├── app_background.dart # bokeh_lava_gradient page background: purple (light) / dark3 with wheat (dark)
 │   │   ├── app_theme.dart      # Palette, light / dark colors, retro_desktop_ui theme builder, text helpers
 │   │   └── app_widgets.dart    # AppFrame, AppDivider, AppHeading, AppTag, AppTap, square light / dark switcher
 │   ├── utils/
@@ -93,9 +118,12 @@ saas-products/
 │   │   ├── db_image.dart           # Image read from SQLite with in-memory cache
 │   │   ├── db_video.dart           # MP4 player fed from SQLite
 │   │   ├── doc_view.dart           # Renderer for doc blocks: text, links, tables, code with copy, cards, accordions
-│   │   ├── geometry_3d.dart        # GeometryStage: rotating TetrahedronGeometry + extruded TextGeometry (three_js / three_js_geometry / three_js_text)
-│   │   ├── observe_action.dart     # Volumetric OBSERVE action with notification badge, redirets to https://github.com/saasmodularframework/saas-server
-│   │   ├── footer.dart             # Site and document links, copyright
+│   │   ├── geometry_3d.dart        # GeometryStage: rotating TetrahedronGeometry + extruded TextGeometry (three_js / three_js_geometry / three_js_text, textura frame)
+│   │   ├── page_finder.dart        # Search page titles with scroll_highlight_text, open the matched page
+│   │   ├── tilt_product_card.dart  # flutter_tilt card with TiltParallax layers, right of the main carousel
+│   │   ├── metal_form.dart         # MetalAction / MetalField: metal_shader_fx buttons and text fields for all forms
+│   │   ├── observe_action.dart     # Volumetric OBSERVE action with notification badge, redirects to https://github.com/saasmodularframework/saas-server
+│   │   ├── footer.dart             # Burlywood liquid_glass_floating_nav bar, document links, copyright
 │   │   ├── gif_stack_carousel.dart # Left-aligned stacked GIF card carousel, changes every 4 s
 │   │   ├── jpg_carousel.dart       # Main page JPG carousel
 │   │   └── page_shell.dart         # Shared page frame: app bar, breadcrumb, switcher, footer
@@ -122,10 +150,10 @@ saas-products/
 | Look: light double rules, stepped corners, fan divider, spaced capitals; **light / dark layout** with a square switcher (top right of every page) | `lib/theme/*`, `lib/app_state.dart` |
 | **Main page**: JPG carousel with `flutter_carousel_widget ^4.0.1` | `lib/widgets/jpg_carousel.dart`, `lib/pages/home_page.dart` |
 | **All other pages**: stacked card carousel (`stacked_card_carousel ^0.0.4`), aligned left | `lib/widgets/gif_stack_carousel.dart` |
-| `/services` and `/case-studies`, each with **40 pages** `instance-01` ... `instance-40` (`/services/instance-01`, ...) | `lib/data/instances.dart`, `lib/pages/section_page.dart`, `lib/pages/instance_page.dart` |
+| `/services` and `/case-studies`, each with **50 pages** `instance-01` ... `instance-40` (`/services/instance-01`, ...) | `lib/data/instances.dart`, `lib/pages/section_page.dart`, `lib/pages/instance_page.dart` |
 | Breadcrumb (Home > About SaaS Products > PRODUCT) | `lib/widgets/breadcrumb.dart` |
 | Footer with links and copyright | `lib/widgets/footer.dart` |
-| **40 sample pages** (`/p/<slug>`), 14 from the HTML page + 26 extra | `lib/data/products_seed.dart`, `lib/pages/sample_page.dart` |
+| **template modules** (`/p/<slug>`), 14 from the HTML page + 26 extra | `lib/data/products_seed.dart`, `lib/pages/sample_page.dart` |
 | Stacked card carousel of **14 GIFs** on every page except the main page, changing every 4 s (`stacked_card_carousel ^0.0.4`) | `lib/widgets/gif_stack_carousel.dart` |
 | About SaaS Products page | `lib/pages/about_saas_products.dart` (`/about-saas-products`) |
 | Archive: database contents + palette/window style settings | `lib/pages/library_page.dart` (`/library`) |
@@ -155,6 +183,8 @@ Flutter 3.47+ / Dart 3.13+ is required by retro_desktop_ui.
 * Pages use `WidgetsApp` (supported by retro_desktop_ui) so no Material dependency is needed; pages change in place, as the look prescribes.
 * The breadcrumb is drawn with `RetroDesktopButton.text` links instead of `flutter_breadcrumb`, whose `InkWell` needs a Material ancestor.
 * The 6 MB `saas-subsections.gif` of the old project is not included; `it-office.mp4` is kept and stored in the database.
+
+
 
 
 

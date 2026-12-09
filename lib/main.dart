@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart' show DefaultMaterialLocalizations;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:retro_desktop_ui/retro_desktop_ui.dart';
@@ -35,6 +36,23 @@ Future<void> main() async {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
   }
+
+  ErrorWidget.builder = (details) => ColoredBox(
+        color: const Color(0xFF2B0A0A),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: SingleChildScrollView(
+            child: Text(
+              'Widget error: ${details.exceptionAsString()}\n\n${details.stack?.toString().split('\n').take(8).join('\n') ?? ''}',
+              style: const TextStyle(color: Color(0xFFFFB4AB), fontSize: 12, decoration: TextDecoration.none),
+            ),
+          ),
+        ),
+      );
+  FlutterError.onError = (details) {
+    FlutterError.presentError(details);
+    debugPrint('FlutterError: ${details.exceptionAsString()}');
+  };
 
   AppState.rebuildOnChange();
   runApp(const SaasApp());
@@ -118,6 +136,8 @@ class SaasApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return WidgetsApp(
+      navigatorKey: appNavigatorKey,
+      localizationsDelegates: const [DefaultMaterialLocalizations.delegate, DefaultWidgetsLocalizations.delegate],
       title: siteName,
       color: AppColors.light,
       debugShowCheckedModeBanner: false,

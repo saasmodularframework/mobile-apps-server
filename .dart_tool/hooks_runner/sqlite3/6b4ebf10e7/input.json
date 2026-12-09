@@ -13,9 +13,9 @@
     },
     "linking_enabled": false
   },
-  "out_dir_shared": "/home/student_01_182da8e52be3/test/saas-server/.dart_tool/hooks_runner/shared/sqlite3/build/",
-  "out_file": "/home/student_01_182da8e52be3/test/saas-server/.dart_tool/hooks_runner/sqlite3/6b4ebf10e7/output.json",
+  "out_dir_shared": "/home/student_02_60ae8ab26674/test/mobile-apps-server/.dart_tool/hooks_runner/shared/sqlite3/build/",
+  "out_file": "/home/student_02_60ae8ab26674/test/mobile-apps-server/.dart_tool/hooks_runner/sqlite3/6b4ebf10e7/output.json",
   "package_name": "sqlite3",
-  "package_root": "/home/student_01_182da8e52be3/.pub-cache/hosted/pub.dev/sqlite3-3.9.1/",
+  "package_root": "/home/student_02_60ae8ab26674/.pub-cache/hosted/pub.dev/sqlite3-3.9.1/",
   "user_defines": {}
 }
