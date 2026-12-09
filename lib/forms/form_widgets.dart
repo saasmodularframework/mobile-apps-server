@@ -9,10 +9,8 @@ import '../theme/app_widgets.dart';
 import '../widgets/metal_form.dart';
 import 'form_models.dart';
 
-/// Error colour that keeps contrast in both themes.
 Color get formErrorColor => AppState.dark.value ? const Color(0xFFFF8A80) : const Color(0xFFB3261E);
 
-/// Visible label. A trailing * marks required fields; the semantics say "required".
 class FieldLabel extends StatelessWidget {
   final String label;
   final bool required;
@@ -33,8 +31,6 @@ class FieldLabel extends StatelessWidget {
       );
 }
 
-/// Error message announced by screen readers (live region). Uses an icon and
-/// the word "Error", so it is not conveyed by colour alone.
 class FieldError extends StatelessWidget {
   final String? message;
   const FieldError(this.message, {super.key});
@@ -62,7 +58,6 @@ class FieldError extends StatelessWidget {
   }
 }
 
-/// Helper text under a field.
 class FieldHelper extends StatelessWidget {
   final String? text;
   const FieldHelper(this.text, {super.key});
@@ -73,7 +68,6 @@ class FieldHelper extends StatelessWidget {
       : Padding(padding: const EdgeInsets.only(top: 6), child: txt(text!, size: 11, color: AppColors.light, height: 1.4));
 }
 
-/// Typed text input (text, email, phone, date, multiline) with label, helper and error.
 class TextFieldBlock extends StatelessWidget {
   final FieldSpec spec;
   final bool required;
@@ -131,7 +125,6 @@ class TextFieldBlock extends StatelessWidget {
       );
 }
 
-/// One focusable, keyboard-operable option (radio-like or checkbox-like).
 class ToggleOption extends StatefulWidget {
   final String label;
   final bool selected;
@@ -202,12 +195,11 @@ class _ToggleOptionState extends State<ToggleOption> {
   }
 }
 
-/// Single-choice (radio group) or multi-choice (checkbox group) field.
 class ChoiceBlock extends StatelessWidget {
   final FieldSpec spec;
   final bool required;
-  final String value; // multi: joined with multiSeparator
-  final FocusNode focusNode; // goes to the first option
+  final String value;
+  final FocusNode focusNode; 
   final String? error;
   final ValueChanged<String> onChanged;
 
@@ -270,7 +262,6 @@ class ChoiceBlock extends StatelessWidget {
   }
 }
 
-/// Consent or acknowledgment checkbox with an optional link to the notice.
 class ConsentBlock extends StatelessWidget {
   final String text;
   final bool required;
