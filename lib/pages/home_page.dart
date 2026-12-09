@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:metal_shader_fx/metal_shader_fx.dart';
 import 'package:retro_desktop_ui/retro_desktop_ui.dart';
 
 import '../models/product.dart';
@@ -39,11 +40,30 @@ class _HomePageState extends State<HomePage> {
                 spacing: 12,
                 runSpacing: 8,
                 children: [
-                  RetroDesktopButton('About SaaS Products',
-                      isDefaultAction: true, onPressed: () => navigate(context, Routes.about)),
-                  RetroDesktopButton('Services', onPressed: () => navigate(context, Routes.services)),
-                  RetroDesktopButton('Case Studies', onPressed: () => navigate(context, Routes.caseStudies)),
-                  RetroDesktopButton('Open Archive', onPressed: () => navigate(context, Routes.library)),
+                  MetallicBorderButton(
+                    text: 'About SaaS Products',
+                    color: const Color(0xFF55267E),
+                    material: const MetalMaterialConfig.anodized(),
+                    onPressed: () => navigate(context, Routes.about),
+                  ),
+                  MetallicBorderButton(
+                    text: 'Services',
+                    color: const Color(0xFFE3AA00),
+                    material: const MetalMaterialConfig.gold(),
+                    onPressed: () => navigate(context, Routes.services),
+                  ),
+                  MetallicBorderButton(
+                    text: 'Case Studies',
+                    color: const Color(0xFF3B82F6),
+                    material: const MetalMaterialConfig.chrome(),
+                    onPressed: () => navigate(context, Routes.caseStudies),
+                  ),
+                  MetallicBorderButton(
+                    text: 'Open Archive',
+                    color: const Color(0xFF94A3B8),
+                    material: const MetalMaterialConfig.brushedSteel(),
+                    onPressed: () => navigate(context, Routes.library),
+                  ),
                 ],
               ),
             ),
@@ -83,13 +103,30 @@ class _ProductCard extends StatelessWidget {
               ),
             ),
           ),
-          title: txt(product.display, size: 13, weight: FontWeight.w700, spacing: 1.5, color: AppColors.light, maxLines: 2),
+          title: txt(
+            product.display,
+            size: 13,
+            weight: FontWeight.w700,
+            spacing: 1.5,
+            color: AppColors.light,
+            maxLines: 2,
+          ),
           subtitle: txt('PAGE ${product.position + 1} / 50', size: 10, spacing: 2),
           children: [
             txt('${product.versionLabel}  ${product.copyright}', size: 11, spacing: 1),
             const SizedBox(height: 10),
-            RetroDesktopButton('Open page',
-                isDefaultAction: true, onPressed: () => navigate(context, Routes.page(product.slug))),
+            MetallicBorderButton(
+              text: 'Open page',
+              color: const Color(0xFF55267E),
+              material: const MetalMaterialConfig(
+                roughness: 0.10,
+                f0: 0.92,
+                filmThickness: 0.5,
+                anisotropy: 0.4,
+                brushAngle: 1.57,
+              ),
+              onPressed: () => navigate(context, Routes.page(product.slug)),
+            ),
           ],
         ),
       );

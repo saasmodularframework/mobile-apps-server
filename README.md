@@ -54,9 +54,10 @@ saas-products/
 ├── assets/
 │   ├── brand/             # favicon.png, shown inside every square of the loading spinner
 │   ├── fonts/             # LiberationSans-Bold.ttf, typeface for TextGeometry (three_js_text)
-│   ├── gifs/              # 01.gif ... 14.gif, stored once in SQLite and shared by all pages
-│   ├── images/            # 01.jpg ... 14.jpg, hero pictures and main page JPG carousel
-│   └── videos/            # reel.mp4, it-office.mp4
+│   ├── gifs/              # gifs, stored once in SQLite and shared by all pages
+│   ├── images/            # jpg pictures and carousel
+│   └── videos/            # 
+mp4
 ├── lib/
 │   ├── data/
 │   │   ├── docs/
@@ -183,6 +184,7 @@ Flutter 3.47+ / Dart 3.13+ is required by retro_desktop_ui.
 * Pages use `WidgetsApp` (supported by retro_desktop_ui) so no Material dependency is needed; pages change in place, as the look prescribes.
 * The breadcrumb is drawn with `RetroDesktopButton.text` links instead of `flutter_breadcrumb`, whose `InkWell` needs a Material ancestor.
 * The 6 MB `saas-subsections.gif` of the old project is not included; `it-office.mp4` is kept and stored in the database.
+
 
 
 

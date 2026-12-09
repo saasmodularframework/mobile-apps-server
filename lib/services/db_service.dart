@@ -8,7 +8,7 @@ import '../data/products_seed.dart';
 import '../models/product.dart';
 
 class Db {
-  static const gifCount = 14;
+  static const gifCount = 15;
   static Future<Database>? _opening;
   static final Map<int, Uint8List> _bytes = {};
 
@@ -19,12 +19,20 @@ class Db {
 
   static Future<Database> _openAndSeed() async {
     final path = p.join(await getDatabasesPath(), 'saas.db');
-    final d = await openDatabase(path, version: 1, onCreate: _create).timeout(
+    final d = await openDatabase(path, version: 2, onCreate: _create, onUpgrade: _upgrade).timeout(
       const Duration(seconds: 10),
       onTimeout: () => throw Exception('SQLite did not start. On web run: dart run sqflite_common_ffi_web:setup'),
     );
     await _seedIfEmpty(d);
     return d;
+  }
+
+  // v2: 50 pages, 15 JPG, 15 GIF. Rebuild the tables so the seed runs again.
+  static Future<void> _upgrade(Database d, int oldVersion, int newVersion) async {
+    for (final t in ['page_media', 'media', 'page_tags', 'pages']) {
+      await d.execute('DROP TABLE IF EXISTS $t');
+    }
+    await _create(d, newVersion);
   }
 
   static Future<void> _create(Database d, int version) async {
