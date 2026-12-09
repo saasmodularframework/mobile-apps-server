@@ -4,9 +4,9 @@
     "build_asset_types": [],
     "linking_enabled": true
   },
-  "out_dir_shared": "/home/student_04_c1399a1b66fa/test/mobile-apps-server/.dart_tool/hooks_runner/shared/sqlite3/build/",
-  "out_file": "/home/student_04_c1399a1b66fa/test/mobile-apps-server/.dart_tool/hooks_runner/sqlite3/6782ff62a0/output.json",
+  "out_dir_shared": "/home/student_02_95723d5c073e/test/mobile-apps-server/.dart_tool/hooks_runner/shared/sqlite3/build/",
+  "out_file": "/home/student_02_95723d5c073e/test/mobile-apps-server/.dart_tool/hooks_runner/sqlite3/6782ff62a0/output.json",
   "package_name": "sqlite3",
-  "package_root": "/home/student_04_c1399a1b66fa/.pub-cache/hosted/pub.dev/sqlite3-3.9.1/",
+  "package_root": "/home/student_02_95723d5c073e/.pub-cache/hosted/pub.dev/sqlite3-3.9.1/",
   "user_defines": {}
 }
