@@ -36,8 +36,13 @@ class _CoreSpiral extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SpinKitCubeGrid(
-        color: AppColors.light,
         size: 72,
         duration: const Duration(milliseconds: 1200),
+        itemBuilder: (context, index) => Image.asset(
+          'assets/brand/favicon.png',
+          fit: BoxFit.cover,
+          filterQuality: FilterQuality.medium,
+          errorBuilder: (context, error, stack) => ColoredBox(color: AppColors.light),
+        ),
       );
 }

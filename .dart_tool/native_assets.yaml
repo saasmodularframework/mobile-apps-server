@@ -11,7 +11,7 @@
     "linux_x64": {
       "package:sqlite3/src/ffi/libsqlite3.g.dart": [
         "absolute",
-        "/tmp/dart_native_assets_VYMYIN/lib/libsqlite3.so"
+        "/tmp/dart_native_assets_VWABHV/lib/libsqlite3.so"
       ]
     }
   }

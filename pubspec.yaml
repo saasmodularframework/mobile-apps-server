@@ -29,6 +29,12 @@ dependencies:
   three_js: ^0.3.0
   three_js_geometry: ^0.3.0
   three_js_text: ^0.3.0
+  textura: ^0.1.0+1
+  metal_shader_fx: ^0.1.4
+  bokeh_lava_gradient: ^1.0.9
+  liquid_glass_floating_nav: ^0.1.0
+  flutter_tilt: ^4.1.0
+  scroll_highlight_text: ^1.0.11
   navigation_panel: ^1.0.1
   rounded_expansion_tile: ^0.0.13
   line_icons: ^2.0.3
@@ -42,10 +48,11 @@ dependency_overrides:
   intl: ^0.20.3
 
 flutter:
-  uses-material-design: false
+  uses-material-design: true
   assets:
     - assets/gifs/
     - assets/images/
     - assets/videos/
     - assets/fonts/
+    - assets/brand/
 

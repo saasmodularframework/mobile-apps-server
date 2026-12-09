@@ -49,7 +49,7 @@ class _HomePageState extends State<HomePage> {
             ),
             const SizedBox(height: 18),
             const JpgCarousel(),
-            const AppHeading('Forty sample pages', size: 20),
+            const AppHeading('Overview', size: 20),
             AsyncBody<List<Product>>(
               future: _pages,
               builder: (context, pages) => Wrap(
@@ -84,7 +84,7 @@ class _ProductCard extends StatelessWidget {
             ),
           ),
           title: txt(product.display, size: 13, weight: FontWeight.w700, spacing: 1.5, color: AppColors.light, maxLines: 2),
-          subtitle: txt('PAGE ${product.position + 1} / 40', size: 10, spacing: 2),
+          subtitle: txt('PAGE ${product.position + 1} / 50', size: 10, spacing: 2),
           children: [
             txt('${product.versionLabel}  ${product.copyright}', size: 11, spacing: 1),
             const SizedBox(height: 10),
