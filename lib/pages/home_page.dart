@@ -35,37 +35,53 @@ class _HomePageState extends State<HomePage> {
               subtitle: 'Software & machine learning engineering [virtual & augmented reality in 2D/3D]',
               size: 30,
             ),
-            Center(
-              child: Wrap(
-                spacing: 12,
-                runSpacing: 8,
-                children: [
-                  MetallicBorderButton(
-                    text: 'About SaaS Products',
-                    color: const Color(0xFF55267E),
-                    material: const MetalMaterialConfig.anodized(),
-                    onPressed: () => navigate(context, Routes.about),
+            Row(
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    child: MetallicBorderButton(
+                      text: 'About SaaS Products',
+                      color: const Color(0xFF94A3B8),
+                      material: const MetalMaterialConfig.brushedSteel(),
+                      onPressed: () => navigate(context, Routes.about),
+                    ),
                   ),
-                  MetallicBorderButton(
-                    text: 'Services',
-                    color: const Color(0xFFE3AA00),
-                    material: const MetalMaterialConfig.gold(),
-                    onPressed: () => navigate(context, Routes.services),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    child: MetallicBorderButton(
+                      text: 'Services',
+                      color: const Color(0xFF94A3B8),
+                      material: const MetalMaterialConfig.brushedSteel(),
+                      onPressed: () => navigate(context, Routes.services),
+                    ),
                   ),
-                  MetallicBorderButton(
-                    text: 'Case Studies',
-                    color: const Color(0xFF3B82F6),
-                    material: const MetalMaterialConfig.chrome(),
-                    onPressed: () => navigate(context, Routes.caseStudies),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    child: MetallicBorderButton(
+                      text: 'Case Studies',
+                      color: const Color(0xFF94A3B8),
+                      material: const MetalMaterialConfig.brushedSteel(),
+                      onPressed: () => navigate(context, Routes.caseStudies),
+                    ),
                   ),
-                  MetallicBorderButton(
-                    text: 'Open Archive',
-                    color: const Color(0xFF94A3B8),
-                    material: const MetalMaterialConfig.brushedSteel(),
-                    onPressed: () => navigate(context, Routes.library),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    child: MetallicBorderButton(
+                      text: 'Open Archive',
+                      color: const Color(0xFF94A3B8),
+                      material: const MetalMaterialConfig.brushedSteel(),
+                      onPressed: () => navigate(context, Routes.library),
+                    ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
             const SizedBox(height: 18),
             const JpgCarousel(),
@@ -116,7 +132,7 @@ class _ProductCard extends StatelessWidget {
             txt('${product.versionLabel}  ${product.copyright}', size: 11, spacing: 1),
             const SizedBox(height: 10),
             MetallicBorderButton(
-              text: 'Open page',
+              text: 'overview',
               color: const Color(0xFF55267E),
               material: const MetalMaterialConfig(
                 roughness: 0.10,

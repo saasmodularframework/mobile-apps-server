@@ -8,7 +8,7 @@ enum Section {
   const Section(this.path, this.label, this.singular);
 }
 
-const int kInstanceCount = 40;
+const int kInstanceCount = 50;
 
 String instanceSlug(int number) => 'instance-${number.toString().padLeft(2, '0')}';
 

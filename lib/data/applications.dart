@@ -1,4 +1,4 @@
-const String kObserveUrl = 'https://github.com/saasmodularframework/saas-server';
+const String kObserveUrl = 'https://github.com/saasmodularframework/mobile-apps-server';
 
 class AppEntry {
   final String name, slug, blurb;

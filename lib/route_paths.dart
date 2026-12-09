@@ -3,7 +3,7 @@ import 'data/applications.dart';
 import 'data/instances.dart';
 import 'data/products_seed.dart';
 
-const baseUrl = 'https://saas-app-server.onrender.com';
+const baseUrl = 'https://mobile-apps-server.onrender.com';
 const siteName = 'SaaS Products';
 
 class Routes {
@@ -21,6 +21,10 @@ class Routes {
   static const microservicesPeculiarities = '/microservices-peculiarities';
   static const termsOfUse = '/terms-of-use';
   static const thirdPartyAds = '/third-party-ads';
+  static const inquiryForm = '/inquiry-form';
+  static const concernForm = '/concern-form';
+  static const optOutForm = '/opt-out-form';
+  static const gdprFeedback = '/gdpr-feedback';
 
   static const List<(String, String)> documents = [
     ('Browser Files', browserFiles),
@@ -32,6 +36,13 @@ class Routes {
     ('Microservices Peculiarities', microservicesPeculiarities),
     ('Terms of Use', termsOfUse),
     ('Third-Party Ads', thirdPartyAds),
+  ];
+
+  static const List<(String, String)> forms = [
+    ('Inquiry Form', inquiryForm),
+    ('Concern Form', concernForm),
+    ('Opt-Out Form', optOutForm),
+    ('GDPR Feedback', gdprFeedback),
   ];
 
   static String page(String slug) => '/p/$slug';

@@ -4,9 +4,9 @@
     "build_asset_types": [],
     "linking_enabled": true
   },
-  "out_dir_shared": "/home/student_01_4a8351068325/test/mobile-apps-server/.dart_tool/hooks_runner/shared/objective_c/build/",
-  "out_file": "/home/student_01_4a8351068325/test/mobile-apps-server/.dart_tool/hooks_runner/objective_c/6782ff62a0/output.json",
+  "out_dir_shared": "/home/student_04_c1399a1b66fa/test/mobile-apps-server/.dart_tool/hooks_runner/shared/objective_c/build/",
+  "out_file": "/home/student_04_c1399a1b66fa/test/mobile-apps-server/.dart_tool/hooks_runner/objective_c/6782ff62a0/output.json",
   "package_name": "objective_c",
-  "package_root": "/home/student_01_4a8351068325/.pub-cache/hosted/pub.dev/objective_c-9.6.4/",
+  "package_root": "/home/student_04_c1399a1b66fa/.pub-cache/hosted/pub.dev/objective_c-9.6.4/",
   "user_defines": {}
 }

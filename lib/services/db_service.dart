@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter/services.dart' show rootBundle;
@@ -19,7 +20,7 @@ class Db {
 
   static Future<Database> _openAndSeed() async {
     final path = p.join(await getDatabasesPath(), 'saas.db');
-    final d = await openDatabase(path, version: 2, onCreate: _create, onUpgrade: _upgrade).timeout(
+    final d = await openDatabase(path, version: 3, onCreate: _create, onUpgrade: _upgrade).timeout(
       const Duration(seconds: 10),
       onTimeout: () => throw Exception('SQLite did not start. On web run: dart run sqflite_common_ffi_web:setup'),
     );
@@ -27,9 +28,9 @@ class Db {
     return d;
   }
 
-  // v2: 50 pages, 15 JPG, 15 GIF. Rebuild the tables so the seed runs again.
+  // v2: 50 pages, 15 JPG, 15 GIF. v3: adds submissions table.
   static Future<void> _upgrade(Database d, int oldVersion, int newVersion) async {
-    for (final t in ['page_media', 'media', 'page_tags', 'pages']) {
+    for (final t in ['submissions', 'page_media', 'media', 'page_tags', 'pages']) {
       await d.execute('DROP TABLE IF EXISTS $t');
     }
     await _create(d, newVersion);
@@ -45,6 +46,9 @@ class Db {
         'name TEXT NOT NULL UNIQUE, mime TEXT NOT NULL, bytes BLOB NOT NULL, created INTEGER NOT NULL)');
     await d.execute('CREATE TABLE page_media('
         'slug TEXT NOT NULL, media_id INTEGER NOT NULL, position INTEGER NOT NULL, PRIMARY KEY(slug, media_id))');
+    await d.execute('CREATE TABLE submissions('
+        'id INTEGER PRIMARY KEY AUTOINCREMENT, reference TEXT NOT NULL UNIQUE, spec_id TEXT NOT NULL, '
+        'payload_json TEXT NOT NULL, created INTEGER NOT NULL)');
   }
 
   static Future<Uint8List> _asset(String path) async {
@@ -103,6 +107,20 @@ class Db {
         b.insert('page_media', {'slug': s.slug, 'media_id': videoIds[i % videoIds.length], 'position': 0});
       }
       await b.commit(noResult: true);
+    });
+  }
+
+  static Future<int> addSubmission(String reference, String specId, Object? payload) async {
+    final d = await db;
+    final encoded = jsonEncode(
+      payload,
+      toEncodable: (Object? value) => value is DateTime ? value.toIso8601String() : value.toString(),
+    );
+    return d.insert('submissions', {
+      'reference': reference,
+      'spec_id': specId,
+      'payload_json': encoded,
+      'created': DateTime.now().millisecondsSinceEpoch,
     });
   }
 
@@ -212,4 +230,3 @@ class Db {
     return DbStats(pages, c('jpg'), c('gif'), c('mp4'), bytes, text);
   }
 }
-
