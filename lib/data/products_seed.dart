@@ -7,7 +7,7 @@ class SeedProduct {
   List<String> get tagList => tags.split(' ');
 }
 
-const int kOriginalProducts = 14;
+const int kOriginalProducts = 15;
 const List<SeedProduct> seedProducts = [
   SeedProduct('STICKY-TIMETABLE', '™', '2.6', null, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'pinned weekly schedule view for lectures, shifts and cron appointments'),
   SeedProduct('SERVERSIDE-UTILITY', '™', '1.0', 2026, 'REACT IOS ANDROID', 'server-side workers for batch jobs, message queues and scheduled tasks'),
@@ -23,41 +23,42 @@ const List<SeedProduct> seedProducts = [
   SeedProduct('VR-REPAIR-APPLICATION', '™', '1.0', 2021, 'IOS ANDROID', 'step-by-step 3D virtual reality diagnostic and assembly guides'),
   SeedProduct('AR-REPAIR-APPLICATION', '™', '1.0', 2021, 'IOS ANDROID', 'real-time augmented reality hardware overlays and spatial annotations'),
   SeedProduct('API DEPLOYMENT', '', '2.7', 2021, 'IOS REACT FLUTTER ANDROID DOTNET SERVER SERVERLESS', 'automated API deployments across dedicated containers and serverless runtimes'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
-  SeedProduct('TEMPLATE MODULE', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 15', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 16', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 17', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 18', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 19', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 20', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 21', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 22', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 23', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 24', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 25', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 26', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 27', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 28', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 29', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 30', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 31', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 32', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 33', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 34', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 35', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 36', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 37', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 38', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 39', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 40', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 41', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 42', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 43', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 44', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 45', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 46', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 47', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 48', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 49', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
+  SeedProduct('TEMPLATE MODULE 50', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
 ];
 
 String seedBody(SeedProduct p) {
@@ -65,7 +66,7 @@ String seedBody(SeedProduct p) {
   return '${p.name} is a SaaS building block for ${p.purpose}.\n\n'
       'It is part of the software and machine learning engineering family, with sample screens in 2D and 3D '
       'and a virtual & augmented reality preview. Version ${p.version}-pre ships for $tags.\n\n'
-      'Everything on this page, the text you are reading, the hero picture (JPG), the fourteen animated '
+      'Everything on this page, the text you are reading, the hero picture (JPG), the fifteen animated '
       'GIFs in the stacked carousel and the MP4 reel, is read from the local SQLite database. '
       'Use the Database tab to edit this text and watch it persist.';
 }

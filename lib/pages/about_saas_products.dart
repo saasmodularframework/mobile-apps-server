@@ -43,7 +43,7 @@ class _AboutSaasProductsPageState extends State<AboutSaasProductsPage> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   for (final p in pages.take(kOriginalProducts)) _ProductRow(p),
-                  const AppHeading('Sample modules', subtitle: 'Twenty-six more pages from the same database', size: 20),
+                  AppHeading('Sample modules', subtitle: '${pages.length - kOriginalProducts} more pages from the same database', size: 20),
                   AppFrame(
                     child: RetroDesktopWell(
                       child: RetroDesktopList(
