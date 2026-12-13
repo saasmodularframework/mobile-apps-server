@@ -3,7 +3,7 @@ import 'data/applications.dart';
 import 'data/instances.dart';
 import 'data/products_seed.dart';
 
-const baseUrl = 'https://mobile-apps-server.onrender.com';
+const baseUrl = 'https://mobile-apps-server.vercel.app';
 const siteName = 'SaaS Products';
 
 class Routes {
