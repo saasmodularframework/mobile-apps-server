@@ -29,8 +29,8 @@ class SectionPage extends StatelessWidget {
                   children: [
                     for (final i in Instance.all(section))
                       RetroDesktopListTile(
-                        title: i.slug,
-                        subtitle: '${i.title}  \u00B7  ${i.subtitle}',
+                        title: (i.slug).toUpperCase(),
+                        subtitle: ('${i.title}  \u00B7  ${i.subtitle}').toUpperCase(),
                         leading: const Icon(RetroDesktopGlyphs.fileText),
                         onPressed: () => navigate(context, i.route),
                       ),

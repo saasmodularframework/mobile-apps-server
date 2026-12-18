@@ -36,7 +36,7 @@ class _ApplicationPageState extends State<ApplicationPage> {
       title: (entry?.name ?? widget.appSlug).toUpperCase(),
       crumbs: [
         const Crumb('Home', Routes.home),
-        const Crumb('About SaaS Products', Routes.about),
+        const Crumb('About Mobile Application Server - Saas Products', Routes.about),
         Crumb(widget.slug.toUpperCase(), Routes.page(widget.slug)),
         Crumb((entry?.name ?? widget.appSlug).toUpperCase()),
       ],
@@ -54,7 +54,7 @@ class _ApplicationPageState extends State<ApplicationPage> {
               const SizedBox(height: 16),
               AppFrame(
                 padding: const EdgeInsets.all(6),
-                child: GeometryStage(key: ValueKey('geo-${p.slug}-${entry.slug}'), label: entry.name),
+                child: GeometryStage(key: ValueKey('geo-${p.slug}-${entry.slug}'), label: entry.name, height: 520),
               ),
               const SizedBox(height: 16),
               AppFrame(
@@ -75,11 +75,11 @@ class _ApplicationPageState extends State<ApplicationPage> {
                 spacing: 12,
                 runSpacing: 8,
                 children: [
-                  RetroDesktopButton('\u25C0  ${prev.name}',
+                  RetroDesktopButton(('\u25C0  ${prev.name}').toUpperCase(),
                       onPressed: () => navigate(context, Routes.application(p.slug, prev.slug))),
-                  RetroDesktopButton('Back to ${p.title}',
+                  RetroDesktopButton(('Back to ${p.title}').toUpperCase(),
                       onPressed: () => navigate(context, Routes.page(p.slug))),
-                  RetroDesktopButton('${next.name}  \u25B6',
+                  RetroDesktopButton(('${next.name}  \u25B6').toUpperCase(),
                       isDefaultAction: true,
                       onPressed: () => navigate(context, Routes.application(p.slug, next.slug))),
                 ],

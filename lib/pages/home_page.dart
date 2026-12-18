@@ -47,13 +47,13 @@ class _HomePageState extends State<HomePage> {
           final btnColor = _buttonColor(isDark);
 
           return PageShell(
-            title: 'SaaS Products',
+            title: 'Mobile Application Server - Saas Products',
             crumbs: const [Crumb('Home')],
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const AppHeading(
-                  'SaaS Products',
+                  'Mobile Application Server - Saas Products',
                   subtitle:
                       'Software & machine learning engineering [virtual & augmented reality in 2D/3D]',
                   size: 30,
@@ -65,7 +65,7 @@ class _HomePageState extends State<HomePage> {
                         padding: const EdgeInsets.symmetric(horizontal: 6),
                         child: MetallicBorderButton(
                           key: ValueKey(btnColor),
-                          text: 'About SaaS Products',
+                          text: 'About Mobile Application Server - Saas Products',
                           color: btnColor,
                           material: const MetalMaterialConfig.brushedSteel(),
                           onPressed: () => navigate(context, Routes.about),

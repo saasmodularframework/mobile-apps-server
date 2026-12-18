@@ -38,13 +38,13 @@ class _AboutSaasProductsPageState extends State<AboutSaasProductsPage> {
 
   @override
   Widget build(BuildContext context) => PageShell(
-        title: 'About SaaS Products',
-        crumbs: const [Crumb('Home', Routes.home), Crumb('About SaaS Products')],
+        title: 'About Mobile Application Server - Saas Products',
+        crumbs: const [Crumb('Home', Routes.home), Crumb('About Mobile Application Server - Saas Products')],
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const AppHeading(
-              'About SaaS Products',
+              'About Mobile Application Server - Saas Products',
               subtitle: 'The details about software & machine learning engineering [virtual & augmented reality in 2D/3D]',
               size: 28,
             ),
@@ -82,8 +82,8 @@ class _AboutSaasProductsPageState extends State<AboutSaasProductsPage> {
                         children: [
                           for (final p in samples)
                             RetroDesktopListTile(
-                              title: p.display,
-                              subtitle: '${p.versionLabel}  ${p.copyright}  \u00B7  ${p.tags.join(' ')}',
+                              title: (p.display).toUpperCase(),
+                              subtitle: ('${p.versionLabel}  ${p.copyright}  \u00B7  ${p.tags.join(' ')}').toUpperCase(),
                               leading: const Icon(RetroDesktopGlyphs.fileText),
                               onPressed: () => navigate(context, Routes.page(p.slug)),
                             ),

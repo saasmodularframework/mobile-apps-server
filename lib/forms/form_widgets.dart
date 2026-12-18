@@ -22,7 +22,7 @@ class FieldLabel extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: 6),
           child: Text.rich(
             TextSpan(children: [
-              TextSpan(text: label),
+              TextSpan(text: label.toUpperCase()),
               if (required) TextSpan(text: '  *', style: TextStyle(color: formErrorColor, fontWeight: FontWeight.w700)),
             ]),
             style: appStyle(size: 13, weight: FontWeight.w700, spacing: 0.5),
@@ -306,7 +306,7 @@ class ConsentBlock extends StatelessWidget {
                     label: linkLabel,
                     excludeSemantics: true,
                     child: Text(
-                      linkLabel!,
+                      linkLabel!.toUpperCase(),
                       style: appStyle(size: 12, color: AppColors.bronze).copyWith(decoration: TextDecoration.underline),
                     ),
                   ),
