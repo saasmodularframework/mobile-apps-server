@@ -23,7 +23,7 @@ import 'pages/section_page.dart';
 import 'routes.dart';
 import 'theme/app_theme.dart';
 
-const String siteName = 'MODERN MOBILE APPLICATIONS';
+const String siteName = 'MODERN Mobile Application ';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

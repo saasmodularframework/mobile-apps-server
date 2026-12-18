@@ -46,6 +46,7 @@ dependencies:
   material_ui: ^1.4.0
   badges: ^4.0.1
   pointer_interceptor: ^0.10.1
+  advanced_particle_effects: ^1.1.1
 
 dev_dependencies:
   flutter_test:

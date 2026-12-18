@@ -18,11 +18,9 @@ and all of them are in the generated sitemap. Each page shows a `TetrahedronGeom
 application name as `TextGeometry` (`three_js_text`, font `assets/fonts/LiberationSans-Bold.ttf`), and an **observe**
 action that redirects to `https://github.com/saasmodularframework/mobile-apps-server`.
 
-## 3D stage (lib/three/)
+## threejs (lib/three/)
 
-The 3D view (`GeometryStage`) is used on the sample, application and geometry pages. It is either verified
-three_js output or a 2D stand-in; it is never blank.
-
+The 3D view (`GeometryStage`) is used on the sample, application and geometry pages.
 | File | Role |
 |------|------|
 | `stage_view.dart` | `GeometryStage` widget: measures its box and gives it to `ThreeJS` as `size:` (otherwise the canvas is window-sized), starts the scene, verifies the output, switches to the 2D stand-in when 3D does not work, stacks the floating tiles and the title on top. `kStage3DDebug` prints a status line (phase, frames, draw calls, `bg:` panorama source, size); set it to `false` when everything works. |
@@ -217,6 +215,7 @@ saas-products/
 flutter pub get
 flutter run -d chrome          # or windows / macos / linux / an emulator
 ```
+
 
 
 
