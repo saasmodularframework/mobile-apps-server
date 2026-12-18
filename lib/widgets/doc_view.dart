@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
+import 'package:badges/badges.dart' as badges;
 import 'package:flutter/widgets.dart';
 import 'package:retro_desktop_ui/retro_desktop_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -382,16 +383,22 @@ class _CardView extends StatelessWidget {
     return AppRoundedTile(
       leading: badge == null
           ? null
-          : Container(
+          : SizedBox(
               width: 36,
               height: 36,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: AppColors.burgundy,
-                border: Border.all(color: AppColors.light, width: 2),
-                borderRadius: BorderRadius.circular(18),
+           
+              child: badges.Badge(
+                position: badges.BadgePosition.center(),
+                badgeStyle: badges.BadgeStyle(
+                  shape: badges.BadgeShape.square,
+                  badgeColor: const Color(0xFF6B6B6B),
+                  borderRadius: BorderRadius.zero,
+                  borderSide: BorderSide(color: AppColors.light, width: 2),
+                  padding: const EdgeInsets.all(8),
+                ),
+                badgeContent: txt(badge!, size: 11, weight: FontWeight.w700, color: AppColors.paper),
+                child: const SizedBox(width: 36, height: 36),
               ),
-              child: txt(badge!, size: 11, weight: FontWeight.w700, color: AppColors.paper),
             ),
       title: txt(card.title.toUpperCase(),
           size: 14, weight: FontWeight.w700, spacing: 1.5, color: AppColors.light, height: 1.3),

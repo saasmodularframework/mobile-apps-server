@@ -179,11 +179,6 @@ flutter run -d chrome          # or windows / macos / linux / an emulator
 Web needs `web/sqlite3.wasm` and `web/sqflite_sw.js` (already in `web/`; refresh with `dart run sqflite_common_ffi_web:setup`).
 Flutter 3.47+ / Dart 3.13+ is required by retro_desktop_ui.
 
-## Notes
-
-* Pages use `WidgetsApp` (supported by retro_desktop_ui) so no Material dependency is needed; pages change in place, as the look prescribes.
-* The breadcrumb is drawn with `RetroDesktopButton.text` links instead of `flutter_breadcrumb`, whose `InkWell` needs a Material ancestor.
-* The 6 MB `saas-subsections.gif` of the old project is not included; `it-office.mp4` is kept and stored in the database.
 
 
 

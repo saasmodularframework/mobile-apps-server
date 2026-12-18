@@ -13,6 +13,7 @@ import 'pages/about_saas_products.dart';
 import 'pages/application_page.dart';
 import 'pages/doc_pages.dart';
 import 'data/instances.dart';
+import 'pages/geometry_page.dart';
 import 'pages/home_page.dart';
 import 'pages/instance_page.dart';
 import 'pages/library_page.dart';
@@ -90,6 +91,9 @@ Route<void> _onGenerateRoute(RouteSettings settings) {
   } else if (path == Routes.library) {
     title = 'Archive';
     page = const LibraryPage();
+  } else if (path == Routes.geometry) {
+    title = '3D Geometry';
+    page = const GeometryPage();
   } else if (path == Routes.services || path == Routes.caseStudies) {
     final section = path == Routes.services ? Section.services : Section.caseStudies;
     title = section.label;

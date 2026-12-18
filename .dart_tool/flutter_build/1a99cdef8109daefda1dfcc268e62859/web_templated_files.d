@@ -1,1 +1,0 @@
- /home/student_02_95723d5c073e/test/mobile-apps-server/build/web/flutter_bootstrap.js /home/student_02_95723d5c073e/test/mobile-apps-server/build/web/index.html:  /home/student_02_95723d5c073e/test/mobile-apps-server/web/index.html
