@@ -13,6 +13,7 @@ import '../widgets/breadcrumb.dart';
 import '../widgets/db_image.dart';
 import '../widgets/jpg_carousel.dart';
 import '../widgets/page_shell.dart';
+import '../widgets/term_search_bar.dart';
 
 Color _buttonColor(bool isDark) =>
     isDark ? const Color(0xFF94A3B8) : const Color(0xFF8E8A7A);
@@ -26,6 +27,18 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   late final Future<List<Product>> _pages = Db.pages();
+  String _query = '';
+  List<String> _terms = const [];
+
+  bool _matches(Product p) {
+    final q = _query.trim().toLowerCase();
+    final byText = q.isEmpty ||
+        p.display.toLowerCase().contains(q) ||
+        p.title.toLowerCase().contains(q) ||
+        p.tags.any((t) => t.toLowerCase().contains(q));
+    final byTerms = _terms.isEmpty || p.tags.any(_terms.contains);
+    return byText && byTerms;
+  }
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<bool>(
@@ -103,15 +116,39 @@ class _HomePageState extends State<HomePage> {
                 const AppHeading('Overview', size: 20),
                 AsyncBody<List<Product>>(
                   future: _pages,
-                  builder: (context, pages) => Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 16,
-                    runSpacing: 16,
-                    children: [
-                      for (final p in pages)
-                        _ProductCard(p, buttonColor: btnColor),
-                    ],
-                  ),
+                  builder: (context, pages) {
+                    final terms = {for (final p in pages) ...p.tags}.toList()..sort();
+                    final suggestions = [for (final p in pages) p.display, ...terms];
+                    final shown = pages.where(_matches).toList();
+                    final filtering = _query.trim().isNotEmpty || _terms.isNotEmpty;
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        TermSearchBar(
+                          key: const ValueKey('home-term-search'),
+                          terms: terms,
+                          suggestions: suggestions,
+                          onQueryChanged: (q) => setState(() => _query = q),
+                          onTermsChanged: (t) => setState(() => _terms = t),
+                        ),
+                        const SizedBox(height: 12),
+                        if (filtering)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: txt('${shown.length} of ${pages.length} pages match', size: 12),
+                          ),
+                        Wrap(
+                          alignment: WrapAlignment.center,
+                          spacing: 16,
+                          runSpacing: 16,
+                          children: [
+                            for (final p in shown)
+                              _ProductCard(p, buttonColor: btnColor),
+                          ],
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ],
             ),

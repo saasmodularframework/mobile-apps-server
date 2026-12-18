@@ -27,6 +27,8 @@ dependencies:
   flutter_dot_loader: ^1.1.0
   flutter_spinkit: ^5.2.2
   three_js: ^0.3.0
+
+  flutter_angle: ^0.4.4
   three_js_geometry: ^0.3.0
   three_js_text: ^0.3.0
   textura: ^0.1.0+1
@@ -38,6 +40,11 @@ dependencies:
   navigation_panel: ^1.0.1
   rounded_expansion_tile: ^0.0.13
   line_icons: ^2.0.3
+  standard_searchbar: ^2.1.1
+  anim_search_bar: ^2.0.3
+  multi_dropdown: ^4.0.0
+  material_ui: ^1.4.0
+  badges: ^4.0.1
 
 dev_dependencies:
   flutter_test:

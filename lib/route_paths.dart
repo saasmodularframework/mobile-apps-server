@@ -10,6 +10,7 @@ class Routes {
   static const home = '/';
   static const about = '/about-saas-products';
   static const library = '/library';
+  static const geometry = '/geometry';
   static const services = '/services';
   static const caseStudies = '/case-studies';
   static const browserFiles = '/browser-files';
@@ -54,6 +55,7 @@ List<String> allRoutePaths() => [
       Routes.home,
       Routes.about,
       Routes.library,
+      Routes.geometry,
       Routes.services,
       Routes.caseStudies,
       for (final d in Routes.documents) d.$2,

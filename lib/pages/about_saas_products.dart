@@ -12,6 +12,7 @@ import '../widgets/breadcrumb.dart';
 import '../widgets/db_image.dart';
 import '../widgets/gif_stack_carousel.dart';
 import '../widgets/page_shell.dart';
+import '../widgets/term_search_bar.dart';
 
 class AboutSaasProductsPage extends StatefulWidget {
   const AboutSaasProductsPage({super.key});
@@ -22,6 +23,18 @@ class AboutSaasProductsPage extends StatefulWidget {
 
 class _AboutSaasProductsPageState extends State<AboutSaasProductsPage> {
   late final Future<List<Product>> _pages = Db.pages();
+  String _query = '';
+  List<String> _terms = const [];
+
+  bool _matches(Product p) {
+    final q = _query.trim().toLowerCase();
+    final byText = q.isEmpty ||
+        p.display.toLowerCase().contains(q) ||
+        p.title.toLowerCase().contains(q) ||
+        p.tags.any((t) => t.toLowerCase().contains(q));
+    final byTerms = _terms.isEmpty || p.tags.any(_terms.contains);
+    return byText && byTerms;
+  }
 
   @override
   Widget build(BuildContext context) => PageShell(
@@ -39,16 +52,35 @@ class _AboutSaasProductsPageState extends State<AboutSaasProductsPage> {
             const SizedBox(height: 12),
             AsyncBody<List<Product>>(
               future: _pages,
-              builder: (context, pages) => Column(
+              builder: (context, pages) {
+                final terms = {for (final p in pages) ...p.tags}.toList()..sort();
+                final suggestions = [for (final p in pages) p.display, ...terms];
+                final originals = pages.take(kOriginalProducts).where(_matches).toList();
+                final samples = pages.skip(kOriginalProducts).where(_matches).toList();
+                final filtering = _query.trim().isNotEmpty || _terms.isNotEmpty;
+                return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  for (final p in pages.take(kOriginalProducts)) _ProductRow(p),
-                  AppHeading('Sample modules', subtitle: '${pages.length - kOriginalProducts} more pages from the same database', size: 20),
+                  TermSearchBar(
+                    key: const ValueKey('term-search'),
+                    terms: terms,
+                    suggestions: suggestions,
+                    onQueryChanged: (q) => setState(() => _query = q),
+                    onTermsChanged: (t) => setState(() => _terms = t),
+                  ),
+                  const SizedBox(height: 12),
+                  if (filtering)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: txt('${originals.length + samples.length} of ${pages.length} pages match', size: 12),
+                    ),
+                  for (final p in originals) _ProductRow(p),
+                  AppHeading('Sample modules', subtitle: '${samples.length} pages from the same database', size: 20),
                   AppFrame(
                     child: RetroDesktopWell(
                       child: RetroDesktopList(
                         children: [
-                          for (final p in pages.skip(kOriginalProducts))
+                          for (final p in samples)
                             RetroDesktopListTile(
                               title: p.display,
                               subtitle: '${p.versionLabel}  ${p.copyright}  \u00B7  ${p.tags.join(' ')}',
@@ -60,7 +92,8 @@ class _AboutSaasProductsPageState extends State<AboutSaasProductsPage> {
                     ),
                   ),
                 ],
-              ),
+              );
+              },
             ),
           ],
         ),

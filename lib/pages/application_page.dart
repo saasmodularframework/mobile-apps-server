@@ -52,7 +52,10 @@ class _ApplicationPageState extends State<ApplicationPage> {
             children: [
               AppHeading(entry.name, subtitle: '${p.display}  ${p.versionLabel}', size: 26),
               const SizedBox(height: 16),
-              AppFrame(padding: const EdgeInsets.all(6), child: GeometryStage(label: entry.name)),
+              AppFrame(
+                padding: const EdgeInsets.all(6),
+                child: GeometryStage(key: ValueKey('geo-${p.slug}-${entry.slug}'), label: entry.name),
+              ),
               const SizedBox(height: 16),
               AppFrame(
                 child: Column(

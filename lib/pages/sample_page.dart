@@ -39,6 +39,8 @@ class _SamplePageState extends State<SamplePage> {
   int _tab = 0;
   String _status = '';
 
+  static const _tabLabels = ['Overview', 'Video', 'Database', 'Applications'];
+
   @override
   void initState() {
     super.initState();
@@ -75,6 +77,13 @@ class _SamplePageState extends State<SamplePage> {
     });
   }
 
+  Widget _tabContent(Product p, _Data d) => switch (_tab) {
+        0 => _overview(p),
+        1 => d.videos.isEmpty ? txt('No MP4 stored for this page.') : DbVideo(media: d.videos.first),
+        2 => _database(p, d),
+        _ => _applications(p),
+      };
+
   @override
   Widget build(BuildContext context) => PageShell(
         title: widget.slug.toUpperCase(),
@@ -105,26 +114,12 @@ class _SamplePageState extends State<SamplePage> {
                 GifStackCarousel(slug: p.slug),
                 const SizedBox(height: 12),
                 RetroDesktopTabBar(
-                  tabs: const ['Overview', 'Video', 'Database', 'Applications'],
+                  tabs: _tabLabels,
                   selectedIndex: _tab,
                   onChanged: (index) => setState(() => _tab = index),
                   child: Padding(
                     padding: const EdgeInsets.all(10),
-
-                    child: IndexedStack(
-                      index: _tab,
-                      sizing: StackFit.passthrough,
-                      alignment: Alignment.topLeft,
-                      children: [
-                        for (final (i, tab) in [
-                          _overview(p),
-                          d.videos.isEmpty ? txt('No MP4 stored for this page.') : DbVideo(media: d.videos.first),
-                          _database(p, d),
-                          _applications(p),
-                        ].indexed)
-                          Offstage(offstage: i != _tab, child: tab),
-                      ],
-                    ),
+                    child: KeyedSubtree(key: ValueKey('tab-$_tab-${p.slug}'), child: _tabContent(p, d)),
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -159,7 +154,7 @@ class _SamplePageState extends State<SamplePage> {
   Widget _applications(Product p) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          AppFrame(padding: const EdgeInsets.all(6), child: GeometryStage(label: p.title, height: 220)),
+          AppFrame(padding: const EdgeInsets.all(6), child: GeometryStage(key: ValueKey('geo-${p.slug}'), label: p.title, height: 220)),
           const SizedBox(height: 12),
           RetroDesktopCard(
             title: isUtilityProduct(p.slug) ? 'Utility pages' : 'Applications',
