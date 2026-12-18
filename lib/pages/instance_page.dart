@@ -74,8 +74,8 @@ class _InstancePageState extends State<InstancePage> {
             spacing: 12,
             runSpacing: 8,
             children: [
-              RetroDesktopButton('\u25C0  ${prev.slug}', onPressed: () => navigate(context, prev.route)),
-              RetroDesktopButton('${next.slug}  \u25B6', isDefaultAction: true, onPressed: () => navigate(context, next.route)),
+              RetroDesktopButton(('\u25C0  ${prev.slug}').toUpperCase(), onPressed: () => navigate(context, prev.route)),
+              RetroDesktopButton(('${next.slug}  \u25B6').toUpperCase(), isDefaultAction: true, onPressed: () => navigate(context, next.route)),
             ],
           ),
         ],

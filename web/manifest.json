@@ -1,11 +1,11 @@
 {
-    "name": "SaaS Products",
+    "name": "Mobile Application Server - Saas Products",
     "short_name": "SaaS",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0B0B0F",
     "theme_color": "#C0C4CC",
-    "description": "Art SaaS products with SQLite-stored media.",
+    "description": "Art Mobile Application Server - Saas Products with SQLite-stored media.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

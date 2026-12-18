@@ -83,11 +83,19 @@ class _ObserveButtonState extends State<ObserveButton> {
                     right: -8,
                     top: -8,
                     child: Container(
-                      width: 20,
-                      height: 20,
+                      width: 22,
+                      height: 22,
                       alignment: Alignment.center,
-                      decoration: const BoxDecoration(color: Color(0xFFD64545), shape: BoxShape.circle),
-                      child: txt('1', size: 11, weight: FontWeight.w700, color: const Color(0xFFFFFFFF)),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(4),
+                        border: Border.all(color: const Color(0xFFFFFFFF), width: 2),
+                        gradient: const LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Color(0xFFF7EBD2), Color(0xFFD8C297)],
+                        ),
+                      ),
+                      child: txt('1', size: 11, weight: FontWeight.w700, color: const Color(0xFF5A4630)),
                     ),
                   ),
               ],
@@ -95,6 +103,13 @@ class _ObserveButtonState extends State<ObserveButton> {
           ),
         ),
         if (_message.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 10), child: txt(_message, size: 12)),
+        AnimatedSize(
+          duration: const Duration(milliseconds: 300),
+          alignment: Alignment.topLeft,
+          child: _showPoints
+              ? Padding(padding: const EdgeInsets.only(top: 14), child: _SunsetPoints(onSelected: widget.onPointSelected))
+              : const SizedBox(width: 0, height: 0),
+        ),
       ],
     );
   }

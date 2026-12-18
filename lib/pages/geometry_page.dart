@@ -17,7 +17,7 @@ class GeometryPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const AppHeading('3D Geometry', subtitle: 'three_js \u00B7 mosaic tetrahedron, projector light, letter grid', size: 28),
+            const AppHeading('3D Geometry', subtitle: 'three_js \u00B7 panorama background, glass mosaic tetrahedron, floating links', size: 28),
             const SizedBox(height: 12),
             const AppFrame(
               padding: EdgeInsets.all(6),

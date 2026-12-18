@@ -117,7 +117,7 @@ class _RichSpansState extends State<RichSpans> {
         );
       }
       children.add(TextSpan(
-        text: s.text,
+        text: s.code ? s.text : s.text.toUpperCase(), // inline code keeps its case
         style: style,
         recognizer: tap,
         mouseCursor: href != null ? SystemMouseCursors.click : MouseCursor.defer,
@@ -278,7 +278,7 @@ class _CodeState extends State<_Code> {
                     child: txt(widget.block.language.isEmpty ? 'CODE' : widget.block.language.toUpperCase(),
                         size: 11, spacing: 2, weight: FontWeight.w700, color: AppColors.light),
                   ),
-                  RetroDesktopButton(_copied ? 'Copied' : 'Copy', onPressed: _copy),
+                  RetroDesktopButton((_copied ? 'Copied' : 'Copy').toUpperCase(), onPressed: _copy),
                 ],
               ),
               const SizedBox(height: 10),
@@ -406,7 +406,7 @@ class _CardView extends StatelessWidget {
         if (card.body.isNotEmpty) RichSpans(card.body, size: 12.5),
         if (label != null && href != null) ...[
           const SizedBox(height: 8),
-          RetroDesktopButton.text(label, onPressed: () => openLink(context, href)),
+          RetroDesktopButton.text((label).toUpperCase(), onPressed: () => openLink(context, href)),
         ],
       ],
     );

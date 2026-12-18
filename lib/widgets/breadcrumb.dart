@@ -29,7 +29,7 @@ class AppBreadcrumb extends StatelessWidget {
       }
       items.add(last || c.route == null
           ? txt(c.label.toUpperCase(), size: 12, spacing: 1.5, weight: FontWeight.w700, color: AppColors.light)
-          : RetroDesktopButton.text(c.label, onPressed: () => navigate(context, c.route!)));
+          : RetroDesktopButton.text((c.label).toUpperCase(), onPressed: () => navigate(context, c.route!)));
     }
     return Semantics(
       container: true,

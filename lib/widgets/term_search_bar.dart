@@ -147,7 +147,7 @@ class _TermSearchBarState extends State<TermSearchBar> {
                           child: Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
                             child: Text(
-                              matches[i],
+                              matches[i].toUpperCase(),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(color: _ink, fontSize: 14, decoration: TextDecoration.none),

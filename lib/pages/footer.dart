@@ -22,7 +22,7 @@ class AppFooter extends StatelessWidget {
             spacing: 4,
             children: [
               RetroDesktopButton.text(Text('Home'), onPressed: () => navigate(context, Routes.home)),
-              RetroDesktopButton.text(Text('About SaaS Products'), onPressed: () => navigate(context, Routes.about)),
+              RetroDesktopButton.text(Text('About Mobile Application Server - Saas Products'), onPressed: () => navigate(context, Routes.about)),
               RetroDesktopButton.text(Text('Services'), onPressed: () => navigate(context, Routes.services)),
               RetroDesktopButton.text(Text('Case Studies'), onPressed: () => navigate(context, Routes.caseStudies)),
               RetroDesktopButton.text(Text('Archive'), onPressed: () => navigate(context, Routes.library)),
@@ -39,7 +39,7 @@ class AppFooter extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          txt('\u00A9 $year  SaaS PRODUCTS', size: 11, spacing: 3, color: AppColors.light, align: TextAlign.center),
+          txt('\u00A9 $year  Mobile Application Server - Saas Products', size: 11, spacing: 3, color: AppColors.light, align: TextAlign.center),
           const SizedBox(height: 4),
           txt('Text, JPG, GIF and MP4 are stored in SQLite', size: 11, spacing: 1, align: TextAlign.center),
         ],

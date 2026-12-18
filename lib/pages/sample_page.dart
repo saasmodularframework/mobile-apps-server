@@ -89,7 +89,7 @@ class _SamplePageState extends State<SamplePage> {
         title: widget.slug.toUpperCase(),
         crumbs: [
           const Crumb('Home', Routes.home),
-          const Crumb('About SaaS Products', Routes.about),
+          const Crumb('About Mobile Application Server - Saas Products', Routes.about),
           Crumb(widget.slug.toUpperCase()),
         ],
         child: AsyncBody<_Data>(
@@ -114,7 +114,7 @@ class _SamplePageState extends State<SamplePage> {
                 GifStackCarousel(slug: p.slug),
                 const SizedBox(height: 12),
                 RetroDesktopTabBar(
-                  tabs: _tabLabels,
+                  tabs: [for (final t in _tabLabels) t.toUpperCase()],
                   selectedIndex: _tab,
                   onChanged: (index) => setState(() => _tab = index),
                   child: Padding(
@@ -128,8 +128,8 @@ class _SamplePageState extends State<SamplePage> {
                   spacing: 12,
                   runSpacing: 8,
                   children: [
-                    RetroDesktopButton('\u25C0  ${prev.title}', onPressed: () => navigate(context, Routes.page(prev.slug))),
-                    RetroDesktopButton('${next.title}  \u25B6',
+                    RetroDesktopButton(('\u25C0  ${prev.title}').toUpperCase(), onPressed: () => navigate(context, Routes.page(prev.slug))),
+                    RetroDesktopButton(('${next.title}  \u25B6').toUpperCase(),
                         isDefaultAction: true, onPressed: () => navigate(context, Routes.page(next.slug))),
                   ],
                 ),
@@ -157,7 +157,7 @@ class _SamplePageState extends State<SamplePage> {
           AppFrame(padding: const EdgeInsets.all(6), child: GeometryStage(key: ValueKey('geo-${p.slug}'), label: p.title, height: 220)),
           const SizedBox(height: 12),
           RetroDesktopCard(
-            title: isUtilityProduct(p.slug) ? 'Utility pages' : 'Applications',
+            title: (isUtilityProduct(p.slug) ? 'Utility pages' : 'Applications').toUpperCase(),
             child: RetroDesktopWell(
               child: RetroDesktopList(
                 children: [
@@ -165,8 +165,8 @@ class _SamplePageState extends State<SamplePage> {
                     AppTap(
                       onTap: () => navigate(context, Routes.application(p.slug, a.slug)),
                       child: RetroDesktopListTile(
-                        title: a.name,
-                        subtitle: a.blurb,
+                        title: (a.name).toUpperCase(),
+                        subtitle: (a.blurb).toUpperCase(),
                         leading: const Icon(RetroDesktopGlyphs.fileText),
                       ),
                     ),
@@ -183,29 +183,29 @@ class _SamplePageState extends State<SamplePage> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           RetroDesktopCard(
-            title: 'Edit the stored text',
+            title: ('Edit the stored text').toUpperCase(),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                RetroDesktopTextField(label: 'Summary', controller: _summary),
+                RetroDesktopTextField(label: ('Summary').toUpperCase(), controller: _summary),
                 const SizedBox(height: 10),
-                RetroDesktopTextField(label: 'Body (blank line = new paragraph)', controller: _body),
+                RetroDesktopTextField(label: ('Body (blank line = new paragraph)').toUpperCase(), controller: _body),
                 const SizedBox(height: 12),
-                RetroDesktopButton('Save', isDefaultAction: true, onPressed: _save),
-                if (_status.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: Text(_status)),
+                RetroDesktopButton(('Save').toUpperCase(), isDefaultAction: true, onPressed: _save),
+                if (_status.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: Text(_status.toUpperCase())),
               ],
             ),
           ),
           const SizedBox(height: 12),
           RetroDesktopCard(
-            title: 'Media rows on this page',
+            title: ('Media rows on this page').toUpperCase(),
             child: RetroDesktopWell(
               child: RetroDesktopList(
                 children: [
                   for (final m in [...d.jpgs, ...d.videos, ...d.gifs])
                     RetroDesktopListTile(
-                      title: m.name,
-                      subtitle: '${m.kind.toUpperCase()} \u00B7 ${m.sizeLabel} \u00B7 media #${m.id}',
+                      title: (m.name).toUpperCase(),
+                      subtitle: ('${m.kind.toUpperCase()} \u00B7 ${m.sizeLabel} \u00B7 media #${m.id}').toUpperCase(),
                       leading: const Icon(RetroDesktopGlyphs.fileText),
                     ),
                 ],

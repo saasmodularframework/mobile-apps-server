@@ -71,9 +71,10 @@ Widget txt(
   double? height,
   TextAlign? align,
   int? maxLines,
+  bool keepCase = false, 
 }) =>
     Text(
-      text,
+      keepCase ? text : text.toUpperCase(),
       textAlign: align,
       maxLines: maxLines,
       overflow: maxLines == null ? null : TextOverflow.ellipsis,

@@ -86,7 +86,7 @@ Route<void> _onGenerateRoute(RouteSettings settings) {
   if (path == Routes.home) {
     page = const HomePage();
   } else if (path == Routes.about) {
-    title = 'About SaaS Products';
+    title = 'About Mobile Application Server - Saas Products';
     page = const AboutSaasProductsPage();
   } else if (path == Routes.library) {
     title = 'Archive';

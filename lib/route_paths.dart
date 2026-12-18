@@ -4,7 +4,7 @@ import 'data/instances.dart';
 import 'data/products_seed.dart';
 
 const baseUrl = 'https://mobile-apps-server.vercel.app';
-const siteName = 'SaaS Products';
+const siteName = 'Mobile Application Server - Saas Products';
 
 class Routes {
   static const home = '/';

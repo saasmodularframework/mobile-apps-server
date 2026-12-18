@@ -1,5 +1,5 @@
 name: saas_products
-description: "Tech Software Engineering site built with retro_desktop_ui, SQLite media storage, a JPG carousel on the main page and stacked GIF carousels on all other pages."
+description: "Mobile Application Server is Software Engineering site built with retro_desktop_ui, SQLite media storage, a JPG carousel on the main page and stacked GIF carousels on all other pages."
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -45,6 +45,7 @@ dependencies:
   multi_dropdown: ^4.0.0
   material_ui: ^1.4.0
   badges: ^4.0.1
+  pointer_interceptor: ^0.10.1
 
 dev_dependencies:
   flutter_test:

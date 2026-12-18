@@ -66,23 +66,23 @@ class _LibraryPageState extends State<LibraryPage> {
                     ),
                     const SizedBox(height: 14),
                     RetroDesktopCard(
-                      title: 'Appearance',
+                      title: ('Appearance').toUpperCase(),
                       child: ListenableBuilder(
                         listenable: AppState.theme,
                         builder: (context, _) => Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             RetroDesktopSelect<String>(
-                              label: 'Palette',
+                              label: 'PALETTE',
                               value: '${AppState.preset.value}',
                               options: [
-                                for (var i = 0; i < themePresets.length; i++) RetroDesktopOption('$i', themePresets[i].label),
+                                for (var i = 0; i < themePresets.length; i++) RetroDesktopOption('$i', (themePresets[i].label).toUpperCase()),
                               ],
                               onChanged: (value) => AppState.preset.value = int.parse(value as String),
                             ),
                             const SizedBox(height: 10),
                             RetroDesktopSelect<String>(
-                              label: 'UI type',
+                              label: 'UI TYPE',
                               value: AppState.chisel.value ? 'ui-01' : 'ui-02',
                               options: const [
                                 RetroDesktopOption('ui-01', 'UI-01'),
@@ -96,14 +96,14 @@ class _LibraryPageState extends State<LibraryPage> {
                     ),
                     const SizedBox(height: 14),
                     RetroDesktopCard(
-                      title: 'Media table',
+                      title: ('Media table').toUpperCase(),
                       child: RetroDesktopWell(
                         child: RetroDesktopList(
                           children: [
                             for (final m in v.media)
                               RetroDesktopListTile(
-                                title: m.name,
-                                subtitle: '${m.kind.toUpperCase()} \u00B7 ${m.sizeLabel} \u00B7 #${m.id}',
+                                title: (m.name).toUpperCase(),
+                                subtitle: ('${m.kind.toUpperCase()} \u00B7 ${m.sizeLabel} \u00B7 #${m.id}').toUpperCase(),
                                 leading: m.kind == 'mp4'
                                     ? const Icon(RetroDesktopGlyphs.fileText)
                                     : SizedBox(width: 40, height: 40, child: DbImage(m.id, cacheWidth: 80)),
