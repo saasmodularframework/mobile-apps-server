@@ -65,7 +65,7 @@ class _HomePageState extends State<HomePage> {
                         padding: const EdgeInsets.symmetric(horizontal: 6),
                         child: MetallicBorderButton(
                           key: ValueKey(btnColor),
-                          text: 'About Mobile Application Server - Saas Products',
+                          text: 'ABOUT APPLICATIONS',
                           color: btnColor,
                           material: const MetalMaterialConfig.brushedSteel(),
                           onPressed: () => navigate(context, Routes.about),
@@ -77,7 +77,7 @@ class _HomePageState extends State<HomePage> {
                         padding: const EdgeInsets.symmetric(horizontal: 6),
                         child: MetallicBorderButton(
                           key: ValueKey(btnColor),
-                          text: 'Services',
+                          text: 'SERVICES',
                           color: btnColor,
                           material: const MetalMaterialConfig.brushedSteel(),
                           onPressed: () => navigate(context, Routes.services),
@@ -89,7 +89,7 @@ class _HomePageState extends State<HomePage> {
                         padding: const EdgeInsets.symmetric(horizontal: 6),
                         child: MetallicBorderButton(
                           key: ValueKey(btnColor),
-                          text: 'Case Studies',
+                          text: 'CASE STUDIES',
                           color: btnColor,
                           material: const MetalMaterialConfig.brushedSteel(),
                           onPressed: () =>
@@ -102,7 +102,7 @@ class _HomePageState extends State<HomePage> {
                         padding: const EdgeInsets.symmetric(horizontal: 6),
                         child: MetallicBorderButton(
                           key: ValueKey(btnColor),
-                          text: 'Open Archive',
+                          text: 'OPEN ARCHIVE',
                           color: btnColor,
                           material: const MetalMaterialConfig.brushedSteel(),
                           onPressed: () => navigate(context, Routes.library),

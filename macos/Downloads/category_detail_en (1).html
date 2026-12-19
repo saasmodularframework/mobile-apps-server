@@ -1,0 +1,534 @@
+{% extends 'base_menu.html' %}
+{% load static %}
+{% load i18n %}
+
+
+{% block head %}
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+
+        <link
+      href="https://cdn.jsdelivr.net/npm/@docsearch/css@alpha"
+      media="screen"
+      rel="stylesheet" />
+    <style>
+                    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    #main-content {
+        background: transparent !important;
+    }
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap');
+        body {
+            /*background: url('{% static "background.gif" %}') no-repeat center center fixed;*/
+            background-size: cover;
+            /*background: url('{% static "pattern.png" %}') repeat center center fixed;*/
+            /*background-color: #002d45;*//*#DFDBE5*/
+            background-color: transparent;
+            /*background-color: #9CAFAA;#5c5470 #49516e #667F92*/
+            color: #484f4f;/*#49516e*/
+            /*font-family: Arial, sans-serif;*/
+            /*font-family: 'Courier New', Courier, monospace;  # Monospace font for a "circuit" feel */
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);  /* Dark shadow effect */
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        * {
+          font-family: "Fira Code", monospace;
+          font-weight: bold;
+        }
+
+        .dark {
+            background: none;
+            background-color: transparent; /*#546e7a;  #607d8b #9CAFAA*/
+            /*background: url('{% static "background-dark.gif" %}') no-repeat center center fixed;*/
+            background-size: cover;
+            color: #8ca3a3;/*#d1d5db*/
+        }
+
+
+.container {
+  width: 80%;
+  margin: 0 auto;
+  /*font-family: 'Times New Roman', Times, serif;*/
+  line-height: 1.8;
+  padding: 20px;
+  /*background-color: #f9f9f9;*/
+}
+
+h1 {
+  text-align: center;
+  font-size: 1rem;
+  margin-top: 40px;
+  color: #333;
+  text-decoration: underline;
+}
+
+h2 {
+  font-size: 0.75rem;
+  margin-top: 30px;
+  font-weight: bold;
+  color: #000;
+  margin-bottom: 1rem;
+}
+
+p {
+  font-size: 0.75rem;
+  margin-bottom: 1.5rem;
+  text-align: justify;
+}
+
+strong {
+  font-weight: bold;
+  color: #000;
+}
+
+/* Section Headers Styling */
+h2::before {
+  content: "§ ";
+  color: #000;
+  font-size: 0.75rem;
+  font-weight: normal;
+}
+
+h1::before {
+  /*content: "Ads in Category: {{ category.name }}\A";*/
+  white-space: pre-line;
+  font-size: 1rem;
+  text-decoration: underline;
+  margin-bottom: 30px;
+}
+
+/* Paragraph Styling */
+p {
+  font-size: 0.75rem;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* Sectioned Text: Makes the terms more readable */
+ul {
+  font-size: 0.75rem;
+  margin-left: 40px;
+}
+
+ul li {
+  margin-bottom: 10px;
+}
+
+/* Make sure links appear in blue */
+a {
+  color: #007BFF;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Mobile Responsive Adjustments */
+@media screen and (max-width: 768px) {
+  .container {
+    width: 95%;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1rem;
+  }
+
+  p {
+    font-size: 0.75rem;
+  }
+
+  ul {
+    margin-left: 20px;
+  }
+}
+
+
+
+        /* The switch - the box around the slider */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        /* Hide default HTML checkbox */
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        /* The slider */
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px; /* Rounded corners */
+        }
+
+        /* The slider before the check */
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%; /* Round dot */
+        }
+
+        /* Checkbox checked state */
+        input:checked + .slider {
+            background-color: #1f2937; /* Color when checked */
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px); /* Move the dot when checked */
+        }
+
+
+        /* Scroll to Top Button Styles */
+        #scrollToTopBtn {
+            position: fixed;
+            bottom: 2px;
+            right: 15px;
+            z-index: 100;
+            display: none; /* Hidden by default */
+            background-color: transparent; /* #0c1845; Adjust as needed */
+            color: dimgray;
+            border: 2px solid #565F61;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        #scrollToTopBtn:hover {
+            background-color: #484f4f; /* Background color on hover */
+            color: white; /* Text color on hover */
+        }
+
+.btn {
+    font-weight: bold;
+}
+
+.dropdown-toggle {
+    font-weight: bold;
+}
+
+    #docsearch {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%
+}
+
+.DocSearch-Button-Placeholder {
+    color: #036
+}
+
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    border: 1px solid black;
+  }
+  th, td {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+  }
+  ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+
+
+
+
+.copyright {
+    font-size: 0.9em;
+    color: #666;
+    text-align: center;
+}
+
+.license-info {
+    font-style: italic;
+    text-align: center;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background-color: #ddd;
+    margin: 20px 0;
+}
+
+/*
+.dco-item {
+    margin-bottom: 1em;
+    padding-left: 20px;
+    font-size: 1em;
+    line-height: 1.6;
+    color: #333;
+}
+*/
+.dco-item {
+    margin-bottom: 1em;
+    padding-left: 20px;
+    font-size: 1em;
+    line-height: 1.6;
+    color: #333;
+
+    margin-left: 40px;
+}
+
+/* Specific styling for the list marker (a) */
+.dco-list {
+    list-style-type: lower-alpha;
+}
+
+.uneven-blob {
+    /* Define the custom shape using polygon coordinates */
+    clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%);
+    /* This specific shape has two sharp top corners and two wider bottom corners */
+}
+    </style>
+                    <script async src="https://ga.jspm.io/npm:es-module-shims@1.5.1/dist/es-module-shims.js" crossorigin="anonymous"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.165.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.165.0/examples/jsm/"
+        }
+      }
+    </script>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4 dark:bg-gray-800 text-gray-900 dark:text-gray-300 uppercase">
+
+
+    <h1 class="text-xl font-bold mb-6">
+        Web applications upon Category: {{ category.name }}
+    </h1>
+
+
+    {% if category.media.all %}
+        <div class="flex space-x-4 mb-8">
+            {% for cat_media in category.media.all %}
+                <img src="{{ cat_media.image.url }}"
+                     alt="Image for {{ category.name }}"
+                     class="w-32 h-32 object-cover rounded-tl-2xl rounded-tr-sm rounded-br-3xl rounded-bl-md shadow-md"><!--rounded-lg -->
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <h2 class="text-lg font-semibold mb-4">
+        subsection of category ({{ ad_list|length }} found)
+    </h2>
+
+    {% if ad_list %}
+        <ul class="space-y-4">
+            {% for ad in ad_list %}
+            <li class="p-4 border rounded-lg dark:border-gray-600 bg-white dark:bg-gray-700">
+                <h3 class="text-lg font-bold">
+                    <a href="/{{ category_path|default:ad.category.get_clean_path }}/{{ ad.slug }}/" class="text-blue-500 hover:underline">
+                        {{ ad.title }}
+                    </a>
+                </h3>
+                <p class="text-gray-600 dark:text-gray-400">Price: ${{ ad.price }}</p>
+                <p>{{ ad.text|truncatechars:100 }}</p>
+                 <span class="text-sm text-gray-500 dark:text-gray-400">{{ ad.created_at|date:"M d, Y" }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="text-gray-500 dark:text-gray-500">
+            There are no ads currently listed in this category.
+        </p>
+    {% endif %}
+        {% include "ads/pagination.html" %}
+</div>
+
+
+  <script type="text/javascript">
+  if (document.addEventListener) {
+      document.addEventListener('contextmenu', function (e) {
+          e.preventDefault();
+      }, false);
+  } else {
+      document.attachEvent('oncontextmenu', function () {
+          window.event.returnValue = false;
+      });
+  }
+</script>
+<script type="text/javascript">
+  function disableClick(){
+    document.onclick = function(event){
+      if (event.button == 2) {
+        alert('Right Click Message');
+        return false;
+      }
+    }
+  }
+</script>
+<script type="text/javascript">
+  document.addEventListener("keydown", function(e){
+    if (e.ctrlKey || e.keyCode == 123) {
+      e.stopPropagation();
+      e.preventDefault();
+    }
+  });
+</script>
+
+      <script src="https://cdn.jsdelivr.net/npm/@docsearch/js@alpha"></script>
+      <script>
+        docsearch({
+          container: '#docsearch',
+          appId: 'IQRAP6YJPJ',
+          indexName: 'webtechnodeveloper_pythonanywhere_com_iqrap6yjpj_pages',
+          apiKey: '9a60f3c3a16d6613a3439e42b334926d',
+          transformItems: function(hits) {
+            var domain = window.location.origin + "/";
+            hits.forEach(function(hit) {
+              if (! hit.url.startsWith(domain)) {
+                hit.url = hit.url.replace(/^https?:\/\/[^\/]+\//, domain);
+              }
+            });
+            return hits;
+          }
+        });
+      </script>
+<script>
+  document.querySelectorAll('.text-blue-500').forEach(link => {
+    link.addEventListener('click', function() {
+      const destination = this.getAttribute('data-url');
+      if (destination) {
+        window.location.href = destination;
+      }
+    });
+  });
+</script>
+    <script type="module">
+        import * as THREE from "three";
+        import { SimplexNoise } from "three/addons/math/SimplexNoise.js";
+
+        console.clear();
+
+        var scene = new THREE.Scene();
+
+        const themes = {
+            light: {
+                bg: new THREE.Color('#808D9C'),
+                dots: new THREE.Color('#9C4E0B')
+            },
+            dark: {
+                bg: new THREE.Color('#807d6e'),
+                dots: new THREE.Color('#FFFFFF')
+            }
+        };
+
+        const isDarkInitially = document.body.classList.contains('dark');
+        scene.background = isDarkInitially ? themes.dark.bg : themes.light.bg;
+
+        var camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0, 5);
+        camera.lookAt(scene.position);
+
+        var renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setAnimationLoop(animationLoop);
+        document.body.appendChild(renderer.domElement);
+
+        var targetMouseX = 0, targetMouseY = 0;
+        var currentMouseX = 0, currentMouseY = 0;
+
+        window.addEventListener("mousemove", (event) => {
+            targetMouseX = (event.clientX / window.innerWidth) * 2 - 1;
+            targetMouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+        });
+
+        window.addEventListener("resize", () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        var geometry = new THREE.PlaneGeometry(10, 7, 150, 100),
+            pos = geometry.getAttribute('position'),
+            simplex = new SimplexNoise();
+
+        var pointsMaterial = new THREE.PointsMaterial({
+            size: 0.015,
+            color: isDarkInitially ? themes.dark.dots : themes.light.dots
+        });
+
+        var waves = new THREE.Points(geometry, pointsMaterial);
+
+        scene.add(waves);
+
+        const observer = new MutationObserver(() => {
+            const isDark = document.body.classList.contains('dark');
+
+
+            scene.background = isDark ? themes.dark.bg : themes.light.bg;
+            pointsMaterial.color = isDark ? themes.dark.dots : themes.light.dots;
+        });
+
+
+        observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+        function animationLoop(t) {
+            for (var i = 0; i < pos.count; i++) {
+                var x = pos.getX(i),
+                    y = pos.getY(i),
+                    z = 0.4 * simplex.noise3d(x / 2, y / 2, t / 1800);
+
+                pos.setZ(i, z);
+            }
+            pos.needsUpdate = true;
+
+            currentMouseX += (targetMouseX - currentMouseX) * 0.05;
+            currentMouseY += (targetMouseY - currentMouseY) * 0.05;
+
+            // Sway wave group gently based on calculation results
+            waves.rotation.y = currentMouseX * 0.25;
+            waves.rotation.x = -currentMouseY * 0.25;
+
+            renderer.render(scene, camera);
+        }
+    </script>
+{% endblock %}

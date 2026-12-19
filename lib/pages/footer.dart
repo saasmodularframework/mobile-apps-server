@@ -21,11 +21,11 @@ class AppFooter extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             spacing: 4,
             children: [
-              RetroDesktopButton.text(Text('Home'), onPressed: () => navigate(context, Routes.home)),
-              RetroDesktopButton.text(Text('About Mobile Application Server - Saas Products'), onPressed: () => navigate(context, Routes.about)),
-              RetroDesktopButton.text(Text('Services'), onPressed: () => navigate(context, Routes.services)),
-              RetroDesktopButton.text(Text('Case Studies'), onPressed: () => navigate(context, Routes.caseStudies)),
-              RetroDesktopButton.text(Text('Archive'), onPressed: () => navigate(context, Routes.library)),
+              RetroDesktopButton.text(Text('Home'.toUpperCase()), onPressed: () => navigate(context, Routes.home)),
+              RetroDesktopButton.text(Text('About Mobile Application Server - Saas Products'.toUpperCase()), onPressed: () => navigate(context, Routes.about)),
+              RetroDesktopButton.text(Text('Services'.toUpperCase()), onPressed: () => navigate(context, Routes.services)),
+              RetroDesktopButton.text(Text('Case Studies'.toUpperCase()), onPressed: () => navigate(context, Routes.caseStudies)),
+              RetroDesktopButton.text(Text('Archive'.toUpperCase()), onPressed: () => navigate(context, Routes.library)),
             ],
           ),
           const SizedBox(height: 4),
@@ -35,7 +35,7 @@ class AppFooter extends StatelessWidget {
             spacing: 4,
             children: [
               for (final d in Routes.documents)
-                RetroDesktopButton.text(Text(d.$1), onPressed: () => navigate(context, d.$2)),
+                RetroDesktopButton.text(Text(d.$1.toUpperCase()), onPressed: () => navigate(context, d.$2)),
             ],
           ),
           const SizedBox(height: 8),

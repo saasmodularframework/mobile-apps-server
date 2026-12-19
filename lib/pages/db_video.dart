@@ -77,7 +77,7 @@ class _DbVideoState extends State<DbVideo> {
               child: ValueListenableBuilder<VideoPlayerValue>(
                 valueListenable: c,
                 builder: (context, v, _) => RetroDesktopButton(
-                  Text(v.isPlaying ? 'Pause' : 'Play'),
+                  Text((v.isPlaying ? 'Pause' : 'Play').toUpperCase()),
                   onPressed: () => v.isPlaying ? c.pause() : c.play(),
                 ),
               ),
