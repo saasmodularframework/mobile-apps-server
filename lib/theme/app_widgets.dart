@@ -193,6 +193,8 @@ class AppRoundedTile extends StatelessWidget {
   final double radius;
   final EdgeInsets childrenPadding;
 
+  final Widget? backdrop;
+
   const AppRoundedTile({
     super.key,
     required this.title,
@@ -202,6 +204,7 @@ class AppRoundedTile extends StatelessWidget {
     this.children = const [],
     this.radius = 16,
     this.childrenPadding = const EdgeInsets.fromLTRB(12, 0, 12, 12),
+    this.backdrop,
   });
 
   @override
@@ -212,7 +215,7 @@ class AppRoundedTile extends StatelessWidget {
       padding: const EdgeInsets.all(0),
       child: ClipRRect(
         borderRadius: BorderRadius.circular((radius - 4).clamp(0, radius).toDouble()),
-        child: Column(
+        child: _withBackdrop(Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -232,8 +235,11 @@ class AppRoundedTile extends StatelessWidget {
               ),
             ),
           ],
-        ),
+        )),
       ),
     );
   }
+
+  Widget _withBackdrop(Widget content) =>
+      backdrop == null ? content : Stack(children: [Positioned.fill(child: backdrop!), content]);
 }

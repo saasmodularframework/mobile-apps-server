@@ -13,6 +13,7 @@ import '../theme/app_theme.dart';
 import '../theme/app_widgets.dart';
 import '../utils/roman.dart';
 import 'async_body.dart';
+import 'curved_card_backdrop.dart';
 import 'db_video.dart';
 
 const List<String> _monoFallback = ['Courier New', 'Courier', 'Menlo', 'Consolas', 'monospace'];
@@ -117,7 +118,7 @@ class _RichSpansState extends State<RichSpans> {
         );
       }
       children.add(TextSpan(
-        text: s.code ? s.text : s.text.toUpperCase(), // inline code keeps its case
+        text: s.code ? s.text : s.text.toUpperCase(), 
         style: style,
         recognizer: tap,
         mouseCursor: href != null ? SystemMouseCursors.click : MouseCursor.defer,
@@ -381,6 +382,7 @@ class _CardView extends StatelessWidget {
     final label = card.linkLabel;
     final href = card.linkHref;
     return AppRoundedTile(
+      backdrop: CurvedCardScope.active(context) ? CurvedCardBackdrop(label: label) : null,
       leading: badge == null
           ? null
           : SizedBox(
