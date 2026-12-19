@@ -1,0 +1,164 @@
+
+<style>
+
+.skyscraper-ad-left-div,
+.skyscraper-ad-right-div {
+    position: relative;
+    background-color: #1a3644;
+    width: 160px;       /* Forces the sidebar container width */
+    min-height: 600px;  /* Forces height for 160x600 banners */
+    flex-shrink: 0;
+}
+
+.sticky-top-alt,
+.panorama-ad-div {
+    position: relative;
+    z-index: 99999 !important;
+}
+
+.container {
+    position: relative;
+    z-index: 99999 !important;
+}
+
+
+.banner-rounded-top {
+    border-top-left-radius: 1.5rem !important;
+    border-top-right-radius: 1.5rem !important;
+    overflow: hidden;
+}
+
+.sticky-top-alt {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.panorama-ad-div {
+    width: 100vw;
+    height: auto;
+    max-height: 240px;
+    background: #135776;
+    position: relative;
+}
+
+.leaderboard-ad-div {
+    position: relative;
+    width: 100%;
+    background-color: #0f2c39
+}
+
+/*
+.skyscraper-ad-left-div {
+    position: relative;
+    background-color: #1a3644;
+}
+
+.skyscraper-ad-right-div {
+    position: relative;
+    background-color: #1a3644;
+}
+
+
+.panorama-ad-image, .leaderboard-ad-image, .skyscraper-ad-left-image, .skyscraper-ad-right-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    max-width: 100%;
+    margin: 0 auto;
+}
+*/
+
+/* Banner Title Overlay on Top with normative different background shades */
+.banner-title-top {
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    right: 12px;
+    font-family: "Raleway", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    z-index: 10;
+    pointer-events: none;
+    text-align: left;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Different background shades per banner position */
+.banner-title-top.top-banner {
+    background: rgba(19, 87, 118, 0.85); /* Deep Teal Blue */
+    color: #ffffff;
+}
+
+.banner-title-top.sidebar-left {
+    background: rgba(44, 122, 123, 0.85); /* Muted Cyan-Green Shade */
+    color: #ffffff;
+}
+
+.banner-title-top.sidebar-right {
+    background: rgba(90, 103, 216, 0.85); /* Slate Indigo Shade */
+    color: #ffffff;
+}
+
+.banner-title-top.bottom-banner {
+    background: rgba(56, 161, 105, 0.85); /* Fresh Green Shade */
+    color: #ffffff;
+}
+</style>
+
+<!-- Top Banner Section -->
+{% if banner_top %}
+    <div class="sticky-top-alt">
+        <div class="leaderboard-ad-div granulated-bg banner-rounded-top">
+            {% if banner_top.title %}<div class="banner-title-top top-banner">{{ banner_top.title }}</div>{% endif %}
+            {% if banner_top.banner_url %}<a href="{{ banner_top.banner_url }}" target="_blank">{% endif %}
+                <img src="{% if banner_top.image %}{{ banner_top.image.url }}{% elif banner_top.image_url %}{{ banner_top.image_url }}{% endif %}" alt="{{ banner_top.title }}" class="leaderboard-ad-image">
+            {% if banner_top.banner_url %}</a>{% endif %}
+        </div>
+    </div>
+{% endif %}
+
+<div class="container" style="display: flex; justify-content: space-between;">
+    <!-- Left Sidebar Banner Section -->
+    {% if banner_sidebar_left %}
+        <aside class="skyscraper-ad-left-div granulated-bg banner-rounded-top">
+            {% if banner_sidebar_left.title %}<div class="banner-title-top sidebar-left">{{ banner_sidebar_left.title }}</div>{% endif %}
+            {% if banner_sidebar_left.banner_url %}<a href="{{ banner_sidebar_left.banner_url }}" target="_blank">{% endif %}
+                <img src="{% if banner_sidebar_left.image %}{{ banner_sidebar_left.image.url }}{% elif banner_sidebar_left.image_url %}{{ banner_sidebar_left.image_url }}{% endif %}" alt="{{ banner_sidebar_left.title }}" class="skyscraper-ad-left-image">
+            {% if banner_sidebar_left.banner_url %}</a>{% endif %}
+        </aside>
+    {% endif %}
+
+    <!-- Right Sidebar Banner Section -->
+    {% if banner_sidebar_right %}
+        <aside class="skyscraper-ad-right-div granulated-bg banner-rounded-top">
+            {% if banner_sidebar_right.title %}<div class="banner-title-top sidebar-right">{{ banner_sidebar_right.title }}</div>{% endif %}
+            {% if banner_sidebar_right.banner_url %}<a href="{{ banner_sidebar_right.banner_url }}" target="_blank">{% endif %}
+                <img src="{% if banner_sidebar_right.image %}{{ banner_sidebar_right.image.url }}{% elif banner_sidebar_right.image_url %}{{ banner_sidebar_right.image_url }}{% endif %}" alt="{{ banner_sidebar_right.title }}" class="skyscraper-ad-right-image">
+            {% if banner_sidebar_right.banner_url %}</a>{% endif %}
+        </aside>
+    {% endif %}
+</div>
+
+<!-- Bottom Banner Section -->
+{% if banner_bottom %}
+    <div class="panorama-ad-div granulated-bg banner-rounded-top">
+        {% if banner_bottom.title %}<div class="banner-title-top bottom-banner">{{ banner_bottom.title }}</div>{% endif %}
+        {% if banner_bottom.banner_url %}<a href="{{ banner_bottom.banner_url }}" target="_blank">{% endif %}
+            <img src="{% if banner_bottom.image %}{{ banner_bottom.image.url }}{% elif banner_bottom.image_url %}{{ banner_bottom.image_url }}{% endif %}" alt="{{ banner_bottom.title }}" class="panorama-ad-image">
+        {% if banner_bottom.banner_url %}</a>{% endif %}
+    </div>
+{% endif %}
+
+
+<div style="background: #DDE3B1; color: black; padding: 10px; z-index: 999999; position: relative; font-family: monospace;">
+    <strong>DEBUG TOP BANNER:</strong> {{ banner_top|default:"NONE / NULL" }} <br>
+    <strong>DEBUG LEFT BANNER:</strong> {{ banner_sidebar_left|default:"NONE / NULL" }} <br>
+    <strong>DEBUG RIGHT BANNER:</strong> {{ banner_sidebar_right|default:"NONE / NULL" }} <br>
+    <strong>DEBUG BOTTOM BANNER:</strong> {{ banner_bottom|default:"NONE / NULL" }} <br>
+    <strong>CURRENT SERVER TIME:</strong> {% now "Y-m-d H:i:s" %}
+</div>

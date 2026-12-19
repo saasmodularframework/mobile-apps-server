@@ -1,0 +1,1 @@
+ /home/student_01_fef2eaa6155e/mobile-apps-server/build/web/flutter_bootstrap.js /home/student_01_fef2eaa6155e/mobile-apps-server/build/web/index.html:  /home/student_01_fef2eaa6155e/mobile-apps-server/web/index.html

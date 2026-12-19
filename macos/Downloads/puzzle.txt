@@ -1,0 +1,270 @@
+function [BW, props] = processPuzzle(X)
+%processPuzzle segments and analyzes the puzzle piece regions in the "MathWorks Puzzle" collection.
+%  [BW,props] = processPuzzle(X) preprocesses and binarizes the image X using the adaptive method.
+%  Morphological operations and region filtering are then applied to improve the initial mask. The
+%  final segmentation mask is returned in the variable BW, and a list of region areas is returned
+%  in the variable props.
+%------------------------------------------------------
+
+% Apply Gaussian filter
+X = imgaussfilt(X,0.8);
+
+% Convert image to grayscale
+X = rgb2gray(X);
+
+% Adjust data to span data range
+X = imadjust(X);
+
+% Threshold image - adaptive threshold
+BW = imbinarize(X, 'adaptive', 'Sensitivity', 0.60, 'ForegroundPolarity', 'bright');
+
+% Open mask with disk
+radius = 3;
+decomposition = 0;
+se = strel('disk', radius, decomposition);
+BW = imopen(BW, se);
+
+% Close mask with disk
+radius = 5;
+decomposition = 0;
+se = strel('disk', radius, decomposition);
+BW = imclose(BW, se);
+
+% Fill holes
+BW = imfill(BW, 'holes');
+
+% Remove portions of the image that touch an outside edge
+BW = imclearborder(BW);
+
+% Filter image based on image properties
+BW = bwpropfilt(BW, 'Area', [5000, inf]);
+
+% Get properties
+props = regionprops(BW, {'Area'});
+
+% Uncomment the following line to return the properties in a table.
+% props = struct2table(props);
+
+end
+
+% Example usage of processPuzzle function
+Puzzle_01 = imread('/MATLAB Drive/Puzzle_01.jpg');
+
+% Process the image
+[BW, props] = processPuzzle(Puzzle_01);
+
+% Calculate percentage of true pixels
+totalPixels = numel(BW);
+truePixels = sum(BW(:));
+percentageTruePixels = (truePixels / totalPixels) * 100;
+
+% Display the result
+fprintf('Percentage of true pixels in the BW mask: %.2f%%\n', percentageTruePixels);
+
+
+---
+
+function [BW, props] = processPuzzle(X)
+%processPuzzle segments and analyzes the puzzle piece regions in the "MathWorks Puzzle" collection.
+%  [BW,props] = processPuzzle(X) preprocesses and binarizes the image X using the adaptive method.
+%  Morphological operations and region filtering are then applied to improve the initial mask. The
+%  final segmentation mask is returned in the variable BW, and a list of region areas is returned
+%  in the variable props.
+%------------------------------------------------------
+
+% Apply Gaussian filter
+X = imgaussfilt(X,0.8);
+
+% Convert image to grayscale
+X = rgb2gray(X);
+
+% Adjust data to span data range
+X = imadjust(X);
+
+% Threshold image - adaptive threshold
+BW = imbinarize(X, 'adaptive', 'Sensitivity', 0.60, 'ForegroundPolarity', 'bright');
+
+% Open mask with disk
+radius = 3;
+decomposition = 0;
+se = strel('disk', radius, decomposition);
+BW = imopen(BW, se);
+
+% Close mask with disk
+radius = 5;
+decomposition = 0;
+se = strel('disk', radius, decomposition);
+BW = imclose(BW, se);
+
+% Fill holes
+BW = imfill(BW, 'holes');
+
+% Remove portions of the image that touch an outside edge
+BW = imclearborder(BW);
+
+% Filter image based on image properties
+BW = bwpropfilt(BW, 'Area', [5000, inf]);
+
+% Get properties
+props = regionprops(BW, {'Area'});
+
+% Uncomment the following line to return the properties in a table.
+% props = struct2table(props);
+
+end
+
+% Example usage of processPuzzle function
+Puzzle_01 = imread('/MATLAB Drive/Puzzle_01.jpg');
+
+% Process the image
+[BW, props] = processPuzzle(Puzzle_01);
+
+% Calculate percentage of true pixels
+totalPixels = numel(BW);
+truePixels = sum(BW(:));
+percentageTruePixels = (truePixels / totalPixels) * 100;
+
+% Display the result
+fprintf('Percentage of true pixels in the BW mask: %.2f%%\n', percentageTruePixels);
+
+
+
+---
+
+function [BW, props] = processPuzzle(X)
+%processPuzzle segments and analyzes the puzzle piece regions in the "MathWorks Puzzle" collection.
+
+% Apply Gaussian filter
+X = imgaussfilt(X,0.8);
+
+% Convert image to grayscale
+X = rgb2gray(X);
+
+% Adjust data to span data range
+X = imadjust(X);
+
+% Threshold image - adaptive threshold
+BW = imbinarize(X, 'adaptive', 'Sensitivity', 0.80, 'ForegroundPolarity', 'bright');  % Adjust sensitivity if needed
+
+% Open mask with disk
+radiusOpen = 5;
+seOpen = strel('disk', radiusOpen);
+BW = imopen(BW, seOpen);
+
+% Close mask with disk
+radiusClose = 7;
+seClose = strel('disk', radiusClose);
+BW = imclose(BW, seClose);
+
+% Fill holes
+BW = imfill(BW, 'holes');
+
+% Remove portions of the image that touch an outside edge
+BW = imclearborder(BW);
+
+% Filter image based on image properties
+BW = bwpropfilt(BW, 'Area', [100, inf]);  % Adjust the area range as needed
+
+% Get properties
+props = regionprops(BW, {'Area'});
+
+end
+
+% Example usage of processPuzzle function
+Puzzle_01 = imread('Puzzle_01.jpg');
+
+% Process the image
+[BW, props] = processPuzzle(Puzzle_01);
+
+% Calculate percentage of true pixels
+totalPixels = numel(BW);
+truePixels = sum(BW(:));
+percentageTruePixels = (truePixels / totalPixels) * 100;
+
+% Display the result
+fprintf('Percentage of true pixels in the BW mask: %.2f%%\n', percentageTruePixels);
+
+
+--
+
+function [BW, props] = processPuzzle(X)
+% processPuzzle segments and analyzes the puzzle piece regions in the "MathWorks Puzzle" collection.
+%  [BW,props] = processPuzzle(X) preprocesses and binarizes the image X using the adaptive method.
+%  Morphological operations and region filtering are then applied to improve the initial mask. The
+%  final segmentation mask is returned in the variable BW, and a list of region areas is returned
+%  in the variable props.
+%------------------------------------------------------
+
+% Ensure the input is a valid image
+if nargin < 1
+    error('No input image provided.');
+end
+
+% Apply Gaussian filter
+X = imgaussfilt(X, 0.8);
+
+% Convert image to grayscale
+X = rgb2gray(X);  % Use rgb2gray for RGB images
+
+% Adjust data to span data range
+X = imadjust(X);
+
+% Threshold image - adaptive threshold
+BW = imbinarize(X, 'adaptive', 'Sensitivity', 0.60, 'ForegroundPolarity', 'bright');
+
+% Display intermediate binary mask
+figure; imshow(BW); title('Binary Mask');
+
+% Open mask with disk
+radiusOpen = 3;  % Open radius
+seOpen = strel('disk', radiusOpen);
+BW_open = imopen(BW, seOpen);
+figure; imshow(BW_open); title('After Opening');
+
+% Close mask with disk
+radiusClose = 5;  % Close radius
+seClose = strel('disk', radiusClose);
+BW_close = imclose(BW_open, seClose);
+figure; imshow(BW_close); title('After Closing');
+
+% Fill holes
+BW_filled = imfill(BW_close, 'holes');
+figure; imshow(BW_filled); title('After Filling Holes');
+
+% Remove portions of the image that touch an outside edge
+BW_cleared = imclearborder(BW_filled);
+figure; imshow(BW_cleared); title('After Clearing Border');
+
+% Filter image based on image properties
+BW_filtered = bwpropfilt(BW_cleared, 'Area', [3500, inf]);
+figure; imshow(BW_filtered); title('After Area Filtering');
+
+% Get properties
+props = regionprops(BW_filtered, 'Area');
+
+% Uncomment the following line to return the properties in a table.
+% props = struct2table(props);
+
+end
+
+% Example usage of processPuzzle function
+Puzzle_01 = imread('/MATLAB Drive/Puzzle_01.jpg');
+
+% Process the image
+[BW, props] = processPuzzle(Puzzle_01);
+
+% Calculate percentage of true pixels
+totalPixels = numel(BW);  % Total number of pixels in the binary mask
+truePixels = sum(BW(:));  % Number of true pixels
+percentageTruePixels = (truePixels / totalPixels) * 100;  % Calculate percentage
+
+% Display the result
+fprintf('Percentage of true pixels in the BW mask: %.2f%%\n', percentageTruePixels);
+
+
+% Check sizes
+[imageHeight, imageWidth, ~] = size(Puzzle_01);
+[maskHeight, maskWidth] = size(BW);
+fprintf('Image Size: %d x %d\n', imageHeight, imageWidth);
+fprintf('Mask Size: %d x %d\n', maskHeight, maskWidth);
+

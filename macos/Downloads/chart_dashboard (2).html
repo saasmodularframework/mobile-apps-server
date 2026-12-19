@@ -1,0 +1,1573 @@
+{% load static %}
+{% load i18n %}
+
+{% block head %}
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Language and Dependency Visualizations</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script> <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!--<script src="https://cdn.jsdelivr.net/npm/3d-force-graph@1.70.4/dist/3d-force-graph.min.js"></script>
+    <script src="https://unpkg.com/3d-force-graph@1.79.0/dist/3d-force-graph.min.js"></script>-->
+    <script src="https://unpkg.com/3d-force-graph"></script>
+
+    <script src="https://cdn.plot.ly/plotly-2.31.1.min.js"></script>
+
+        <link
+      href="https://cdn.jsdelivr.net/npm/@docsearch/css@alpha"
+      media="screen"
+      rel="stylesheet" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap');
+        * {
+          font-family: "Fira Code", monospace;
+          font-weight: bold;
+        }
+
+
+        /* ---  New Design Color Palette --- */
+        :root {
+            --color-bg-start: #1e293b; /* Slate-900 Dark Blue-Gray */
+            --color-bg-end: #0f172a; /* Slate-950 Deeper Dark Blue */
+            --color-card-bg: #2d3a4b; /* Card Background */
+            --color-text-main: #e2e8f0; /* Light Text */
+            --color-text-secondary: #94a3b8; /* Sub-text */
+            --color-accent-primary: #3b82f6; /* Blue-500 */
+            --color-accent-secondary: #10b981; /* Emerald-500 */
+            --color-shadow-dark: rgba(0, 0, 0, 0.4);
+            --color-border: rgba(255, 255, 255, 0.08);
+        }
+
+        /* ---  Linear Gradient Background Applied to Body --- */
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--color-bg-start) 0%, var(--color-bg-end) 100%);
+            color: var(--color-text-main);
+            min-height: 100vh;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--color-text-main);
+            font-weight: 800;
+            font-size: 2.5rem;
+            letter-spacing: -0.5px;
+            text-shadow: 0 4px 10px var(--color-shadow-dark);
+        }
+        h2 {
+            text-align: left; /* Aligned left for better hierarchy */
+            margin-bottom: 15px;
+            color: var(--color-accent-primary);
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-bottom: 2px solid var(--color-border);
+            padding-bottom: 5px;
+        }
+        .chart-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px; /* Increased gap for visual separation */
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        /* --- 📊 Chart Card Styles (including background) --- */
+        .vis-card {
+            width: 48%;
+            min-width: 380px;
+            height: 450px; /* Increased height for better visualization space */
+            padding: 20px;
+            background-color: var(--color-card-bg); /* Chart Background */
+            border-radius: 16px;
+            position: relative;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--color-border);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            cursor: grab; /* Indicates movability */
+        }
+        /* --- ✨ Movable on Hover Effect --- */
+        .vis-card:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 15px 30px var(--color-shadow-dark);
+            z-index: 10; /* Bring to front when hovered/dragged */
+        }
+        .chart-canvas-wrapper, #three-container, #plotly-container, #heatmap-canvas {
+            flex-grow: 1;
+            width: 100%;
+            min-height: 0;
+            /* Added padding/margin to prevent content from touching the edges */
+            padding: 10px 0;
+        }
+        canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+        #three-container, #plotly-container {
+            width: 100%;
+            height: calc(100% - 40px);
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #0f172a; /* Dark background for 3D visualizations */
+        }
+        .error-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #f87171; /* Light red */
+            font-weight: bold;
+            background-color: rgba(30, 41, 59, 0.9);
+            padding: 10px 15px;
+            border: 1px solid #991b1b;
+            border-radius: 6px;
+            z-index: 20;
+            font-size: 0.9rem;
+        }
+        .ui-draggable-dragging {
+            z-index: 1000 !important; /* Ensure dragged element is on top */
+            box-shadow: 0 20px 40px var(--color-shadow-dark);
+        }
+
+        /* Chart.js tooltips style enhancement */
+        .chartjs-tooltip {
+            background: var(--color-bg-start) !important;
+            border: 1px solid var(--color-accent-primary) !important;
+            color: var(--color-text-main) !important;
+            border-radius: 6px !important;
+            opacity: 0.95 !important;
+            font-family: 'Inter', sans-serif !important;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 900px) {
+            .vis-card {
+                width: 95%;
+                min-width: unset;
+                height: 400px;
+            }
+            body { padding: 20px; }
+        }
+
+
+
+/* --- Modal/Enlarge Effect --- */
+
+/* 1. Backdrop overlay */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9); /* Dark, semi-transparent overlay */
+    z-index: 1050; /* Above all normal content */
+    display: none;
+    justify-content: center;
+    align-items: center;
+    cursor: zoom-out; /* Indicate it can be closed by clicking the backdrop */
+}
+
+/* 2. Enlarged Card (The 'Modal Content') */
+.vis-card.enlarged {
+    position: relative !important; /* Override draggable's position */
+    z-index: 1060; /* Above the backdrop */
+    width: 90vw !important; /* Take up 90% of viewport width */
+    height: 90vh !important; /* Take up 90% of viewport height */
+    max-width: 1200px; /* Optional: cap the size */
+    max-height: 800px; /* Optional: cap the size */
+    margin: 0;
+    cursor: default;
+    /* Other styling like border-radius, shadow, etc., should match your .vis-card */
+}
+
+/* 3. Close Button */
+.close-enlarge-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--color-accent-primary);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+    text-align: center;
+    z-index: 1070; /* Above the enlarged card */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+    </style>
+{% endblock %}
+
+{% block content %}
+
+<h1 class="text-xl md:text-2xl font-semibold">
+    <a href="https://technoengineering.pythonanywhere.com"
+       title="Go to Home Page" target="_blank">
+            <span style="display: inline-block; width: 32px; height: 32px; color: gray !important;">
+        <svg class="w-2 h-2 mr-1" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L8.707 1.5Z"/>
+        </svg></span></a>
+Application Visual Analytics Dashboard
+
+</h1>
+
+    <div class="chart-container" id="main-chart-container">
+
+        <div class="vis-card" id="columnChart-card">
+            <h2>1. Column App Chart</h2>
+            <div class="chart-canvas-wrapper">
+                <canvas id="columnChart"></canvas>
+            </div>
+            <p id="chart-column-status" class="error-message" style="display:none;"></p>
+        </div>
+
+        <div class="vis-card" id="pieChart-card">
+            <h2>2. App Distribution Chart</h2>
+            <div class="chart-canvas-wrapper">
+                <canvas id="pieChart"></canvas>
+            </div>
+            <p id="chart-pie-status" class="error-message" style="display:none;"></p>
+        </div>
+
+       <a href="https://technoengineering.pythonanywhere.com"
+       title="Go to Home Page" target="_blank" style="text-decoration: none !important; color: purple !important;">
+       <span>
+           <div class="vis-card bg-gray-900 overflow-hidden relative text-white rounded-xl aspect-[4/3] md:aspect-[16/9]" style="background-image: url('{% static 'programming-image-02.jpg' %}'); background-size: cover; background-position: center;">
+                                <!-- Overlay for Text Readability -->
+                    <div class="absolute inset-0 bg-black bg-opacity-40 group-hover:bg-opacity-20 transition-opacity flex flex-col justify-end p-6">
+                        <h2 class="text-3xl font-bold mb-1 group-hover:text-cyan-300 transition-colors">
+                            Web Application Engineer Development
+                        </h2>
+                        <p class="text-lg text-gray-300 group-hover:text-cyan-30">
+                            Explore Engineering & Documentation
+                        </p>
+                    </div>
+            </div>
+        </span>
+        </a>
+
+        <div class="vis-card" id="lineChart-card">
+            <h2>3. Line App Chart</h2>
+            <div class="chart-canvas-wrapper">
+                <canvas id="lineChart"></canvas>
+            </div>
+            <p id="chart-line-status" class="error-message" style="display:none;"></p>
+        </div>
+
+
+        <div class="vis-card" id="areaChart-card">
+            <h2>4. Area App Chart</h2>
+            <div class="chart-canvas-wrapper">
+                <canvas id="areaChart"></canvas>
+            </div>
+            <p id="chart-area-status" class="error-message" style="display:none;"></p>
+        </div>
+
+
+        <div class="vis-card" id="heatmap-card">
+            <h2>5. Heatmap App Score</h2>
+            <div id="heatmap-container" class="chart-canvas-wrapper">
+                <canvas id="heatmapCanvas"></canvas>
+            </div>
+            <p id="chart-heatmap-status" class="error-message" style="display:none;"></p>
+        </div>
+
+
+        <div class="vis-card" id="histogramChart-card">
+            <h2>6. Application Distribution (Histogram) </h2>
+            <div class="chart-canvas-wrapper">
+                <canvas id="histogramChart"></canvas>
+            </div>
+            <p id="chart-histogram-status" class="error-message" style="display:none;"></p>
+        </div>
+
+        <div class="vis-card" id="dualAxisChart-card">
+            <h2>7. Dual-Axis App Chart</h2>
+            <div class="chart-canvas-wrapper">
+                <canvas id="dualAxisChart"></canvas>
+            </div>
+            <p id="chart-dualAxis-status" class="error-message" style="display:none;"></p>
+        </div>
+
+
+        <div class="vis-card" id="plotly-card">
+            <h2>8. 3D App Scatter Plot </h2>
+            <div id="plotly-container"></div>
+            <p id="chart-plotly-status" class="error-message" style="display:none;"></p>
+        </div>
+
+        <div class="vis-card" id="three-card">
+            <h2>9. 3D App Chart</h2>
+            <div id="three-container"></div>
+            <p id="chart-3d-status" class="error-message" style="display:none;"></p>
+        </div>
+
+    </div>
+
+    <script>
+        let forceGraph3DInstance = null;
+        let chart2dInstances = {};
+
+        // --- Utility: Dynamic Color Palette ---
+        function getChartColors(count, opacity = '0.7') {
+            // New, vibrant, high-contrast colors
+            const baseColors = [
+                'rgb(59, 130, 246)', /* Blue-500 */
+                'rgb(16, 185, 129)', /* Emerald-500 */
+                'rgb(249, 115, 22)', /* Orange-600 */
+                'rgb(236, 72, 153)', /* Pink-500 */
+                'rgb(239, 68, 68)', /* Red-500 */
+                'rgb(139, 92, 246)', /* Violet-500 */
+                'rgb(6, 182, 212)'  /* Cyan-500 */
+            ];
+            let result = [];
+            for (let i = 0; i < count; i++) {
+                const rgb = baseColors[i % baseColors.length].match(/\d+/g);
+                result.push(`rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${opacity})`);
+            }
+            return result;
+        }
+
+        // --- Chart.js Theme Options (for dark background) ---
+        const darkChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            // Apply dark theme to scales and text
+            scales: {
+                x: {
+                    ticks: { color: 'var(--color-text-secondary)' },
+                    grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                },
+                y: {
+                    ticks: { color: 'var(--color-text-secondary)' },
+                    grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                }
+            },
+            plugins: {
+                legend: {
+                    labels: { color: 'var(--color-text-main)' }
+                },
+                tooltip: {
+                    // Use a custom tooltip to match the dark theme, handled by the CSS now, but keeping this for safety
+                    backgroundColor: 'var(--color-bg-start)',
+                    titleColor: 'var(--color-accent-primary)',
+                    bodyColor: 'var(--color-text-main)',
+                    borderColor: 'var(--color-accent-primary)',
+                    borderWidth: 1
+                }
+            }
+        };
+
+
+        // --- Core 2D Chart Creator Function ---
+        function createChart(chartId, type, data, options = {}) {
+            const statusEl = $(`#chart-${chartId.replace('Chart', '')}-status`);
+            statusEl.hide();
+
+            const canvas = document.getElementById(chartId);
+            if (!canvas) return;
+
+            const ctx = canvas.getContext('2d');
+            if (chart2dInstances[chartId]) {
+                chart2dInstances[chartId].destroy();
+            }
+
+            // Merge default dark options with chart-specific options
+            const finalOptions = Chart.helpers.merge(darkChartOptions, options);
+
+            chart2dInstances[chartId] = new Chart(ctx, {
+                type: type,
+                data: data,
+                options: finalOptions
+            });
+            return chart2dInstances[chartId];
+        }
+
+        // --- Data Generation: Simulated Data (Simplified) ---
+        function generateSimulatedData() {
+            const labels = ['Python', 'JavaScript', 'Java', 'Go', 'Rust', 'C++'];
+            const counts = [120, 95, 70, 45, 30, 10];
+            const sizeValues = [450, 200, 600, 300, 50, 700];
+            const maintenanceValues = [2.5, 1.2, 3.8, 0.9, 0.5, 4.1];
+            // ... (rest of generateSimulatedData remains the same as original)
+             // Data for 3D Scatter Plot (Size, Open Issues, Age)
+            const scatter3DData = [];
+            for(let i = 0; i < 50; i++) {
+                scatter3DData.push({
+                    x: Math.floor(Math.random() * 100 + 50), // Size (50-150MB)
+                    y: Math.floor(Math.random() * 50),       // Open Issues (0-50)
+                    z: Math.floor(Math.random() * 5 + 1),    // Age (1-5 years)
+                    name: `App${i+1}`
+                });
+            }
+
+            // Data for Heatmap (Language vs. Stability/Deployments)
+            const heatmapData = [
+                { language: 'Python', stability: 'Low', score: 90 },
+                { language: 'Python', stability: 'Medium', score: 60 },
+                { language: 'Python', stability: 'High', score: 30 },
+                { language: 'JavaScript', stability: 'Low', score: 75 },
+                { language: 'JavaScript', stability: 'Medium', score: 50 },
+                { language: 'JavaScript', stability: 'High', score: 20 },
+                { language: 'Java', stability: 'Low', score: 85 },
+                { language: 'Java', stability: 'Medium', score: 55 },
+                { language: 'Java', stability: 'High', score: 40 },
+                { language: 'Go', stability: 'Low', score: 60 },
+                { language: 'Go', stability: 'Medium', score: 40 },
+                { language: 'Go', stability: 'High', score: 15 },
+                { language: 'Rust', stability: 'Low', score: 50 },
+                { language: 'Rust', stability: 'Medium', score: 30 },
+                { language: 'Rust', stability: 'High', score: 10 },
+                { language: 'C++', stability: 'Low', score: 80 },
+                { language: 'C++', stability: 'Medium', score: 65 },
+                { language: 'C++', stability: 'High', score: 50 },
+            ];
+
+            return {
+                labels: labels,
+                counts: counts,
+                sizeValues: sizeValues,
+                maintenanceValues: maintenanceValues,
+                histogramData: generateHistogramData(),
+                scatter3DData: scatter3DData,
+                heatmapData: heatmapData
+            };
+        }
+
+        function generateHistogramData() {
+             // Simulate 200 application sizes between 50MB and 600MB
+            const rawData = [];
+            for (let i = 0; i < 200; i++) {
+                rawData.push(Math.floor(Math.random() * 550) + 50);
+            }
+
+            // Define bins (intervals for the histogram)
+            const bins = [0, 100, 200, 300, 400, 500, 600];
+            const binCounts = Array(bins.length - 1).fill(0);
+            const labels = [];
+
+            for (let i = 0; i < bins.length - 1; i++) {
+                const lower = bins[i];
+                const upper = bins[i + 1];
+                labels.push(`${lower}-${upper}MB`);
+                // Count data points within the current bin
+                binCounts[i] = rawData.filter(d => d > lower && d <= upper).length;
+            }
+
+            const colors = getChartColors(binCounts.length, '0.9');
+
+            return {
+                labels: labels,
+                datasets: [{
+                    label: 'Frequency',
+                    data: binCounts,
+                    backgroundColor: colors,
+                    borderColor: colors.map(c => c.replace('0.9', '1')),
+                    borderWidth: 1,
+                    categoryPercentage: 1.0,
+                    barPercentage: 1.0
+                }]
+            };
+        }
+
+        // --- 6. Dual-Axis Chart Implementation (Using Chart.js Dark Theme) ---
+        /*
+        function initDualAxisChart(data) {
+            const colors = getChartColors(2, '1');
+
+            createChart('dualAxisChart', 'bar', {
+                labels: data.labels,
+                datasets: [
+                    {
+                        label: 'Avg. Maintenance Cost (Line)',
+                        data: data.maintenanceValues,
+                        borderColor: colors[1], // Emerald-500
+                        backgroundColor: colors[1].replace('1', '0.3'),
+                        type: 'line',
+                        fill: false,
+                        yAxisID: 'y1',
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Avg. Complexity Score (Bar)',
+                        data: data.sizeValues,
+                        backgroundColor: colors[0].replace('1', '0.7'), // Blue-500
+                        borderColor: colors[0],
+                        borderWidth: 1,
+                        yAxisID: 'y'
+                    }
+                ]
+            }, {
+                scales: {
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        beginAtZero: true,
+                        title: { display: true, text: 'Complexity Score (0-1000)', color: 'var(--color-text-secondary)' }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        beginAtZero: true,
+                        grid: { drawOnChartArea: false, color: 'rgba(255, 255, 255, 0.1)' },
+                        title: { display: true, text: 'Maintenance Cost (Units)', color: 'var(--color-text-secondary)' }
+                    }
+                },
+                plugins: {
+                    legend: { display: true, position: 'top', labels: { color: 'var(--color-text-main)' } }
+                }
+            });
+        }
+        */
+        const dualChartApiUrl = "{% url 'ads:chart_dual_data_api' %}";
+// --- 6. Dual-Axis Chart Implementation (API Driven) ---
+        async function initDualAxisChartAPI() {
+            const chartId = 'dualAxisChart';
+            const statusEl = $(`#chart-dualAxis-status`);
+            statusEl.hide().text('');
+
+            try {
+                const response = await fetch(dualChartApiUrl);
+                if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+                const apiData = await response.json();
+
+                if (apiData.error) {
+                    statusEl.text(`API Error: ${apiData.error}`).show();
+                    return;
+                }
+
+                const countDataset = apiData.datasets.find(d => d.label === 'Application Count');
+                const strengthDataset = apiData.datasets.find(d => d.label === 'Avg Dependency Strength');
+
+                if (!countDataset || !strengthDataset) {
+                    statusEl.text("Required datasets not found in API response.").show();
+                    return;
+                }
+
+                const countColors = getChartColors(1, '0.7'); // Blue-ish for bars
+                const strengthColors = getChartColors(2, '1'); // Emerald-ish for line
+
+                createChart(chartId, 'bar', {
+                    labels: apiData.labels,
+                    datasets: [
+                        {
+                            label: countDataset.label,
+                            data: countDataset.data,
+                            type: 'bar', // Bar chart for the Count
+                            yAxisID: 'y-count', // Matches Django's output yAxisID
+                            backgroundColor: countColors[0],
+                            order: 2 // Render bars behind the line
+                        },
+                        {
+                            label: strengthDataset.label,
+                            data: strengthDataset.data,
+                            type: 'line', // Line chart for the Strength
+                            yAxisID: 'y-strength', // Matches Django's output yAxisID
+                            borderColor: strengthColors[1], // Use Emerald-500
+                            borderWidth: 3,
+                            fill: false,
+                            tension: 0.4,
+                            order: 1 // Render line on top
+                        }
+                    ]
+                }, {
+                    // Dual-Axis specific configuration
+                    scales: {
+                        // Y-Axis 1: Application Count (Left, typically a large integer range)
+                        'y-count': {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            beginAtZero: true,
+                            title: { display: true, text: 'Application Count', color: 'var(--color-text-secondary)' },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                        },
+                        // Y-Axis 2: Avg Dependency Strength (Right, typically a 0-1.0 float range)
+                        'y-strength': {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            min: 0,
+                            max: 1.0,
+                            grid: { drawOnChartArea: false, color: 'rgba(255, 255, 255, 0.1)' },
+                            title: { display: true, text: 'Avg Strength (0.0-1.0)', color: 'var(--color-accent-secondary)' },
+                            ticks: {
+                                callback: function(value) { return value.toFixed(1); } // Format as 0.0, 0.5, 1.0
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: true, position: 'top', labels: { color: 'var(--color-text-main)' } }
+                    }
+                });
+
+            } catch (error) {
+                console.error("Error loading Dual Chart data:", error);
+                statusEl.text(`Failed to load Dual Chart data: ${error.message}`).show();
+            }
+        }
+
+        // --- 7. Heatmap Implementation (Custom Canvas Drawing, Dark Theme) ---
+        /*
+        function initHeatmap(data) {
+            const canvas = document.getElementById('heatmapCanvas');
+            const ctx = canvas.getContext('2d');
+            const container = document.getElementById('heatmap-container');
+
+            const languages = ['Python', 'JavaScript', 'Java', 'Go', 'Rust', 'C++'];
+            const stabilities = ['Low', 'Medium', 'High'];
+
+            function setCanvasSize() {
+                canvas.width = container.clientWidth;
+                canvas.height = container.clientHeight;
+                drawHeatmap();
+            }
+
+            // Function to convert risk score (0-100) to a color (Blue/Low Risk to Red/High Risk)
+            function getColor(score) {
+                // 0 (Low Risk) -> Blue (59, 130, 246)
+                // 100 (High Risk) -> Red (239, 68, 68)
+                const normalized = score / 100;
+                const r_val = Math.round(239 * normalized + 59 * (1 - normalized));
+                const g_val = Math.round(68 * normalized + 130 * (1 - normalized));
+                const b_val = Math.round(68 * normalized + 246 * (1 - normalized));
+
+                return `rgb(${r_val}, ${g_val}, ${b_val})`;
+            }
+
+            function drawHeatmap() {
+                if (!canvas.width || !canvas.height) return;
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                const margin = 55;
+                const width = canvas.width - 2 * margin;
+                const height = canvas.height - 2 * margin;
+                const cellWidth = width / languages.length;
+                const cellHeight = height / stabilities.length;
+
+                ctx.font = '12px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillStyle = 'var(--color-text-secondary)';
+
+                // Draw X-axis (Languages)
+                for (let i = 0; i < languages.length; i++) {
+                    const x = margin + i * cellWidth + cellWidth / 2;
+                    ctx.fillText(languages[i], x, canvas.height - 10);
+                }
+                ctx.fillStyle = 'var(--color-text-main)';
+                ctx.fillText('Programming Language', canvas.width / 2, canvas.height);
+
+
+                // Draw Y-axis (Stability)
+                ctx.save();
+                ctx.textAlign = 'center';
+                ctx.fillStyle = 'var(--color-text-main)';
+                ctx.translate(15, canvas.height / 2);
+                ctx.rotate(-Math.PI / 2);
+                ctx.fillText('Deployment Stability', 0, 0);
+                ctx.restore();
+
+                // Y-axis labels
+                ctx.fillStyle = 'var(--color-text-secondary)';
+                for (let j = 0; j < stabilities.length; j++) {
+                    const y = margin + j * cellHeight + cellHeight / 2;
+                    ctx.textAlign = 'right';
+                    ctx.fillText(stabilities[j], margin - 5, y + 5);
+                }
+
+                // Draw Cells
+                for (let i = 0; i < languages.length; i++) {
+                    for (let j = 0; j < stabilities.length; j++) {
+                        const x = margin + i * cellWidth;
+                        const y = margin + j * cellHeight;
+
+                        const language = languages[i];
+                        const stability = stabilities[j];
+
+                        const cellData = data.find(d => d.language === language && d.stability === stability);
+                        const score = cellData ? cellData.score : Math.floor(Math.random() * 80 + 10);
+
+                        ctx.fillStyle = getColor(score);
+                        ctx.fillRect(x, y, cellWidth, cellHeight);
+
+                        // Draw score text in the center
+                        ctx.fillStyle = score > 60 ? 'white' : 'var(--color-bg-start)';
+                        ctx.textAlign = 'center';
+                        ctx.fillText(score, x + cellWidth / 2, y + cellHeight / 2 + 5);
+
+                        // Draw grid lines
+                        ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+                        ctx.strokeRect(x, y, cellWidth, cellHeight);
+                    }
+                }
+
+                // Draw color bar legend
+                const legendWidth = 20;
+                const legendHeight = height;
+                const legendX = canvas.width - legendWidth - 10;
+                const legendY = margin;
+
+                const gradient = ctx.createLinearGradient(0, legendY, 0, legendY + legendHeight);
+                gradient.addColorStop(0, getColor(100));
+                gradient.addColorStop(1, getColor(0));
+
+                ctx.fillStyle = gradient;
+                ctx.fillRect(legendX, legendY, legendWidth, legendHeight);
+
+                // Legend text
+                ctx.fillStyle = 'var(--color-text-main)';
+                ctx.textAlign = 'left';
+                ctx.fillText('High Risk (100)', legendX + legendWidth + 5, legendY + 10);
+                ctx.fillText('Low Risk (0)', legendX + legendWidth + 5, legendY + legendHeight);
+            }
+
+            setCanvasSize();
+            $(window).resize(setCanvasSize);
+        }
+        */
+
+        const heatmapApiUrl = "{% url 'ads:heatmap_data_api' %}";
+        // --- 7. Heatmap Implementation (API Driven) ---
+        async function initHeatmapAPI() {
+            const canvas = document.getElementById('heatmapCanvas');
+            const container = document.getElementById('heatmap-container');
+            const statusEl = $(`#chart-heatmap-status`);
+            statusEl.hide().text('');
+
+            if (!canvas || !container) return;
+
+            try {
+                const response = await fetch(heatmapApiUrl);
+                if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+                const apiData = await response.json();
+
+                if (apiData.error) {
+                    statusEl.text(`API Error: ${apiData.error}`).show();
+                    return;
+                }
+
+                const languages = apiData.languages;
+                const heatmapData = apiData.data;
+
+                // Use the same list for both axes (Source and Target languages)
+                const xAxisLabels = languages;
+                const yAxisLabels = languages;
+
+                // Function to convert score (0-100) to a color (Blue/Low Risk to Red/High Risk)
+                /*
+                function getColor(score) {
+                    // Re-using the color logic from your original script
+                    const normalized = score / 100;
+                    const r_val = Math.round(239 * normalized + 59 * (1 - normalized));
+                    const g_val = Math.round(68 * normalized + 130 * (1 - normalized));
+                    const b_val = Math.round(68 * normalized + 246 * (1 - normalized));
+                    return `rgb(${r_val}, ${g_val}, ${b_val})`;
+                }
+                */
+                /*
+                function getColor(score) {
+                    const normalized = score / 100;
+
+                    // --- High-Contrast Color Range (Aligned with Blue-Green Palette) ---
+                    // Start (0 Score/Min Strength): Deep Teal/Cyan (e.g., #083344 or rgb(8, 51, 68))
+                    // This color is a dark shade that aligns with your 'Cyan-500' and 'Teal-400' base.
+                    const R_MIN = 8;
+                    const G_MIN = 51;
+                    const B_MIN = 68;
+
+                    // End (100 Score/Max Strength): Bright, Saturated Red (e.g., #FF4444 or rgb(255, 68, 68))
+                    // This provides the necessary maximum contrast for critical values.
+                    const R_MAX = 255;
+                    const G_MAX = 68;
+                    const B_MAX = 68;
+                    // ------------------------------------------------------------------
+
+                    // Interpolate (normalized * MAX + (1 - normalized) * MIN)
+                    const r_val = Math.round(R_MAX * normalized + R_MIN * (1 - normalized));
+                    const g_val = Math.round(G_MAX * normalized + G_MIN * (1 - normalized));
+                    const b_val = Math.round(B_MAX * normalized + B_MIN * (1 - normalized));
+
+                    return `rgb(${r_val}, ${g_val}, ${b_val})`;
+                }
+                */
+                /*
+                function getColor(score) {
+                    // 1. Map score to a normalized value (0 to 1)
+                    let normalized = score / 100;
+
+                    // 2. Apply a Power Curve (e.g., sqrt or power of 0.5)
+                    // This emphasizes differences in the lower score range (0-50).
+                    normalized = Math.pow(normalized, 0.5); // Using sqrt makes low numbers "bigger"
+
+                    // --- High-Contrast Color Range (Aligned with Teal Palette) ---
+                    // Start (0 Score/Min Strength): Deep Teal/Cyan (e.g., #083344 or rgb(8, 51, 68))
+                    const R_MIN = 8;
+                    const G_MIN = 51;
+                    const B_MIN = 68;
+
+                    // End (100 Score/Max Strength): Bright, Saturated Red (e.g., #FF4444 or rgb(255, 68, 68))
+                    const R_MAX = 255;
+                    const G_MAX = 68;
+                    const B_MAX = 68;
+                    // ------------------------------------------------------------------
+
+                    // 3. Interpolate colors using the curved 'normalized' value
+                    const r_val = Math.round(R_MAX * normalized + R_MIN * (1 - normalized));
+                    const g_val = Math.round(G_MAX * normalized + G_MIN * (1 - normalized));
+                    const b_val = Math.round(B_MAX * normalized + B_MIN * (1 - normalized));
+
+                    return `rgb(${r_val}, ${g_val}, ${b_val})`;
+                }
+                */
+                function getColor(score) {
+                    // 1. Map score to a normalized value (0 to 1)
+                    let normalized = score / 100;
+
+                    // 2. Apply a Power Curve (e.g., sqrt or power of 0.5)
+                    // This emphasizes differences in the lower score range (0-50).
+                    normalized = Math.pow(normalized, 0.5); // Using sqrt makes low numbers "bigger"
+
+                    // --- High-Contrast Color Range (Teal to Yellow-Orange) ---
+
+                    // Start (0 Score/Min Strength): Deep Teal/Cyan (e.g., #083344 or rgb(8, 51, 68))
+                    const R_MIN = 8;
+                    const G_MIN = 51;
+                    const B_MIN = 68;
+
+                    // End (100 Score/Max Strength): Bright, Saturated Yellow-Orange (e.g., #FFB733 or rgb(255, 183, 51))
+                    // This provides a high-visibility warm color contrast to the cool teal start.
+                    const R_MAX = 255;
+                    const G_MAX = 183;
+                    const B_MAX = 51;
+                    // ------------------------------------------------------------------
+
+                    // 3. Interpolate colors using the curved 'normalized' value
+                    const r_val = Math.round(R_MAX * normalized + R_MIN * (1 - normalized));
+                    const g_val = Math.round(G_MAX * normalized + G_MIN * (1 - normalized));
+                    const b_val = Math.round(B_MAX * normalized + B_MIN * (1 - normalized));
+
+                    return `rgb(${r_val}, ${g_val}, ${b_val})`;
+                }
+
+                function drawHeatmap() {
+                    const ctx = canvas.getContext('2d');
+                    if (!canvas.width || !canvas.height) return;
+
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                    const margin = 70; // Increased margin for longer labels
+                    const width = canvas.width - 2 * margin;
+                    const height = canvas.height - 2 * margin;
+                    const cellWidth = width / xAxisLabels.length;
+                    const cellHeight = height / yAxisLabels.length;
+
+                    ctx.font = '12px Inter, sans-serif';
+                    ctx.fillStyle = 'var(--color-text-secondary)';
+
+                    // Draw X-axis (Source Language)
+                    ctx.textAlign = 'center';
+                    for (let i = 0; i < xAxisLabels.length; i++) {
+                        const x = margin + i * cellWidth + cellWidth / 2;
+                        ctx.fillText(xAxisLabels[i], x, canvas.height - 10);
+                    }
+                    ctx.fillStyle = 'var(--color-text-main)';
+                    ctx.fillText('Source Language', canvas.width / 2, canvas.height);
+
+
+                    // Draw Y-axis (Target Language)
+                    ctx.save();
+                    ctx.textAlign = 'center';
+                    ctx.fillStyle = 'var(--color-text-main)';
+                    ctx.translate(15, canvas.height / 2);
+                    ctx.rotate(-Math.PI / 2);
+                    ctx.fillText('Target Language', 0, 0);
+                    ctx.restore();
+
+                    // Y-axis labels
+                    ctx.fillStyle = 'var(--color-text-secondary)';
+                    for (let j = 0; j < yAxisLabels.length; j++) {
+                        const y = margin + j * cellHeight + cellHeight / 2;
+                        ctx.textAlign = 'right';
+                        ctx.fillText(yAxisLabels[j], margin - 5, y + 5);
+                    }
+
+                    // Draw Cells
+                    for (let i = 0; i < xAxisLabels.length; i++) { // Source Language (X)
+                        for (let j = 0; j < yAxisLabels.length; j++) { // Target Language (Y)
+                            const x = margin + i * cellWidth;
+                            const y = margin + j * cellHeight;
+
+                            const sourceLang = xAxisLabels[i];
+                            const targetLang = yAxisLabels[j];
+
+                            // Find the score for this pair
+                            const cellData = heatmapData.find(d =>
+                                d.source === sourceLang && d.target === targetLang
+                            );
+                            // Use a default score of 0 if no dependency exists
+                            const score = cellData ? cellData.score : 0;
+
+                            ctx.fillStyle = getColor(score);
+                            ctx.fillRect(x, y, cellWidth, cellHeight);
+
+                            // Draw score text in the center
+                            ctx.fillStyle = score > 60 ? 'white' : 'var(--color-bg-start)';
+                            ctx.textAlign = 'center';
+                            ctx.fillText(score.toFixed(0), x + cellWidth / 2, y + cellHeight / 2 + 5);
+
+                            // Draw grid lines
+                            ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+                            ctx.strokeRect(x, y, cellWidth, cellHeight);
+                        }
+                    }
+
+                    const legendWidth = 20;
+                    const legendHeight = height;
+                    const legendX = canvas.width - legendWidth - 10;
+                    const legendY = margin;
+
+                    const gradient = ctx.createLinearGradient(0, legendY, 0, legendY + legendHeight);
+                    // Assuming 100 is max strength (red) and 0 is min (blue/no strength)
+                    gradient.addColorStop(0, getColor(100));
+                    gradient.addColorStop(1, getColor(0));
+
+                    ctx.fillStyle = gradient;
+                    ctx.fillRect(legendX, legendY, legendWidth, legendHeight);
+
+                    // Legend text
+                    ctx.fillStyle = 'var(--color-text-main)';
+                    ctx.textAlign = 'left';
+                    ctx.fillText('Max Strength (100)', legendX + legendWidth + 5, legendY + 10);
+                    ctx.fillText('Min Strength (0)', legendX + legendWidth + 5, legendY + legendHeight);
+                }
+
+                // Set size and redraw on resize
+                function setCanvasSize() {
+                    canvas.width = container.clientWidth;
+                    canvas.height = container.clientHeight;
+                    drawHeatmap();
+                }
+
+                setCanvasSize();
+                $(window).resize(setCanvasSize);
+
+            } catch (error) {
+                console.error("Error loading Heatmap data:", error);
+                statusEl.text(`Failed to load Heatmap data: ${error.message}`).show();
+            }
+        }
+
+        // --- 8. 3D Scatter Plot Implementation (Plotly.js) ---
+        const plotly3DApiUrl = "{% url 'ads:chart_3d_scatter_api' %}";
+
+        // --- 8a. 3D Scatter Plot Implementation (API Wrapper) ---
+        async function init3DScatterPlotAPI() {
+            const statusEl = $('#chart-plotly-status');
+            statusEl.hide().text('');
+
+            // Check if the API URL is defined
+
+            if (typeof plotly3DApiUrl === 'undefined') {
+                statusEl.text('Error: 3D Scatter API URL is not defined in the template.').show();
+                console.error('plotly3DApiUrl is not defined.');
+                return;
+            }
+
+            try {
+                const response = await fetch(plotly3DApiUrl);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                if (!data || data.length === 0) {
+                    statusEl.text('No 3D Scatter Plot data available.').show();
+                    return;
+                }
+
+                // Pass the fetched data to the existing rendering function
+                init3DScatterPlot(data);
+
+            } catch (error) {
+                console.error("Error fetching 3D Scatter Plot data:", error);
+                statusEl.text(`Failed to load 3D Scatter data: ${error.message}`).show();
+            }
+        }
+
+        //only sim, to api
+        function init3DScatterPlot(data) {
+            const containerId = 'plotly-container';
+            const statusEl = $('#chart-plotly-status');
+            statusEl.hide();
+
+            if (typeof Plotly === 'undefined') {
+                statusEl.text('Error: Plotly.js library failed to load.').show();
+                console.error('Plotly is not defined.');
+                return;
+            }
+
+            const xData = data.map(d => d.x);
+            const yData = data.map(d => d.y);
+            const zData = data.map(d => d.z);
+            const names = data.map(d => `App: ${d.name}<br>Size: ${d.x}MB<br>Issues: ${d.y}<br>Age: ${d.z}Y`);
+
+            const trace = {
+                x: xData,
+                y: yData,
+                z: zData,
+                mode: 'markers',
+                marker: {
+                    size: 8,
+                    color: zData,
+                    colorscale: [['0', 'rgb(59, 130, 246)'], ['1', 'rgb(239, 68, 68)']], // Blue to Red for Age
+                    opacity: 0.8
+                },
+                type: 'scatter3d',
+                name: 'Application Data',
+                text: names,
+                hoverinfo: 'text'
+            };
+
+            const layout = {
+                scene: {
+                    xaxis: { title: 'Application Size (MB)', backgroundcolor: '#1a2432', gridcolor: '#475569', titlefont: { color: 'var(--color-text-secondary)' }, tickfont: { color: 'var(--color-text-secondary)' } },
+                    yaxis: { title: 'Open Issues (Count)', backgroundcolor: '#1a2432', gridcolor: '#475569', titlefont: { color: 'var(--color-text-secondary)' }, tickfont: { color: 'var(--color-text-secondary)' } },
+                    zaxis: { title: 'Application Age (Years)', backgroundcolor: '#1a2432', gridcolor: '#475569', titlefont: { color: 'var(--color-text-secondary)' }, tickfont: { color: 'var(--color-text-secondary)' } },
+                    camera: { up: {x: 0, y: 0, z: 1}, center: {x: 0, y: 0, z: 0}, eye: {x: 1.25, y: 1.25, z: 1.25} },
+                    bgcolor: 'var(--color-bg-end)'
+                },
+                margin: { l: 0, r: 0, b: 0, t: 0 },
+                autosize: true,
+                paper_bgcolor: 'var(--color-card-bg)',
+                plot_bgcolor: 'var(--color-bg-end)',
+                font: { color: 'var(--color-text-main)' }
+            };
+
+            Plotly.newPlot(containerId, [trace], layout, { responsive: true, displayModeBar: false });
+        }
+
+        // --- 9. Core 3D ForceGraph Setup Function (Dark Theme) ---
+        /*
+        function initForceGraph3D(data) {
+            const container = document.getElementById('three-container');
+
+            if (typeof ForceGraph3D === 'undefined') {
+                $('#chart-3d-status').text('Error: ForceGraph3D library failed to load.').show();
+                console.error('ForceGraph3D is not defined.');
+                return;
+            }
+
+            if (forceGraph3DInstance) {
+                $(container).empty();
+                forceGraph3DInstance = null;
+            }
+
+            if (!data || !data.nodes || data.nodes.length === 0) {
+                $('#chart-3d-status').text('No 3D data available.').show();
+                return;
+            }
+            $('#chart-3d-status').hide();
+
+
+            forceGraph3DInstance = ForceGraph3D()(container)
+                .graphData(data)
+                .nodeAutoColorBy('group')
+                .nodeLabel(node => `Language: ${node.name} (${node.count || 0} Apps)`)
+                .nodeRelSize(5)
+                .nodeVal(node => Math.log(node.count || 1) * 3)
+                .linkWidth(link => link.value * 1.5) // Reduced width for cleaner look
+                .linkDirectionalArrowLength(4)
+                .linkDirectionalArrowRelPos(1)
+                .linkDirectionalParticles(1) // Added particle flow for dynamism
+                .linkDirectionalParticleSpeed(link => link.value * 0.005)
+                .backgroundColor(getComputedStyle(document.documentElement).getPropertyValue('--color-bg-end')) // Use CSS variable
+                .enableNodeDrag(true);
+
+            forceGraph3DInstance.cameraPosition({ z: 200 });
+
+            new ResizeObserver(entries => {
+                for (let entry of entries) {
+                    forceGraph3DInstance.width(entry.contentRect.width).height(entry.contentRect.height);
+                }
+            }).observe(container);
+        }
+        */
+            // --- 9. Core 3D ForceGraph Setup Function (Dark Theme Enhanced) ---
+        const forceGraph3DApiUrl = "{% url 'ads:chart_3d_data_api' %}";
+        // ... other API URLs like dualChartApiUrl and plotly3DApiUrl should also be defined
+
+        // --- 9. Core 3D ForceGraph Setup Function (API Wrapper) ---
+        async function initForceGraph3DAPI() {
+            const statusEl = $('#chart-3d-status');
+            statusEl.hide().text('');
+
+            if (typeof forceGraph3DApiUrl === 'undefined') {
+                statusEl.text('Error: 3D Force Graph API URL is not defined.').show();
+                console.error('forceGraph3DApiUrl is not defined.');
+                return;
+            }
+
+            try {
+                const response = await fetch(forceGraph3DApiUrl);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                // The logic inside initForceGraph3D will handle the 'No 3D data available' check.
+                initForceGraph3D(data);
+
+            } catch (error) {
+                console.error("Error fetching 3D Force Graph data:", error);
+                statusEl.text(`Failed to load 3D Force Graph data: ${error.message}`).show();
+            }
+        }
+
+        // --- 9. Core 3D ForceGraph Setup Function (Dark Theme Enhanced) ---
+        // (The original function that receives the 'data' object)
+function initForceGraph3D(data) {
+    const container = document.getElementById('three-container');
+
+    if (typeof ForceGraph3D === 'undefined') {
+        $('#chart-3d-status').text('Error: ForceGraph3D library failed to load.').show();
+        console.error('ForceGraph3D is not defined.');
+        return;
+    }
+
+    // Clear existing instance first
+    if (forceGraph3DInstance) {
+        $(container).empty();
+        forceGraph3DInstance = null;
+    }
+
+    // Check for data availability
+    if (!data || !data.nodes || data.nodes.length === 0) {
+        $('#chart-3d-status').text('No 3D data available.').show();
+        return;
+    }
+    $('#chart-3d-status').hide();
+
+    // --- UI Constants ---
+    const APP_COUNT_SCALE_FACTOR = 6;
+    const LINK_WIDTH_FACTOR = 0.8;
+
+    try {
+        // CREATE the instance
+        forceGraph3DInstance = ForceGraph3D()(container)
+            .graphData(data)
+
+            // NODE SETTINGS - Ensure different sizes based on data
+            .nodeAutoColorBy('group')
+            .nodeLabel(node => `Language: ${node.name} (${node.count || 0} Apps)`)
+            .nodeRelSize(6)
+            .nodeVal(node => {
+                // Make sure nodes have different sizes based on count
+                const count = node.count || 1;
+                return Math.max(1, Math.log(count) * APP_COUNT_SCALE_FACTOR);
+            })
+
+            // SIMPLE HOVER
+            .onNodeHover(hoveredNode => {
+                container.style.cursor = hoveredNode ? 'pointer' : 'grab';
+            })
+
+            // LINK SETTINGS
+            .linkWidth(link => link.value * LINK_WIDTH_FACTOR)
+            .linkColor(() => 'rgba(150, 150, 150, 0.4)')
+            .linkDirectionalArrowLength(4)
+            .linkDirectionalArrowRelPos(1)
+            .linkDirectionalParticles(2)
+            .linkDirectionalParticleSpeed(link => link.value * 0.007)
+
+            // SCENE SETTINGS
+            .backgroundColor(getComputedStyle(document.documentElement).getPropertyValue('--color-bg-end'))
+            .showNavInfo(true)
+            .enableNodeDrag(true)
+            .enableNavigationControls(true);
+
+        // SIMPLE CAMERA POSITION - Like your original working code
+        setTimeout(() => {
+            if (forceGraph3DInstance) {
+                // Simple camera position like your working example
+                forceGraph3DInstance.cameraPosition({ z: 200 });
+            }
+        }, 500);
+
+        // RESIZE OBSERVER
+        new ResizeObserver(entries => {
+            for (let entry of entries) {
+                if (forceGraph3DInstance) {
+                    forceGraph3DInstance
+                        .width(entry.contentRect.width)
+                        .height(entry.contentRect.height);
+                }
+            }
+        }).observe(container);
+
+        console.log('3D Force Graph initialized successfully');
+
+    } catch (error) {
+        console.error("Error initializing 3D Force Graph:", error);
+        $('#chart-3d-status').text(`Failed to initialize 3D graph: ${error.message}`).show();
+    }
+}
+
+        // --- Initialize All Charts ---
+        function initAll2DCharts(data2D, simulatedData) {
+            const labels = data2D.labels || simulatedData.labels;
+            const values = data2D.data && data2D.data[0] ? data2D.data[0] : simulatedData.counts;
+
+            const colors = getChartColors(labels.length, '0.8');
+            const primaryAccent = getChartColors(1, '1')[0];
+
+            // 1. Column Chart
+            createChart('columnChart', 'bar', {
+                labels: labels,
+                datasets: [{
+                    label: 'Application Count',
+                    data: values,
+                    backgroundColor: colors,
+                    borderColor: colors.map(c => c.replace('0.8', '1')),
+                    borderWidth: 1
+                }]
+            }, { scales: { y: { beginAtZero: true } } });
+
+            // 2. Pie Chart
+            createChart('pieChart', 'doughnut', { // Changed to Doughnut for modern look
+                labels: labels,
+                datasets: [{
+                    data: values,
+                    backgroundColor: colors.map(c => c.replace('0.8', '1')),
+                    hoverOffset: 15,
+                    borderWidth: 2,
+                    borderColor: 'var(--color-card-bg)'
+                }]
+            }, { plugins: { legend: { position: 'bottom' } } });
+
+            // 3. Line Chart
+            createChart('lineChart', 'line', {
+                labels: labels,
+                datasets: [{
+                    label: 'Application Count',
+                    data: values,
+                    borderColor: primaryAccent,
+                    tension: 0.3,
+                    fill: false,
+                    pointBackgroundColor: primaryAccent,
+                    pointRadius: 5
+                }]
+            }, { scales: { y: { beginAtZero: true } } });
+
+            // 4. Area Chart
+            createChart('areaChart', 'line', {
+                labels: labels,
+                datasets: [{
+                    label: 'Application Count',
+                    data: values,
+                    backgroundColor: primaryAccent.replace('1', '0.3'),
+                    borderColor: primaryAccent,
+                    tension: 0.3,
+                    fill: true
+                }]
+            }, { scales: { y: { beginAtZero: true } } });
+
+            // 5. Histogram (Simulated Data)
+            createChart('histogramChart', 'bar', simulatedData.histogramData, {
+                scales: {
+                    y: { beginAtZero: true, title: { display: true, text: 'Frequency (Count)', color: 'var(--color-text-secondary)' } },
+                    x: { title: { display: true, text: 'Application Size Bins', color: 'var(--color-text-secondary)' } }
+                },
+                plugins: { legend: { display: false } }
+            });
+
+            // 6. Dual Axis Chart
+            //initDualAxisChart(simulatedData);
+            initDualAxisChartAPI();
+
+            // 7. Heatmap
+            //initHeatmap(simulatedData.heatmapData);
+            initHeatmapAPI();
+
+            // 8. 3D Scatter Plot
+            //init3DScatterPlot(simulatedData.scatter3DData);
+            init3DScatterPlotAPI();
+
+            initForceGraph3DAPI();
+        }
+
+
+        // --- Document Ready: Apply Draggable UI and Fetch Data ---
+        $(document).ready(function() {
+            // --- Apply Movable Chart Logic (JQuery UI Draggable) ---
+            $(".vis-card").each(function(index) {
+                // Apply Draggable to all chart cards
+                $(this).draggable({
+                    // Only allow dragging in the bounds of the chart container
+                    containment: "#main-chart-container",
+                    // Use clone helper to maintain layout space of the original element
+                    helper: "original",
+                    // Revert to original position if dropped outside of a valid target (no targets defined, so always revert)
+                    revert: "invalid",
+                    // Increased z-index while dragging
+                    start: function() { $(this).css('z-index', 1000); },
+                    stop: function() { $(this).css('z-index', 10); } // Reset on stop
+                });
+
+                // Set initial position explicitly to make dragging reliable in flex layout
+                $(this).css({
+                    position: 'relative', // Ensure they are positioned correctly
+                });
+            });
+
+            // --- Data Fetching (Original Logic Retained) ---
+            const simulatedData = generateSimulatedData();
+
+            // 1. Fetch 2D Data
+            $.ajax({
+                url: "{% url 'ads:chart_2d_data_api' %}",
+                success: (data2D) => initAll2DCharts(data2D, simulatedData),
+                error: function(xhr, status, error) {
+                    console.error("Error fetching 2D data:", error);
+                    initAll2DCharts({ labels: [], data: [] }, simulatedData);
+                    $('#chart-column-status').text(`Error loading 2D chart data. Using simulated fallback. Status: ${status}`).show();
+                }
+            });
+
+            // 2. Fetch 3D Data
+            fetch("{% url 'ads:chart_3d_data_api' %}")
+                .then(response => {
+                    if (!response.ok) { throw new Error(`HTTP error! Status: ${response.status}`); }
+                    return response.json();
+                })
+                .then(data => {
+                    // Need to generate a 'group' property for auto-coloring in the 3D graph if missing
+                    if (data.nodes) {
+                        data.nodes = data.nodes.map((node, index) => ({
+                            ...node,
+                            group: node.group || Math.floor(Math.random() * 5) // Fallback group
+                        }));
+                    }
+                    initForceGraph3D(data);
+                })
+                .catch(error => {
+                    $('#chart-3d-status').text(`Error fetching 3D data: ${error.message}`).show();
+                    console.error('Error fetching 3D data:', error);
+                    initForceGraph3D({ nodes: [], links: [] });
+                });
+        });
+
+                // --- Utility: Dynamic Color Palette (REVISED MONOCHROMATIC/ANALOGOUS) ---
+        function getChartColors(count, opacity = '0.7') {
+            // New base colors focus on the Blue-Green (Teal/Cyan) family
+            // for a sophisticated, non-rainbow, high-contrast look on dark mode.
+            const baseColors = [
+                'rgb(6, 182, 212)',  /* Cyan-500 (Base) */
+                'rgb(16, 185, 129)', /* Emerald-500 (Analogous) */
+                'rgb(59, 130, 246)', /* Blue-500 (Primary Accent) */
+                'rgb(45, 212, 191)', /* Teal-400 (Lighter Tint) */
+                'rgb(103, 232, 249)',/* Cyan-300 (Very Light Tint) */
+                'rgb(20, 150, 100)', /* Darker Emerald (Shade) */
+                'rgb(25, 125, 200)'  /* Darker Blue (Shade) */
+            ];
+            let result = [];
+            for (let i = 0; i < count; i++) {
+                const rgb = baseColors[i % baseColors.length].match(/\d+/g);
+                // Adjust opacity for different chart types (e.g., lower for area fills)
+                result.push(`rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${opacity})`);
+            }
+            return result;
+        }
+
+
+// --- Enlarge/Modal Functionality ---
+
+        // Append the backdrop once when the document is ready
+        $('body').append('<div id="chart-modal-backdrop" class="modal-backdrop" style="display: none;"></div>');
+        const $backdrop = $('#chart-modal-backdrop');
+
+        function redrawChart(chartId) {
+            const chartInstance = chart2dInstances[chartId];
+            if (chartInstance) {
+                // For Chart.js instances, this forces a full resize and redraw
+                chartInstance.resize();
+            } else if (chartId === 'plotly-container') {
+                // For Plotly, use Plotly.Plots.resize
+                if (typeof Plotly !== 'undefined') {
+                    Plotly.Plots.resize(document.getElementById(chartId));
+                }
+            } else if (chartId === 'three-container' && forceGraph3DInstance) {
+                // For ForceGraph3D, the ResizeObserver should handle it,
+                // but you can manually force a resize if necessary:
+                // forceGraph3DInstance.width(container.clientWidth).height(container.clientHeight);
+            } else if (chartId === 'heatmapCanvas') {
+                // For the custom heatmap, you need to manually trigger the resize/redraw logic.
+                // Assuming you expose a function or trigger the window resize event.
+                $(window).trigger('resize'); // Triggers the embedded ResizeObserver logic
+            }
+        }
+
+        // Handle card click to enlarge
+        $(".vis-card").on('click', function(e) {
+            // Check if click originated from an interactive element (like a button or a draggable action)
+            if ($(e.target).is('canvas, button, a, input, textarea, .close-enlarge-btn')) {
+                return;
+            }
+
+        const $card = $(this);
+        const cardId = $card.attr('id');
+        const $chartWrapper = $card.find('.chart-canvas-wrapper, #plotly-container, #three-container');
+        const $canvas = $chartWrapper.find('canvas, #plotly-container, #three-container');
+
+        // FIX 1: Declare chartElementId using 'let' at the top of the scope
+        let chartElementId = $canvas.attr('id'); // Initialize the variable here
+
+        if ($card.hasClass('enlarged')) {
+            return; // Already enlarged, do nothing
+        }
+
+        // 1. Store original position and size
+        $card.data('original-style', $card.attr('style'));
+        $card.data('original-parent', $card.parent()[0]);
+
+        // 2. Temporarily disable draggable to allow user interaction with the chart
+        $card.draggable("disable");
+
+        // 3. Move card to the backdrop and add enlarged class
+        $backdrop.empty().append($card).show();
+        $card.addClass('enlarged');
+
+        // 4. Add close button (if it doesn't exist)
+        if ($card.find('.close-enlarge-btn').length === 0) {
+            $card.prepend('<button class="close-enlarge-btn">×</button>');
+        }
+
+        // 5. Redraw the chart inside the new, larger container
+        // Now we check and re-assign the *existing* 'chartElementId' variable.
+        // FIX 2: Remove the illegal 'const chartElementId = $canvas.attr('id');' declaration here.
+        if (cardId === 'plotly-card') {
+            chartElementId = 'plotly-container'; // Re-assignment is valid with 'let'
+        }
+
+        if (chartElementId) {
+            // Wait for the CSS transition/DOM reflow before forcing the resize
+            setTimeout(() => redrawChart(chartElementId), 50);
+        }
+    });
+
+        // Close functionality: delegated event handler for dynamic close button
+        // Also closes if the backdrop is clicked (if the target isn't the card itself)
+        $('body').on('click', '.close-enlarge-btn, #chart-modal-backdrop', function(e) {
+            // Prevent closing if the click target is the enlarged card itself
+            if ($(e.target).closest('.vis-card.enlarged').length && !$(e.target).hasClass('close-enlarge-btn') && $(e.target).attr('id') !== 'chart-modal-backdrop') {
+                return;
+            }
+
+            const $card = $('.vis-card.enlarged');
+            if ($card.length === 0) return; // Nothing to close
+
+            // 1. Remove enlarged class and close button
+            $card.removeClass('enlarged');
+            $card.find('.close-enlarge-btn').remove();
+
+            // 2. Restore original position and size
+            $card.attr('style', $card.data('original-style') || '');
+
+            // 3. Move card back to its original parent
+            const originalParent = $card.data('original-parent');
+            if (originalParent) {
+                $(originalParent).prepend($card); // Prepend to maintain order simplicity
+            } else {
+                // Fallback to putting it back in the main container if original parent is lost
+                $("#main-chart-container").prepend($card);
+            }
+
+            // 4. Re-enable draggable
+            $card.draggable("enable");
+
+            // 5. Hide the backdrop
+            $backdrop.hide();
+
+            // 6. Redraw the chart in its original size container
+            const $chartWrapper = $card.find('.chart-canvas-wrapper, #plotly-container, #three-container');
+            const $canvas = $chartWrapper.find('canvas, #plotly-container, #three-container');
+
+            let chartElementId = $canvas.attr('id'); // Change const to let
+            const closedCardId = $card.attr('id');
+
+            if (closedCardId === 'plotly-card') {
+                chartElementId = 'plotly-container';
+            }
+
+            if (chartElementId) {
+                setTimeout(() => redrawChart(chartElementId), 50);
+            }
+        });
+    </script>
+ <script type="text/javascript">
+  if (document.addEventListener) {
+      document.addEventListener('contextmenu', function (e) {
+          e.preventDefault();
+      }, false);
+  } else {
+      document.attachEvent('oncontextmenu', function () {
+          window.event.returnValue = false;
+      });
+  }
+</script>
+<script type="text/javascript">
+  function disableClick(){
+    document.onclick = function(event){
+      if (event.button == 2) {
+        alert('Right Click Message');
+        return false;
+      }
+    }
+  }
+</script>
+<script type="text/javascript">
+  document.addEventListener("keydown", function(e){
+    if (e.ctrlKey || e.keyCode == 123) {
+      e.stopPropagation();
+      e.preventDefault();
+    }
+  });
+</script>
+
+      <script src="https://cdn.jsdelivr.net/npm/@docsearch/js@alpha"></script>
+      <script>
+        docsearch({
+          container: '#docsearch',
+          appId: 'IQRAP6YJPJ',
+          indexName: 'webtechnodeveloper_pythonanywhere_com_iqrap6yjpj_pages',
+          apiKey: '9a60f3c3a16d6613a3439e42b334926d',
+          transformItems: function(hits) {
+            var domain = window.location.origin + "/";
+            hits.forEach(function(hit) {
+              if (! hit.url.startsWith(domain)) {
+                hit.url = hit.url.replace(/^https?:\/\/[^\/]+\//, domain);
+              }
+            });
+            return hits;
+          }
+        });
+      </script>
+{% endblock %}

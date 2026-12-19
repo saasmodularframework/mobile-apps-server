@@ -1,0 +1,593 @@
+{% extends 'base_menu.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block head %}
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+
+        <link
+      href="https://cdn.jsdelivr.net/npm/@docsearch/css@alpha"
+      media="screen"
+      rel="stylesheet" />
+          <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        a, footer a, .footer a {
+  color: #007BFF;
+  text-decoration: none;
+  text-shadow: none !important;
+}
+
+a:hover, footer a:hover, .footer a:hover {
+  text-decoration: underline;
+}
+[data-bs-theme="dark"] body {
+    background-color: transparent !important;
+    background-image: linear-gradient(to right, #9ca3af, #e5e7eb) !important;
+    background-attachment: fixed;
+}
+
+.custom-tooltip-link {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    font-weight: bold;
+    text-decoration: none;
+    color: inherit;
+}
+
+.yellow-tooltip .tooltip-inner {
+    background-color: #C0C5F0;
+    color: #000000;
+    border: 1px solid #cddc39;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+
+    padding: 16px 20px;
+    max-width: 340px;
+    text-align: left;
+}
+
+.tooltip-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+}
+
+.tooltip-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    font-size: 0.9em;
+    font-weight: 500;
+    color: #6c757d;
+    font-weight: bold;
+    line-height: 1.0;
+}
+
+.tooltip-header .bi-box-arrow-up-right {
+    font-size: 1.2em;
+    font-weight: bold;
+
+}
+
+
+.tooltip-url {
+    display: block;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 0.95em;
+    word-break: break-all;
+    color: #000000;
+}
+
+.yellow-tooltip.bs-tooltip-top .bb-id,
+.yellow-tooltip.bs-tooltip-top .tooltip-arrow::before {
+    border-top-color: #C0C5F0;
+}
+
+
+ul.tech-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+}
+
+li {
+    display: block;
+    width: 100%;
+    clear: both;
+    margin-bottom: 12px;
+}
+
+a[target="_blank"] {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+
+a[target="_blank"]::after {
+    content: "" !important;
+    display: inline-block !important;
+    width: 1em !important;
+    height: 1em !important;
+    margin-left: 6px !important;
+    background-color: currentColor !important;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z'%3E%3C/path%3E%3C/svg%3E") !important;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z'%3E%3C/path%3E%3C/svg%3E") !important;
+     /*
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M17 7H7M17 7V17'/%3E%3C/svg%3E") !important;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M17 7H7M17 7V17'/%3E%3C/svg%3E") !important;
+    */
+    /*
+    <svg viewBox="0 0 384 512" fill="currentColor" style="overflow:visible" class="gb-icon ml-0.5 inline size-3 links-accent:text-tint-subtle"><path fill="currentColor" d="M360 64c13.3 0 24 10.7 24 24l0 240c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-182.1-295 295c-9.4 9.4-24.6 9.4-33.9 0S-2.3 416.4 7 407l295-295-182.1 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l240 0z"></path></svg
+    */
+    -size: contain !important;
+    -webkit-mask-size: contain !important;
+    mask-repeat: no-repeat !important;
+    -webkit-mask-repeat: no-repeat !important;
+    transform: translateY(-5px);
+    transition: transform 0.3s ease;
+    opacity: 0.8 !important;
+}
+
+
+a[target="_blank"]:hover::after {
+    opacity: 1 !important;
+    transform: translate(1px, -1px);/*-5;-4*/
+}
+                canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    #main-content {
+        background: transparent !important;
+    }
+        :root {
+            --primary: #657b99;
+            --secondary: #A9907E;
+        }
+
+        body {
+            /*background: url('{% static "background.gif" %}') no-repeat center center fixed;*/
+            background-size: cover;
+            /*background: url('{% static "pattern.png" %}') repeat center center fixed;*/
+            /*background-color: #002d45;*//*#DFDBE5*/
+            background-color: transparent;
+            /*background-color: #9CAFAA;#5c5470 #49516e #667F92*/
+            color: #484f4f;/*#49516e*/
+            /*font-family: Arial, sans-serif;*/
+            /*font-family: 'Courier New', Courier, monospace;  # Monospace font for a "circuit" feel */
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);  /* Dark shadow effect */
+            transition: background-color 0.3s, color 0.3s;
+            padding-bottom: 90px;
+        }
+
+        * {
+          font-family: "Fira Code", monospace;
+          font-weight: bold;
+        }
+
+        .dark {
+            background: none;
+            background-color: transparent; /*#546e7a  #607d8b #9CAFAA*/
+            /*background: url('{% static "background-dark.gif" %}') no-repeat center center fixed;*/
+            background-size: cover;
+            color: #8ca3a3;/*#d1d5db*/
+        }
+
+
+.container {
+  width: 80%;
+  margin: 0 auto;
+  /*font-family: 'Times New Roman', Times, serif;*/
+  line-height: 1.8;
+  padding: 20px;
+  /*background-color: #f9f9f9;*/
+}
+
+h1 {
+  text-align: center;
+  font-size: 1.5rem;
+  margin-top: 40px;
+  color: #333;
+  text-decoration: underline;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-top: 30px;
+  font-weight: bold;
+  color: #000;
+  margin-bottom: 1rem;
+}
+
+p {
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+  text-align: justify;
+}
+
+.dark h1 {
+    color: #8ca3a3;
+}
+
+.dark p {
+    color: #8ca3a3;
+}
+
+strong {
+  font-weight: bold;
+  color: #000;
+}
+
+/* Section Headers Styling */
+h2::before {
+  content: "§ ";
+  color: #000;
+  font-size: 1.8rem;
+  font-weight: normal;
+}
+
+h1::before {
+  content: "DATA PROCESSING AGREEMENT - GDPR COMPLIANCE\A";
+  white-space: pre-line;
+  font-size: 1.2rem;
+  text-decoration: underline;
+  margin-bottom: 30px;
+}
+
+/* Paragraph Styling */
+p {
+  font-size: 0.75rem;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* Sectioned Text: Makes the terms more readable */
+ul {
+  font-size: 0.75rem;
+  margin-left: 40px;
+}
+
+ul li {
+  margin-bottom: 10px;
+}
+
+/* Make sure links appear in blue */
+a {
+  color: #007BFF;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Mobile Responsive Adjustments */
+@media screen and (max-width: 768px) {
+  .container {
+    width: 95%;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1rem;
+  }
+
+  p {
+    font-size: 0.75rem;
+  }
+
+  ul {
+    margin-left: 20px;
+  }
+}
+
+
+
+        /* The switch - the box around the slider */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        /* Hide default HTML checkbox */
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        /* The slider */
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px; /* Rounded corners */
+        }
+
+        /* The slider before the check */
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%; /* Round dot */
+        }
+
+        /* Checkbox checked state */
+        input:checked + .slider {
+            background-color: #1f2937; /* Color when checked */
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px); /* Move the dot when checked */
+        }
+
+
+                /* Scroll to Top Button Styles */
+        #scrollToTopBtn {
+            position: fixed;
+            bottom: 2px;
+            right: 15px;
+            z-index: 100;
+            display: none; /* Hidden by default */
+            background-color: transparent; /* #0c1845; Adjust as needed */
+            color: dimgray;
+            border: 2px solid #565F61;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        #scrollToTopBtn:hover {
+            background-color: #484f4f; /* Background color on hover */
+            color: white; /* Text color on hover */
+        }
+
+.btn {
+    font-weight: bold;
+}
+
+.dropdown-toggle {
+    font-weight: bold;
+}
+
+    #docsearch {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%
+}
+
+.DocSearch-Button-Placeholder {
+    color: #036
+}
+    </style>
+                    <script async src="https://ga.jspm.io/npm:es-module-shims@1.5.1/dist/es-module-shims.js" crossorigin="anonymous"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.165.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.165.0/examples/jsm/"
+        }
+      }
+    </script>
+{% endblock %}
+
+{% block content %}
+ 
+<script type="text/javascript">
+  if (document.addEventListener) {
+      document.addEventListener('contextmenu', function (e) {
+          e.preventDefault();
+      }, false);
+  } else {
+      document.attachEvent('oncontextmenu', function () {
+          window.event.returnValue = false;
+      });
+  }
+</script>
+<script type="text/javascript">
+  function disableClick(){
+    document.onclick = function(event){
+      if (event.button == 2) {
+        alert('Right Click Message');
+        return false;
+      }
+    }
+  }
+</script>
+<script type="text/javascript">
+  document.addEventListener("keydown", function(e){
+    if (e.ctrlKey || e.keyCode == 123) {
+      e.stopPropagation();
+      e.preventDefault();
+    }
+  });
+</script>
+
+<script>
+  const toggle = document.getElementById('theme-toggle'); // The toggle switch
+  const paragraphs = document.querySelectorAll('.theme-text p'); // All p elements inside .theme-text
+
+  // Function to apply dark theme
+  function applyDarkTheme() {
+    paragraphs.forEach(p => {
+      p.style.color = '#8ca3a3'; // Set text color to light gray in dark theme
+    });
+    localStorage.setItem('theme', 'dark'); // Save preference in localStorage
+  }
+
+  // Function to apply light theme
+  function applyLightTheme() {
+    paragraphs.forEach(p => {
+      p.style.color = '#8ca3a3'; // Reset text color to default in light theme
+    });
+    localStorage.setItem('theme', 'light'); // Save preference in localStorage
+  }
+
+  // Check saved theme preference from localStorage on page load
+  if (localStorage.getItem('theme') === 'dark') {
+    applyDarkTheme();
+    toggle.checked = true; // Set the toggle switch to dark theme
+  } else {
+    applyLightTheme();
+    toggle.checked = false; // Set the toggle switch to light theme
+  }
+
+  // Event listener for theme toggle switch
+  toggle.addEventListener('change', () => {
+    if (toggle.checked) {
+      applyDarkTheme(); // Apply dark theme
+    } else {
+      applyLightTheme(); // Apply light theme
+    }
+  });
+</script>
+
+      <script src="https://cdn.jsdelivr.net/npm/@docsearch/js@alpha"></script>
+      <script>
+        docsearch({
+          container: '#docsearch',
+          appId: 'IQRAP6YJPJ',
+          indexName: 'webtechnodeveloper_pythonanywhere_com_iqrap6yjpj_pages',
+          apiKey: '9a60f3c3a16d6613a3439e42b334926d',
+          transformItems: function(hits) {
+            var domain = window.location.origin + "/";
+            hits.forEach(function(hit) {
+              if (! hit.url.startsWith(domain)) {
+                hit.url = hit.url.replace(/^https?:\/\/[^\/]+\//, domain);
+              }
+            });
+            return hits;
+          }
+        });
+      </script>
+    <script type="module">
+        import * as THREE from "three";
+        import { SimplexNoise } from "three/addons/math/SimplexNoise.js";
+
+        console.clear();
+
+        var scene = new THREE.Scene();
+
+        const themes = {
+            light: {
+                bg: new THREE.Color('#808D9C'),
+                dots: new THREE.Color('#9C4E0B')
+            },
+            dark: {
+                bg: new THREE.Color('#807d6e'),
+                dots: new THREE.Color('#FFFFFF')
+            }
+        };
+
+        const isDarkInitially = document.body.classList.contains('dark');
+        scene.background = isDarkInitially ? themes.dark.bg : themes.light.bg;
+
+        var camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0, 5);
+        camera.lookAt(scene.position);
+
+        var renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setAnimationLoop(animationLoop);
+        document.body.appendChild(renderer.domElement);
+
+        var targetMouseX = 0, targetMouseY = 0;
+        var currentMouseX = 0, currentMouseY = 0;
+
+        window.addEventListener("mousemove", (event) => {
+            targetMouseX = (event.clientX / window.innerWidth) * 2 - 1;
+            targetMouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+        });
+
+        window.addEventListener("resize", () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        var geometry = new THREE.PlaneGeometry(10, 7, 150, 100),
+            pos = geometry.getAttribute('position'),
+            simplex = new SimplexNoise();
+
+        var pointsMaterial = new THREE.PointsMaterial({
+            size: 0.015,
+            color: isDarkInitially ? themes.dark.dots : themes.light.dots
+        });
+
+        var waves = new THREE.Points(geometry, pointsMaterial);
+
+        scene.add(waves);
+
+        const observer = new MutationObserver(() => {
+            const isDark = document.body.classList.contains('dark');
+
+
+            scene.background = isDark ? themes.dark.bg : themes.light.bg;
+            pointsMaterial.color = isDark ? themes.dark.dots : themes.light.dots;
+        });
+
+
+        observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+        function animationLoop(t) {
+            for (var i = 0; i < pos.count; i++) {
+                var x = pos.getX(i),
+                    y = pos.getY(i),
+                    z = 0.4 * simplex.noise3d(x / 2, y / 2, t / 1800);
+
+                pos.setZ(i, z);
+            }
+            pos.needsUpdate = true;
+
+            currentMouseX += (targetMouseX - currentMouseX) * 0.05;
+            currentMouseY += (targetMouseY - currentMouseY) * 0.05;
+
+            waves.rotation.y = currentMouseX * 0.25;
+            waves.rotation.x = -currentMouseY * 0.25;
+
+            renderer.render(scene, camera);
+        }
+    </script>
+            <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    });
+</script>
+{% endblock %}
