@@ -4,6 +4,7 @@ import '../data/docs/gdpr_compliance_doc.dart';
 import '../routes.dart';
 import '../theme/app_widgets.dart';
 import '../widgets/breadcrumb.dart';
+import '../widgets/curved_color_inserts.dart';
 import '../widgets/doc_view.dart';
 import '../widgets/gif_stack_carousel.dart';
 import '../widgets/page_shell.dart';
@@ -21,7 +22,7 @@ class GdprCompliancePage extends StatelessWidget {
             AppHeading(gdprComplianceTitle, subtitle: gdprComplianceSubtitle.isEmpty ? null : gdprComplianceSubtitle, size: 28),
             const Align(alignment: Alignment.centerLeft, child: GifStackCarousel()),
             const SizedBox(height: 16),
-            const DocView(blocks: gdprComplianceBlocks),
+            const CurvedColorInserts(child: DocView(blocks: gdprComplianceBlocks)),
           ],
         ),
       );

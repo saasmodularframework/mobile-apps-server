@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 
 import '../app_state.dart';
 import 'app_theme.dart';
+import 'kaleidoscope_pattern.dart';
 
 class AppBackground extends StatelessWidget {
   final Widget child;
@@ -30,6 +31,8 @@ class AppBackground extends StatelessWidget {
 
   static const bool enabled = true;
 
+  static const bool patternEnabled = true;
+
   @override
   Widget build(BuildContext context) => Stack(
         fit: StackFit.expand,
@@ -48,6 +51,17 @@ class AppBackground extends StatelessWidget {
                       blobOpacity: dark ? 0.72 : 0.60,
                       child: const SizedBox.expand(),
                     ),
+                  ),
+                ),
+              ),
+            ),
+          if (patternEnabled)
+            Positioned.fill(
+              child: IgnorePointer(
+                child: RepaintBoundary(
+                  child: ValueListenableBuilder<bool>(
+                    valueListenable: AppState.dark,
+                    builder: (context, dark, _) => AppKaleidoscopePattern(dark: dark),
                   ),
                 ),
               ),

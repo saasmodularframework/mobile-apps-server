@@ -1,0 +1,1 @@
+{"isEntrypoint":true,"deps":["analyzer|lib/analysis_rule/analysis_rule.dart","analyzer|lib/dart/ast/ast.dart","meta|lib/meta.dart"],"parts":["analyzer|lib/analysis_rule/rule_handler.g.dart"],"conditionalDeps":[],"sdkDeps":[],"hasMain":false}

@@ -11,6 +11,8 @@
         "anim_search_bar",
         "badges",
         "bokeh_lava_gradient",
+        "curved_labeled_navigation_bar",
+        "curved_navigation_bar",
         "flutter",
         "flutter_angle",
         "flutter_carousel_widget",
@@ -27,6 +29,7 @@
         "navigation_panel",
         "path",
         "path_provider",
+        "pattern_box",
         "pointer_interceptor",
         "retro_desktop_ui",
         "rounded_expansion_tile",
@@ -81,6 +84,30 @@
         "stream_channel",
         "test_api",
         "vector_math"
+      ]
+    },
+    {
+      "name": "curved_labeled_navigation_bar",
+      "version": "2.0.6",
+      "dependencies": [
+        "flutter",
+        "meta",
+        "universal_io"
+      ]
+    },
+    {
+      "name": "curved_navigation_bar",
+      "version": "1.0.6",
+      "dependencies": [
+        "flutter",
+        "meta"
+      ]
+    },
+    {
+      "name": "pattern_box",
+      "version": "0.5.4",
+      "dependencies": [
+        "flutter"
       ]
     },
     {
@@ -1313,6 +1340,15 @@
         "collection",
         "meta",
         "pub_semver"
+      ]
+    },
+    {
+      "name": "universal_io",
+      "version": "2.3.1",
+      "dependencies": [
+        "collection",
+        "meta",
+        "typed_data"
       ]
     }
   ],
