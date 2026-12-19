@@ -65,7 +65,7 @@ class _HomePageState extends State<HomePage> {
                         padding: const EdgeInsets.symmetric(horizontal: 6),
                         child: MetallicBorderButton(
                           key: ValueKey(btnColor),
-                          text: 'ABOUT APPLICATIONS',
+                          text: 'About Applications',
                           color: btnColor,
                           material: const MetalMaterialConfig.brushedSteel(),
                           onPressed: () => navigate(context, Routes.about),
@@ -77,7 +77,7 @@ class _HomePageState extends State<HomePage> {
                         padding: const EdgeInsets.symmetric(horizontal: 6),
                         child: MetallicBorderButton(
                           key: ValueKey(btnColor),
-                          text: 'SERVICES',
+                          text: 'Services',
                           color: btnColor,
                           material: const MetalMaterialConfig.brushedSteel(),
                           onPressed: () => navigate(context, Routes.services),
@@ -89,7 +89,7 @@ class _HomePageState extends State<HomePage> {
                         padding: const EdgeInsets.symmetric(horizontal: 6),
                         child: MetallicBorderButton(
                           key: ValueKey(btnColor),
-                          text: 'CASE STUDIES',
+                          text: 'Case Studies',
                           color: btnColor,
                           material: const MetalMaterialConfig.brushedSteel(),
                           onPressed: () =>
@@ -102,10 +102,22 @@ class _HomePageState extends State<HomePage> {
                         padding: const EdgeInsets.symmetric(horizontal: 6),
                         child: MetallicBorderButton(
                           key: ValueKey(btnColor),
-                          text: 'OPEN ARCHIVE',
+                          text: 'Open Archive',
                           color: btnColor,
                           material: const MetalMaterialConfig.brushedSteel(),
                           onPressed: () => navigate(context, Routes.library),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 6),
+                        child: MetallicBorderButton(
+                          key: ValueKey(btnColor),
+                          text: 'History of Applications',
+                          color: btnColor,
+                          material: const MetalMaterialConfig.brushedSteel(),
+                          onPressed: () => navigate(context, Routes.history),
                         ),
                       ),
                     ),

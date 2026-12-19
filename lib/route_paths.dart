@@ -1,5 +1,6 @@
 
 import 'data/applications.dart';
+import 'data/history.dart';
 import 'data/instances.dart';
 import 'data/products_seed.dart';
 
@@ -11,6 +12,7 @@ class Routes {
   static const about = '/about-saas-products';
   static const library = '/library';
   static const geometry = '/geometry';
+  static const history = '/history-of-applications';
   static const services = '/services';
   static const caseStudies = '/case-studies';
   static const browserFiles = '/browser-files';
@@ -46,6 +48,7 @@ class Routes {
     ('GDPR Feedback', gdprFeedback),
   ];
 
+  static String specification(String slug) => '$history/$slug$kSpecificationSuffix';
   static String page(String slug) => '/p/$slug';
   static String application(String slug, String appSlug) => '/p/$slug/$appSlug';
   static String instance(Section s, int number) => '${s.path}/${instanceSlug(number)}';
@@ -56,6 +59,8 @@ List<String> allRoutePaths() => [
       Routes.about,
       Routes.library,
       Routes.geometry,
+      Routes.history,
+      for (final h in kHistory) Routes.specification(h.slug),
       Routes.services,
       Routes.caseStudies,
       for (final d in Routes.documents) d.$2,

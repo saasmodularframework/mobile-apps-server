@@ -9,17 +9,20 @@ import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
 
 import 'app_state.dart';
 import 'data/applications.dart';
+import 'data/history.dart';
 import 'pages/about_saas_products.dart';
 import 'pages/application_page.dart';
 import 'pages/doc_pages.dart';
 import 'data/instances.dart';
 import 'pages/geometry_page.dart';
+import 'pages/history_page.dart';
 import 'pages/home_page.dart';
 import 'pages/instance_page.dart';
 import 'pages/library_page.dart';
 import 'pages/not_found_page.dart';
 import 'pages/sample_page.dart';
 import 'pages/section_page.dart';
+import 'pages/specification_page.dart';
 import 'routes.dart';
 import 'theme/app_theme.dart';
 
@@ -94,6 +97,12 @@ Route<void> _onGenerateRoute(RouteSettings settings) {
   } else if (path == Routes.geometry) {
     title = '3D Geometry';
     page = const GeometryPage();
+  } else if (path == Routes.history) {
+    title = historyTitle;
+    page = const HistoryPage();
+  } else if (historyEntryForPath(path, Routes.history) case final HistoryEntry entry) {
+    title = '${entry.display} specification';
+    page = SpecificationPage(key: ValueKey(path), slug: entry.slug);
   } else if (path == Routes.services || path == Routes.caseStudies) {
     final section = path == Routes.services ? Section.services : Section.caseStudies;
     title = section.label;

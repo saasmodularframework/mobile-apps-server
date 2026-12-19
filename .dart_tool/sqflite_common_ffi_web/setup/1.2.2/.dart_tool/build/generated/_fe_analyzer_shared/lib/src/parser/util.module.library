@@ -1,0 +1,1 @@
+{"isEntrypoint":false,"deps":["_fe_analyzer_shared|lib/src/messages/codes.dart","_fe_analyzer_shared|lib/src/scanner/scanner.dart","_fe_analyzer_shared|lib/src/scanner/token.dart","_fe_analyzer_shared|lib/src/parser/parser_impl.dart","_fe_analyzer_shared|lib/src/parser/type_info.dart"],"parts":[],"conditionalDeps":[],"sdkDeps":["typed_data"],"hasMain":false}

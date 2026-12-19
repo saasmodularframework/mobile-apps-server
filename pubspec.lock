@@ -190,6 +190,14 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  flutter_advanced_table:
+    dependency: "direct main"
+    description:
+      name: flutter_advanced_table
+      sha256: "21462ca7ce2e2db5fcc1baa9639552ee69d2f93eb98487fa09214598c2e244d1"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.1.5"
   flutter_angle:
     dependency: "direct main"
     description:
@@ -501,6 +509,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.0.0"
+  parallax_cards:
+    dependency: "direct main"
+    description:
+      name: parallax_cards
+      sha256: ff963e438c0d4730337222cb0098e2ed5774fff5435117b3fc67d8e7779e6f50
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.2"
   path:
     dependency: "direct main"
     description:
@@ -1066,6 +1082,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.4.4"
+  vertical_timeline_widget:
+    dependency: "direct main"
+    description:
+      name: vertical_timeline_widget
+      sha256: "2d03871695d1871f4a3d3efe0c702d214de522cf77466c5b85c920d138fe03e6"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.0.7"
   video_player:
     dependency: "direct main"
     description:

@@ -26,6 +26,7 @@ class AppFooter extends StatelessWidget {
               RetroDesktopButton.text(('Services').toUpperCase(), onPressed: () => navigate(context, Routes.services)),
               RetroDesktopButton.text(('Case Studies').toUpperCase(), onPressed: () => navigate(context, Routes.caseStudies)),
               RetroDesktopButton.text(('Archive').toUpperCase(), onPressed: () => navigate(context, Routes.library)),
+              RetroDesktopButton.text(('History of Applications').toUpperCase(), onPressed: () => navigate(context, Routes.history)),
             ],
           ),
           const SizedBox(height: 4),
