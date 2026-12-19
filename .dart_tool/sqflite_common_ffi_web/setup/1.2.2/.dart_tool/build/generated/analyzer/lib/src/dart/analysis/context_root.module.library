@@ -1,1 +1,0 @@
-{"isEntrypoint":false,"deps":["_fe_analyzer_shared|lib/src/scanner/characters.dart","analyzer|lib/dart/analysis/context_root.dart","analyzer|lib/file_system/file_system.dart","analyzer|lib/src/util/path_subtree_set.dart","analyzer|lib/src/workspace/workspace.dart","glob|lib/glob.dart"],"parts":[],"conditionalDeps":[],"sdkDeps":["collection"],"hasMain":false}
