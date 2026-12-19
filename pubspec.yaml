@@ -50,6 +50,9 @@ dependencies:
   pattern_box: ^0.5.4
   curved_navigation_bar: ^1.0.6
   curved_labeled_navigation_bar: ^2.0.6
+  vertical_timeline_widget: ^0.0.7
+  parallax_cards: ^1.0.2
+  flutter_advanced_table: ^1.1.5
 
 dev_dependencies:
   flutter_test:
