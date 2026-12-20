@@ -30,7 +30,6 @@ class AppBackground extends StatelessWidget {
   ];
 
   static const bool enabled = true;
-
   static const bool patternEnabled = true;
 
   @override

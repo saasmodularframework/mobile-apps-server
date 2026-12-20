@@ -13,6 +13,7 @@ import '../widgets/breadcrumb.dart';
 import '../widgets/db_image.dart';
 import '../widgets/jpg_carousel.dart';
 import '../widgets/page_shell.dart';
+import '../widgets/product_auto_slider.dart';
 import '../widgets/term_search_bar.dart';
 
 Color _buttonColor(bool isDark) =>
@@ -65,7 +66,7 @@ class _HomePageState extends State<HomePage> {
                         padding: const EdgeInsets.symmetric(horizontal: 6),
                         child: MetallicBorderButton(
                           key: ValueKey(btnColor),
-                          text: 'About Applications',
+                          text: 'ABOUT APPLICATIONS',
                           color: btnColor,
                           material: const MetalMaterialConfig.brushedSteel(),
                           onPressed: () => navigate(context, Routes.about),
@@ -77,7 +78,7 @@ class _HomePageState extends State<HomePage> {
                         padding: const EdgeInsets.symmetric(horizontal: 6),
                         child: MetallicBorderButton(
                           key: ValueKey(btnColor),
-                          text: 'Services',
+                          text: 'SERVICES',
                           color: btnColor,
                           material: const MetalMaterialConfig.brushedSteel(),
                           onPressed: () => navigate(context, Routes.services),
@@ -89,7 +90,7 @@ class _HomePageState extends State<HomePage> {
                         padding: const EdgeInsets.symmetric(horizontal: 6),
                         child: MetallicBorderButton(
                           key: ValueKey(btnColor),
-                          text: 'Case Studies',
+                          text: 'CASE STUDIES',
                           color: btnColor,
                           material: const MetalMaterialConfig.brushedSteel(),
                           onPressed: () =>
@@ -102,29 +103,49 @@ class _HomePageState extends State<HomePage> {
                         padding: const EdgeInsets.symmetric(horizontal: 6),
                         child: MetallicBorderButton(
                           key: ValueKey(btnColor),
-                          text: 'Open Archive',
+                          text: 'OPEN ARCHIVE',
                           color: btnColor,
                           material: const MetalMaterialConfig.brushedSteel(),
                           onPressed: () => navigate(context, Routes.library),
                         ),
                       ),
                     ),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 6),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Center(
+                  child: Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: [
+                      SizedBox(
+                        width: 300,
                         child: MetallicBorderButton(
                           key: ValueKey(btnColor),
-                          text: 'History of Applications',
+                          text: 'SEQUENCE OF APPLICATIONS',
                           color: btnColor,
                           material: const MetalMaterialConfig.brushedSteel(),
-                          onPressed: () => navigate(context, Routes.history),
+                          onPressed: () => navigate(context, Routes.applicationsSequence),
                         ),
                       ),
-                    ),
-                  ],
+                      SizedBox(
+                        width: 300,
+                        child: MetallicBorderButton(
+                          key: ValueKey(btnColor),
+                          text: 'IMAGE GLOSSARY',
+                          color: btnColor,
+                          material: const MetalMaterialConfig.brushedSteel(),
+                          onPressed: () => navigate(context, Routes.imageGlossary),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 18),
                 const JpgCarousel(),
+                const AppHeading('Products', size: 20),
+                const ProductAutoSlider(),
                 const AppHeading('Overview', size: 20),
                 AsyncBody<List<Product>>(
                   future: _pages,

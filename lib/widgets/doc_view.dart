@@ -118,7 +118,7 @@ class _RichSpansState extends State<RichSpans> {
         );
       }
       children.add(TextSpan(
-        text: s.code ? s.text : s.text.toUpperCase(), 
+        text: s.code ? s.text : s.text.toUpperCase(), // inline code keeps its case
         style: style,
         recognizer: tap,
         mouseCursor: href != null ? SystemMouseCursors.click : MouseCursor.defer,

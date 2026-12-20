@@ -15,7 +15,6 @@ import '../widgets/spec_table.dart';
 import 'history_page.dart';
 import 'not_found_page.dart';
 
-/// "<title>-specification" page of one title from the sequence of applications.
 class SpecificationPage extends StatelessWidget {
   final String slug;
   const SpecificationPage({super.key, required this.slug});
@@ -93,7 +92,6 @@ List<DocBlock> _overview(HistoryEntry e) => [
       const HeadingBlock(2, '\u00A7 2. Identification'),
     ];
 
-/// Rows of the identification table (rendered by `flutter_advanced_table`).
 List<SpecRow> _identification(HistoryEntry e) => [
       SpecRow('Title', e.name, keepCase: true),
       SpecRow('Mark', '${e.mark}  ${e.markLabel}'),

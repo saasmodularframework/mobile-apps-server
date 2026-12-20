@@ -16,7 +16,7 @@ class AppKaleidoscopePattern extends StatefulWidget {
 }
 
 class _AppKaleidoscopePatternState extends State<AppKaleidoscopePattern> {
-  final _pointer = ValueNotifier<Offset>(const Offset(0.5, 0.5)); 
+  final _pointer = ValueNotifier<Offset>(const Offset(0.5, 0.5)); // 0..1 inside this widget
   late KaleidoscopePainter _painter = _makePainter();
 
   Color _tone(double darken, double alpha) =>
@@ -30,7 +30,7 @@ class _AppKaleidoscopePatternState extends State<AppKaleidoscopePattern> {
           _tone(0.45, 0.36),
           Color.lerp(_tone(0.20, 0.30), const Color(0xFFFFFFFF), 0.25)!,
         ],
-        seed: widget.dark ? 7 : 11, 
+        seed: widget.dark ? 7 : 11,
         repaint: true,
       );
 
@@ -54,7 +54,7 @@ class _AppKaleidoscopePatternState extends State<AppKaleidoscopePattern> {
   }
 
   void _onPointer(PointerEvent e) {
-    if (e is! PointerHoverEvent && e is! PointerMoveEvent) return;
+    if (e is! PointerHoverEvent && e is! PointerMoveEvent) return; 
     final box = context.findRenderObject();
     if (box is! RenderBox || !box.hasSize || box.size.isEmpty) return;
     final local = box.globalToLocal(e.position);

@@ -1,4 +1,3 @@
-
 import 'dart:math' as math;
 
 import 'package:curved_labeled_navigation_bar/curved_navigation_bar_item.dart';
@@ -27,8 +26,6 @@ class UnevenCurvedNavigationBar extends StatefulWidget {
   final double iconPadding;
   final bool hasLabel;
 
-  final bool showButton;
-
   UnevenCurvedNavigationBar({
     super.key,
     required this.items,
@@ -42,7 +39,6 @@ class UnevenCurvedNavigationBar extends StatefulWidget {
     this.animationDuration = const Duration(milliseconds: 600),
     this.iconPadding = 14.0,
     this.maxWidth,
-    this.showButton = true,
     double? height,
   })  : letIndexChange = letIndexChange ?? ((_) => true),
         assert(items.isNotEmpty),
@@ -121,7 +117,6 @@ class UnevenCurvedNavigationBarState extends State<UnevenCurvedNavigationBar>
   @override
   Widget build(BuildContext context) {
     final dir = Directionality.of(context);
-
     final phase = _pos * math.pi * 6;
     return SizedBox(
       height: widget.height,
@@ -138,8 +133,6 @@ class UnevenCurvedNavigationBarState extends State<UnevenCurvedNavigationBar>
                 clipBehavior: Clip.none,
                 alignment: Alignment.bottomCenter,
                 children: [
-            
-                  if (widget.showButton)
                   Positioned(
                     bottom: widget.height - 105.0,
                     left: dir == TextDirection.rtl ? null : _pos * w,
@@ -147,7 +140,6 @@ class UnevenCurvedNavigationBarState extends State<UnevenCurvedNavigationBar>
                     width: w / _length,
                     child: Center(
                       child: Transform.translate(
-                    
                         offset: Offset(-_UnevenNavPainter.s * 0.05 * w, (_buttonHide - 1) * 80),
                         child: PhysicalShape(
                           clipper: _BlobClipper(phase),
@@ -162,7 +154,6 @@ class UnevenCurvedNavigationBarState extends State<UnevenCurvedNavigationBar>
                       ),
                     ),
                   ),
-         
                   Positioned(
                     left: 0,
                     right: 0,
@@ -179,7 +170,6 @@ class UnevenCurvedNavigationBarState extends State<UnevenCurvedNavigationBar>
                       child: SizedBox(height: widget.height),
                     ),
                   ),
-    
                   Positioned(
                     left: 0,
                     right: 0,
@@ -279,7 +269,6 @@ class _TopOverflowClipper extends CustomClipper<Rect> {
   bool shouldReclip(_TopOverflowClipper old) => old.deviceHeight != deviceHeight;
 }
 
-
 Path _blobPath(Size size, double phase) {
   const radii = [1.00, 0.84, 1.06, 0.90, 1.02, 0.80, 1.08, 0.92];
   final n = radii.length;
@@ -339,41 +328,9 @@ class _UnevenNavPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final w = size.width, h = size.height;
-    final nStart = w * (loc - 0.10); 
-    final nEnd = w * (loc + s + 0.045);
-
- 
-    double top(double x) {
-      final d = math.min((x - nStart).abs(), (x - nEnd).abs());
-      final fade = (d / (w * 0.07)).clamp(0.0, 1.0);
-      return 3.2 * (0.5 + 0.5 * math.sin(x / w * math.pi * 5 + phase * 0.5)) * fade;
-    }
-
-    final path = Path();
-    if (nStart > 0) {
-      path.moveTo(0, top(0));
-      for (var x = 4.0; x < nStart; x += 4) {
-        path.lineTo(x, top(x));
-      }
-    } else {
-      path.moveTo(nStart, 0);
-    }
-    path
-      ..lineTo(nStart, 0)
-      ..cubicTo(w * (loc + s * 0.10), h * 0.02, w * (loc - 0.01), h * bottom, w * (loc + s * 0.42), h * bottom)
-      ..cubicTo(w * (loc + s * 0.88), h * (bottom + 0.035), w * (loc + s * 0.97), h * 0.10, nEnd, 0);
-    if (nEnd < w) {
-      for (var x = nEnd + 4; x < w; x += 4) {
-        path.lineTo(x, top(x));
-      }
-      path.lineTo(w, top(w));
-    } else {
-      path.lineTo(w, 0);
-    }
-    path
-      ..lineTo(w, h)
-      ..lineTo(0, h)
+    final path = unevenBarEdge(size, loc: loc, bottom: bottom, phase: phase)
+      ..lineTo(size.width, size.height)
+      ..lineTo(0, size.height)
       ..close();
     canvas.drawPath(path, Paint()..color = color);
   }
@@ -381,4 +338,40 @@ class _UnevenNavPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _UnevenNavPainter old) =>
       old.loc != loc || old.color != color || old.bottom != bottom || old.phase != phase;
+}
+
+Path unevenBarEdge(Size size, {required double loc, required double bottom, double phase = 0}) {
+  const s = _UnevenNavPainter.s;
+  final w = size.width, h = size.height;
+  final nStart = w * (loc - 0.10); 
+  final nEnd = w * (loc + s + 0.045); 
+
+  double top(double x) {
+    final d = math.min((x - nStart).abs(), (x - nEnd).abs());
+    final fade = (d / (w * 0.07)).clamp(0.0, 1.0);
+    return 3.2 * (0.5 + 0.5 * math.sin(x / w * math.pi * 5 + phase * 0.5)) * fade;
+  }
+
+  final path = Path();
+  if (nStart > 0) {
+    path.moveTo(0, top(0));
+    for (var x = 4.0; x < nStart; x += 4) {
+      path.lineTo(x, top(x));
+    }
+  } else {
+    path.moveTo(nStart, 0);
+  }
+  path
+    ..lineTo(nStart, 0)
+    ..cubicTo(w * (loc + s * 0.10), h * 0.02, w * (loc - 0.01), h * bottom, w * (loc + s * 0.42), h * bottom)
+    ..cubicTo(w * (loc + s * 0.88), h * (bottom + 0.035), w * (loc + s * 0.97), h * 0.10, nEnd, 0);
+  if (nEnd < w) {
+    for (var x = nEnd + 4; x < w; x += 4) {
+      path.lineTo(x, top(x));
+    }
+    path.lineTo(w, top(w));
+  } else {
+    path.lineTo(w, 0);
+  }
+  return path;
 }
