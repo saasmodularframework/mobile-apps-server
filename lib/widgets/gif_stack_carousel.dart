@@ -11,6 +11,7 @@ import '../theme/app_widgets.dart';
 import '../utils/roman.dart';
 import 'async_body.dart';
 import 'db_image.dart';
+import 'today_calendar_timeline.dart';
 
 class _Gif {
   final MediaRef ref;
@@ -105,6 +106,8 @@ class _GifStackCarouselState extends State<GifStackCarousel> {
               ),
               txt('${gifs.length} GIFS FROM SQLITE  \u00B7  CARD ${roman(_index + 1)}',
                   size: 11, spacing: 2, color: AppColors.light, align: TextAlign.left),
+              const SizedBox(height: 10),
+              const SizedBox(width: 340, child: TodayCalendarTimeline()),
             ],
           );
         },

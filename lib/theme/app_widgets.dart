@@ -192,7 +192,6 @@ class AppRoundedTile extends StatelessWidget {
   final List<Widget> children;
   final double radius;
   final EdgeInsets childrenPadding;
-
   final Widget? backdrop;
 
   const AppRoundedTile({

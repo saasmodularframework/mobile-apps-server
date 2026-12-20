@@ -262,7 +262,7 @@ class StageScene {
     three.Texture? tex;
 
     final misses = <String>[];
-    for (final path in const ['assets/images/00.jpg', 'assets/images/13.jpg']) {
+    for (final path in const ['assets/images/13.jpg', 'assets/images/13.jpg']) {
       try {
         tex = await three.TextureLoader().fromBytes(await assetAsPanoramaPng(path));
         if (tex != null) {

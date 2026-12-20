@@ -15,6 +15,8 @@ import '../widgets/geometry_3d.dart';
 import '../widgets/gif_stack_carousel.dart';
 import '../widgets/observe_action.dart';
 import '../widgets/page_shell.dart';
+import '../widgets/switch_steps.dart';
+import '../widgets/switch_toast.dart';
 import 'not_found_page.dart';
 
 class _Data {
@@ -34,10 +36,7 @@ class SamplePage extends StatefulWidget {
 
 class _SamplePageState extends State<SamplePage> {
   late Future<_Data> _future;
-  final _summary = TextEditingController();
-  final _body = TextEditingController();
   int _tab = 0;
-  String _status = '';
 
   static const _tabLabels = ['Overview', 'Video', 'Database', 'Applications'];
 
@@ -51,8 +50,6 @@ class _SamplePageState extends State<SamplePage> {
     final all = await Db.pages();
     final product = all.where((p) => p.slug == widget.slug).firstOrNull;
     if (product == null) return _Data(all, null, const [], const [], const []);
-    _summary.text = product.summary;
-    _body.text = product.body;
     return _Data(
       all,
       product,
@@ -60,21 +57,6 @@ class _SamplePageState extends State<SamplePage> {
       await Db.mediaFor(product.slug, 'mp4'),
       await Db.mediaFor(product.slug, 'jpg'),
     );
-  }
-
-  @override
-  void dispose() {
-    _summary.dispose();
-    _body.dispose();
-    super.dispose();
-  }
-
-  Future<void> _save() async {
-    await Db.updatePageText(widget.slug, _summary.text, _body.text);
-    setState(() {
-      _status = 'Saved to SQLite at ${TimeOfDayLabel.now()}';
-      _future = _load();
-    });
   }
 
   Widget _tabContent(Product p, _Data d) => switch (_tab) {
@@ -116,10 +98,29 @@ class _SamplePageState extends State<SamplePage> {
                 RetroDesktopTabBar(
                   tabs: [for (final t in _tabLabels) t.toUpperCase()],
                   selectedIndex: _tab,
-                  onChanged: (index) => setState(() => _tab = index),
+                  onChanged: (index) {
+                    if (index == _tab) return;
+                    setState(() => _tab = index);
+                    showSwitchToast(context, _tabLabels[index], detail: 'Switched to the ${_tabLabels[index]} tab');
+                  },
                   child: Padding(
                     padding: const EdgeInsets.all(10),
-                    child: KeyedSubtree(key: ValueKey('tab-$_tab-${p.slug}'), child: _tabContent(p, d)),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(children: [
+                          for (var i = 0; i < _tabLabels.length; i++)
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 6),
+                                child: SwitchStepIndicator(selected: i == _tab, color: switchAccent(_tabLabels[i])),
+                              ),
+                            ),
+                        ]),
+                        const SizedBox(height: 12),
+                        KeyedSubtree(key: ValueKey('tab-$_tab-${p.slug}'), child: _tabContent(p, d)),
+                      ],
+                    ),
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -182,17 +183,16 @@ class _SamplePageState extends State<SamplePage> {
   Widget _database(Product p, _Data d) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          RetroDesktopCard(
-            title: ('Edit the stored text').toUpperCase(),
+          AppFrame(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                RetroDesktopTextField(label: ('Summary').toUpperCase(), controller: _summary),
+                txt('STORED IN SQLITE', size: 11, spacing: 2, color: AppColors.light),
                 const SizedBox(height: 10),
-                RetroDesktopTextField(label: ('Body (blank line = new paragraph)').toUpperCase(), controller: _body),
+                txt(p.summary, size: 16, weight: FontWeight.w700, color: AppColors.light, height: 1.4),
                 const SizedBox(height: 12),
-                RetroDesktopButton(('Save').toUpperCase(), isDefaultAction: true, onPressed: _save),
-                if (_status.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: Text(_status.toUpperCase())),
+                for (final para in p.body.split('\n\n'))
+                  Padding(padding: const EdgeInsets.only(bottom: 10), child: txt(para, height: 1.55)),
               ],
             ),
           ),
@@ -214,13 +214,5 @@ class _SamplePageState extends State<SamplePage> {
           ),
         ],
       );
-}
-
-class TimeOfDayLabel {
-  static String now() {
-    final t = DateTime.now();
-    String two(int v) => v.toString().padLeft(2, '0');
-    return '${two(t.hour)}:${two(t.minute)}:${two(t.second)}';
-  }
 }
 

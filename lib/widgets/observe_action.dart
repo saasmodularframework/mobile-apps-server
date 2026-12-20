@@ -3,6 +3,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../data/applications.dart';
 import '../theme/app_theme.dart';
+import 'switch_steps.dart';
+import 'switch_toast.dart';
 
 const _greyBadgeColors = [Color(0xFF9E9E9E), Color(0xFF616161)];
 const _badgeInkColor = Color(0xFFFFFFFF);
@@ -158,8 +160,10 @@ class _SunsetPointsState extends State<_SunsetPoints> {
   int _selected = -1;
 
   void _select(int i) {
+    final changed = i != _selected;
     setState(() => _selected = i);
     widget.onSelected?.call(_points[i]);
+    if (changed) showSwitchToast(context, _points[i], detail: 'Switched to ${_points[i]}');
   }
 
   @override
@@ -221,7 +225,19 @@ class _CloudPoint extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => MouseRegion(
+  Widget build(BuildContext context) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _button(),
+          const SizedBox(height: 6),
+          SizedBox(
+            width: 36 + label.length * 10.5,
+            child: SwitchStepIndicator(selected: selected, color: switchAccent(label)),
+          ),
+        ],
+      );
+
+  Widget _button() => MouseRegion(
         cursor: SystemMouseCursors.click,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,

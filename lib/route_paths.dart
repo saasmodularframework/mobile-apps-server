@@ -1,6 +1,5 @@
 
 import 'data/applications.dart';
-import 'data/history.dart';
 import 'data/instances.dart';
 import 'data/products_seed.dart';
 
@@ -12,7 +11,6 @@ class Routes {
   static const about = '/about-saas-products';
   static const library = '/library';
   static const geometry = '/geometry';
-  static const history = '/history-of-applications';
   static const services = '/services';
   static const caseStudies = '/case-studies';
   static const browserFiles = '/browser-files';
@@ -22,12 +20,17 @@ class Routes {
   static const componentsSpecification = '/components-specification';
   static const gdprCompliance = '/gdpr-compliance';
   static const microservicesPeculiarities = '/microservices-peculiarities';
+  static const applicationsSequence = '/applications-sequence';
   static const termsOfUse = '/terms-of-use';
   static const thirdPartyAds = '/third-party-ads';
   static const inquiryForm = '/inquiry-form';
   static const concernForm = '/concern-form';
   static const optOutForm = '/opt-out-form';
   static const gdprFeedback = '/gdpr-feedback';
+  static const history = '/history';
+  static const imageGlossary = '/image-glossary';
+  static String specification(String slug) => '/history/$slug';
+  static String versionSpec(String slug, String version) => '/p/$slug/spec/$version';
 
   static const List<(String, String)> documents = [
     ('Browser Files', browserFiles),
@@ -37,8 +40,10 @@ class Routes {
     ('Components Specification', componentsSpecification),
     ('GDPR Compliance', gdprCompliance),
     ('Microservices Peculiarities', microservicesPeculiarities),
+    ('Sequence of Applications', applicationsSequence),
     ('Terms of Use', termsOfUse),
     ('Third-Party Ads', thirdPartyAds),
+    ('Image Glossary', imageGlossary),
   ];
 
   static const List<(String, String)> forms = [
@@ -48,7 +53,6 @@ class Routes {
     ('GDPR Feedback', gdprFeedback),
   ];
 
-  static String specification(String slug) => '$history/$slug$kSpecificationSuffix';
   static String page(String slug) => '/p/$slug';
   static String application(String slug, String appSlug) => '/p/$slug/$appSlug';
   static String instance(Section s, int number) => '${s.path}/${instanceSlug(number)}';
@@ -59,10 +63,9 @@ List<String> allRoutePaths() => [
       Routes.about,
       Routes.library,
       Routes.geometry,
-      Routes.history,
-      for (final h in kHistory) Routes.specification(h.slug),
       Routes.services,
       Routes.caseStudies,
+      Routes.history,
       for (final d in Routes.documents) d.$2,
       for (final s in seedProducts) Routes.page(s.slug),
       for (final s in seedProducts)

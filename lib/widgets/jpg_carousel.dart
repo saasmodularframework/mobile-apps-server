@@ -8,6 +8,7 @@ import '../theme/app_widgets.dart';
 import '../utils/roman.dart';
 import 'async_body.dart';
 import 'db_image.dart';
+import 'today_calendar_timeline.dart';
 
 class JpgCarousel extends StatefulWidget {
   const JpgCarousel({super.key});
@@ -24,7 +25,7 @@ class _JpgCarouselState extends State<JpgCarousel> {
         future: _future,
         builder: (context, jpgs) {
           if (jpgs.isEmpty) return txt('No JPG images in the database yet.');
-          return FlutterCarousel(
+          final carousel = FlutterCarousel(
             options: FlutterCarouselOptions(
               height: 420,
               viewportFraction: 0.82,
@@ -58,6 +59,10 @@ class _JpgCarouselState extends State<JpgCarousel> {
                   ),
                 ),
             ],
+          );
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [carousel, const SizedBox(height: 10), const TodayCalendarTimeline()],
           );
         },
       );

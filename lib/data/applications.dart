@@ -26,7 +26,7 @@ final List<AppEntry> kApplicationEntries = [
 final List<AppEntry> kUtilityEntries = [
   _e('UTILITY SPECIFICATION', 'Formal specification of the utility: inputs, outputs, limits and guarantees.'),
   _e('UTILITY SCHEME', 'Architecture scheme of workers, queues and schedulers.'),
-  _e('UTILITY CHANGELOG', 'Release history with breaking changes and migration notes.'),
+  _e('UTILITY CHANGELOG', 'Release sequence with breaking changes and migration notes.'),
   _e('UTILITY COMPONENTS', 'Inventory of the components the utility is assembled from.'),
   _e('UTILITY APPLICATION CASES', 'Reference cases showing the utility in production use.'),
 ];
