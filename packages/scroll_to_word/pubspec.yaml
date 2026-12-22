@@ -1,0 +1,12 @@
+name: scroll_to_word
+description: "Drop-in, Material-free build of scroll_to_word 0.0.9+beta3: shows a long text, highlights a word or phrase and scrolls to it."
+version: 0.0.9+beta3
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: '>=3.10.0'
+
+dependencies:
+  flutter:
+    sdk: flutter

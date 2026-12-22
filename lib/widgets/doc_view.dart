@@ -445,6 +445,10 @@ class _AccordionState extends State<_Accordion> {
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
                 child: Row(
                   children: [
+                    if (b.icon != null) ...[
+                      Icon(b.icon, size: 22, color: _open ? AppColors.paper : AppColors.light),
+                      const SizedBox(width: 10),
+                    ],
                     Expanded(
                       child: txt(b.title,
                           size: 15,

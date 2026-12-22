@@ -395,7 +395,7 @@ class _CompliancePageState extends State<CompliancePage> {
             const SizedBox(height: 14),
             txt(
               'Keep this reference when you contact us about this ${spec.title.toLowerCase()}. '
-              'It was saved in this browser\u2019s local database; it has not been sent to a server.',
+              'It was saved in this browser\u2019s local database; it has not been sent to a services.',
               size: 13,
               height: 1.55,
             ),

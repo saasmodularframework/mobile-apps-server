@@ -12,10 +12,10 @@ import 'data/applications.dart';
 import 'data/history.dart';
 import 'pages/about_saas_products.dart';
 import 'pages/application_page.dart';
+import 'pages/description_page.dart';
 import 'pages/doc_pages.dart';
 import 'data/instances.dart';
 import 'pages/geometry_page.dart';
-import 'pages/history_page.dart';
 import 'pages/home_page.dart';
 import 'pages/instance_page.dart';
 import 'pages/library_page.dart';
@@ -89,7 +89,7 @@ Route<void> _onGenerateRoute(RouteSettings settings) {
   if (path == Routes.home) {
     page = const HomePage();
   } else if (path == Routes.about) {
-    title = 'About Mobile Application Server - Saas Products';
+    title = 'About Mobile Application Services - Saas Products';
     page = const AboutSaasProductsPage();
   } else if (path == Routes.library) {
     title = 'Archive';
@@ -97,10 +97,7 @@ Route<void> _onGenerateRoute(RouteSettings settings) {
   } else if (path == Routes.geometry) {
     title = '3D Geometry';
     page = const GeometryPage();
-  } else if (path == Routes.history) {
-    title = historyTitle;
-    page = const HistoryPage();
-  } else if (historyEntryForPath(path, Routes.history) case final HistoryEntry entry) {
+  } else if (historyEntryForPath(path, Routes.specificationBase) case final HistoryEntry entry) {
     title = '${entry.display} specification';
     page = SpecificationPage(key: ValueKey(path), slug: entry.slug);
   } else if (path == Routes.services || path == Routes.caseStudies) {
@@ -116,7 +113,10 @@ Route<void> _onGenerateRoute(RouteSettings settings) {
   } else if (path.startsWith('/p/') && path.length > 3) {
     final parts = path.substring(3).split('/');
     final slug = parts.first;
-    if (parts.length == 2 && applicationFor(slug, parts[1]) != null) {
+    if (parts.length == 2 && parts[1] == 'description') {
+      title = '${slug.toUpperCase()} \u00B7 Description';
+      page = DescriptionPage(key: ValueKey(path), slug: slug);
+    } else if (parts.length == 2 && applicationFor(slug, parts[1]) != null) {
       title = '${applicationFor(slug, parts[1])!.name} \u00B7 ${slug.toUpperCase()}';
       page = ApplicationPage(key: ValueKey(path), slug: slug, appSlug: parts[1]);
     } else if (parts.length == 1) {

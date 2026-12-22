@@ -27,7 +27,7 @@ class GeometryPage extends StatelessWidget {
             AppFrame(
               child: txt(
                 'The scene is rendered with three_js (WebGL on the web, ANGLE on desktop and mobile). '
-                'The same stage is used on every application page.',
+                'The same stage is used on every application digits.',
                 height: 1.55,
               ),
             ),

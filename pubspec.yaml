@@ -57,6 +57,10 @@ dependencies:
   step_progress_indicator: ^1.0.2
   vertical_timeline_widget: ^0.0.7
   parallax_cards: ^1.0.2
+  percent_indicator: ^4.2.5
+  hm_symbol: ^1.1.0
+  scroll_to_word:
+    path: packages/scroll_to_word
   simple_parallax: ^2.4.2
   advanced_graphview: ^1.0.4
   flutter_advanced_table: ^1.1.5

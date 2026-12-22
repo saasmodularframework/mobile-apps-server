@@ -36,7 +36,7 @@ class _ApplicationPageState extends State<ApplicationPage> {
       title: (entry?.name ?? widget.appSlug).toUpperCase(),
       crumbs: [
         const Crumb('Home', Routes.home),
-        const Crumb('About Mobile Application Server - Saas Products', Routes.about),
+        const Crumb('About Mobile Application Services - Saas Products', Routes.about),
         Crumb(widget.slug.toUpperCase(), Routes.page(widget.slug)),
         Crumb((entry?.name ?? widget.appSlug).toUpperCase()),
       ],

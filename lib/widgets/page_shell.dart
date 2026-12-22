@@ -60,7 +60,6 @@ class _PageShellState extends State<PageShell> {
             MenuNavItem(onTap: () => navigate(context, Routes.services), icon: LineIcons.cogs),
             MenuNavItem(onTap: () => navigate(context, Routes.caseStudies), icon: LineIcons.briefcase),
             MenuNavItem(onTap: () => navigate(context, Routes.library), icon: LineIcons.archive),
-            MenuNavItem(onTap: () => navigate(context, Routes.history), icon: LineIcons.history),
             MenuNavItem(onTap: () => navigate(context, Routes.geometry), icon: LineIcons.cube),
             MenuNavItem(onTap: () => navigate(context, Routes.documents.first.$2), icon: LineIcons.fileAlt),
             MenuNavItem(onTap: () => AppState.dark.value = !AppState.dark.value, icon: LineIcons.adjust),

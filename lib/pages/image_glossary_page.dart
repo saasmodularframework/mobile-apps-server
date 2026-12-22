@@ -4,6 +4,7 @@ import '../routes.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_widgets.dart';
 import '../widgets/breadcrumb.dart';
+import '../widgets/glossary_term_bars.dart';
 import '../widgets/page_shell.dart';
 import '../widgets/parallax_frame.dart';
 
@@ -40,7 +41,11 @@ class ImageGlossaryPage extends StatelessWidget {
                 alignment: _alignments[i % _alignments.length],
                 child: FractionallySizedBox(
                   widthFactor: _widthFactors[i % _widthFactors.length],
-                  child: ParallaxFrame(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                  ParallaxFrame(
                     image: AssetImage(glossaryImagePath(i + 1)),
                     height: _heights[i % _heights.length],
                     borderRadius: BorderRadius.circular(12),
@@ -61,6 +66,10 @@ class ImageGlossaryPage extends StatelessWidget {
                         ),
                       ),
                     ),
+                  ),
+                  const SizedBox(height: 10),
+                  GlossaryTermBars(index: i),
+                    ],
                   ),
                 ),
               ),

@@ -48,13 +48,13 @@ class _HomePageState extends State<HomePage> {
           final btnColor = _buttonColor(isDark);
 
           return PageShell(
-            title: 'Mobile Application Server - Saas Products',
+            title: 'Mobile Application Services - Saas Products',
             crumbs: const [Crumb('Home')],
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const AppHeading(
-                  'Mobile Application Server - Saas Products',
+                  'Mobile Application Services - Saas Products',
                   subtitle:
                       'Software & machine learning engineering [virtual & augmented reality in 2D/3D]',
                   size: 30,
@@ -168,7 +168,7 @@ class _HomePageState extends State<HomePage> {
                         if (filtering)
                           Padding(
                             padding: const EdgeInsets.only(bottom: 12),
-                            child: txt('${shown.length} of ${pages.length} pages match', size: 12),
+                            child: txt('${shown.length} of ${pages.length} digits match', size: 12),
                           ),
                         Wrap(
                           alignment: WrapAlignment.center,
@@ -219,7 +219,7 @@ class _ProductCard extends StatelessWidget {
             maxLines: 2,
           ),
           subtitle: txt(
-            'PAGE ${product.position + 1} / 50',
+            'DIGITS ${product.position + 1} / 50',
             size: 10,
             spacing: 2,
           ),

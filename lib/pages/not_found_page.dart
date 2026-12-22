@@ -31,7 +31,7 @@ class NotFoundBody extends StatelessWidget {
               const SizedBox(height: 20),
               txt('404', size: 64, color: AppColors.light, weight: FontWeight.w700, spacing: 8),
               const SizedBox(height: 8),
-              txt('PAGE NOT FOUND', spacing: 4),
+              txt('DIGITS NOT FOUND', spacing: 4),
               const SizedBox(height: 20),
               RetroDesktopButton(('Home').toUpperCase(), isDefaultAction: true, onPressed: () => navigate(context, Routes.home)),
             ],

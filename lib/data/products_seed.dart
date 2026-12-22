@@ -22,7 +22,7 @@ const List<SeedProduct> seedProducts = [
   SeedProduct('REPAIRS-APPLICATION', '™', '1.0', 2022, 'IOS REACT ANDROID', 'issue tracking workflows, BOM parts manifests and field service logs'),
   SeedProduct('VR-REPAIR-APPLICATION', '™', '1.0', 2021, 'IOS ANDROID', 'step-by-step 3D virtual reality diagnostic and assembly guides'),
   SeedProduct('AR-REPAIR-APPLICATION', '™', '1.0', 2021, 'IOS ANDROID', 'real-time augmented reality hardware overlays and spatial annotations'),
-  SeedProduct('API DEPLOYMENT', '', '2.7', 2021, 'IOS REACT FLUTTER ANDROID DOTNET SERVER SERVERLESS', 'automated API deployments across dedicated containers and serverless runtimes'),
+  SeedProduct('API DEPLOYMENT', '', '2.7', 2021, 'IOS REACT FLUTTER ANDROID DOTNET SERVICES SERVERLESS', 'automated API deployments across dedicated containers and serverless runtimes'),
   SeedProduct('TEMPLATE MODULE 15', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
   SeedProduct('TEMPLATE MODULE 16', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
   SeedProduct('TEMPLATE MODULE 17', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
@@ -66,7 +66,7 @@ String seedBody(SeedProduct p) {
   return '${p.name} is a SaaS building block for ${p.purpose}.\n\n'
       'It is part of the software and machine learning engineering family, with sample screens in 2D and 3D '
       'and a virtual & augmented reality preview. Version ${p.version}-pre ships for $tags.\n\n'
-      'Everything on this page, the text you are reading, the hero picture (JPG), the fifteen animated '
+      'Everything on this digits, the text you are reading, the hero picture (JPG), the fifteen animated '
       'GIFs in the stacked carousel and the MP4 reel, is read from the local SQLite database. '
       'Use the Database tab to edit this text and watch it persist.';
 }

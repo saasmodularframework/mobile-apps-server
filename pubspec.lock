@@ -317,6 +317,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.2.0"
+  hm_symbol:
+    dependency: "direct main"
+    description:
+      name: hm_symbol
+      sha256: "901c2d4d6b95949386f4fdb3b36d8e02f410057b464f6058c65609be1df6a5ae"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.1.0"
   hooks:
     dependency: transitive
     description:
@@ -637,6 +645,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.5.4"
+  percent_indicator:
+    dependency: "direct main"
+    description:
+      name: percent_indicator
+      sha256: "157d29133bbc6ecb11f923d36e7960a96a3f28837549a20b65e5135729f0f9fd"
+      url: "https://pub.dev"
+    source: hosted
+    version: "4.2.5"
   petitparser:
     dependency: transitive
     description:
@@ -765,6 +781,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.0.11"
+  scroll_to_word:
+    dependency: "direct main"
+    description:
+      path: "packages/scroll_to_word"
+      relative: true
+    source: path
+    version: "0.0.9+beta3"
   scrollable_positioned_list:
     dependency: transitive
     description:

@@ -126,7 +126,7 @@ final concernSpec = FormSpec(
         minLength: 30,
         maxLength: 4000,
         helper: 'Describe facts, not opinions. Do not include passwords or special-category data.'),
-    const FieldSpec(id: 'affected', label: 'Product or page affected', maxLength: 200, helper: 'Optional.'),
+    const FieldSpec(id: 'affected', label: 'Product or digits affected', maxLength: 200, helper: 'Optional.'),
     const FieldSpec(
       id: 'anonymous',
       label: 'Do you want to stay anonymous?',

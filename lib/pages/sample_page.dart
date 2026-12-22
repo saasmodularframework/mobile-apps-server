@@ -61,7 +61,7 @@ class _SamplePageState extends State<SamplePage> {
 
   Widget _tabContent(Product p, _Data d) => switch (_tab) {
         0 => _overview(p),
-        1 => d.videos.isEmpty ? txt('No MP4 stored for this page.') : DbVideo(media: d.videos.first),
+        1 => d.videos.isEmpty ? txt('No MP4 stored for this digits.') : DbVideo(media: d.videos.first),
         2 => _database(p, d),
         _ => _applications(p),
       };
@@ -71,7 +71,7 @@ class _SamplePageState extends State<SamplePage> {
         title: widget.slug.toUpperCase(),
         crumbs: [
           const Crumb('Home', Routes.home),
-          const Crumb('About Mobile Application Server - Saas Products', Routes.about),
+          const Crumb('About Mobile Application Services - Saas Products', Routes.about),
           Crumb(widget.slug.toUpperCase()),
         ],
         child: AsyncBody<_Data>(
@@ -148,6 +148,14 @@ class _SamplePageState extends State<SamplePage> {
             const SizedBox(height: 12),
             for (final para in p.body.split('\n\n'))
               Padding(padding: const EdgeInsets.only(bottom: 10), child: txt(para, height: 1.55)),
+            const SizedBox(height: 6),
+            Center(
+              child: RetroDesktopButton(
+                'DESCRIPTION',
+                isDefaultAction: true,
+                onPressed: () => navigate(context, Routes.description(p.slug)),
+              ),
+            ),
           ],
         ),
       );
@@ -158,7 +166,7 @@ class _SamplePageState extends State<SamplePage> {
           AppFrame(padding: const EdgeInsets.all(6), child: GeometryStage(key: ValueKey('geo-${p.slug}'), label: p.title, height: 220)),
           const SizedBox(height: 12),
           RetroDesktopCard(
-            title: (isUtilityProduct(p.slug) ? 'Utility pages' : 'Applications').toUpperCase(),
+            title: (isUtilityProduct(p.slug) ? 'Utility digits' : 'Applications').toUpperCase(),
             child: RetroDesktopWell(
               child: RetroDesktopList(
                 children: [
@@ -198,7 +206,7 @@ class _SamplePageState extends State<SamplePage> {
           ),
           const SizedBox(height: 12),
           RetroDesktopCard(
-            title: ('Media rows on this page').toUpperCase(),
+            title: ('Media rows on this digits').toUpperCase(),
             child: RetroDesktopWell(
               child: RetroDesktopList(
                 children: [
