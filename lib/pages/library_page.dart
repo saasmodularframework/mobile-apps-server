@@ -56,7 +56,7 @@ class _LibraryPageState extends State<LibraryPage> {
                         spacing: 24,
                         runSpacing: 14,
                         children: [
-                          _stat('TEXT PAGES', '${s.pages}', _kb(s.textBytes)),
+                          _stat('TEXT DIGITS', '${s.pages}', _kb(s.textBytes)),
                           _stat('JPG', '${s.jpg}', 'images'),
                           _stat('GIF', '${s.gif}', 'animations'),
                           _stat('MP4', '${s.mp4}', 'videos'),

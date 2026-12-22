@@ -1,4 +1,4 @@
-const kControllerName = 'Mobile Application Server - Saas Products';
+const kControllerName = 'Mobile Application Services - Saas Products';
 
 const kComplianceEmail = '';
 

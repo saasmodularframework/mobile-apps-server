@@ -1,3 +1,5 @@
+import 'package:flutter/widgets.dart' show IconData;
+
 class Span {
   final String text;
   final bool bold, italic, code;
@@ -70,6 +72,7 @@ class CardsBlock extends DocBlock {
 class AccordionBlock extends DocBlock {
   final String title;
   final bool video;
+  final IconData? icon; 
   final List<DocBlock> children;
-  const AccordionBlock({required this.title, this.video = false, required this.children});
+  const AccordionBlock({required this.title, this.video = false, this.icon, required this.children});
 }

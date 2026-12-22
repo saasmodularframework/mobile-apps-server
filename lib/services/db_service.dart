@@ -20,7 +20,7 @@ class Db {
 
   static Future<Database> _openAndSeed() async {
     final path = p.join(await getDatabasesPath(), 'saas.db');
-    final d = await openDatabase(path, version: 3, onCreate: _create, onUpgrade: _upgrade).timeout(
+    final d = await openDatabase(path, version: 4, onCreate: _create, onUpgrade: _upgrade).timeout(
       const Duration(seconds: 10),
       onTimeout: () => throw Exception('SQLite did not start. On web run: dart run sqflite_common_ffi_web:setup'),
     );
@@ -28,9 +28,8 @@ class Db {
     return d;
   }
 
-  // v2: 50 pages, 15 JPG, 15 GIF. v3: adds submissions table.
   static Future<void> _upgrade(Database d, int oldVersion, int newVersion) async {
-    for (final t in ['submissions', 'page_media', 'media', 'page_tags', 'pages']) {
+    for (final t in ['page_media', 'media', 'page_tags', 'pages']) {
       await d.execute('DROP TABLE IF EXISTS $t');
     }
     await _create(d, newVersion);
@@ -46,7 +45,7 @@ class Db {
         'name TEXT NOT NULL UNIQUE, mime TEXT NOT NULL, bytes BLOB NOT NULL, created INTEGER NOT NULL)');
     await d.execute('CREATE TABLE page_media('
         'slug TEXT NOT NULL, media_id INTEGER NOT NULL, position INTEGER NOT NULL, PRIMARY KEY(slug, media_id))');
-    await d.execute('CREATE TABLE submissions('
+    await d.execute('CREATE TABLE IF NOT EXISTS submissions('
         'id INTEGER PRIMARY KEY AUTOINCREMENT, reference TEXT NOT NULL UNIQUE, spec_id TEXT NOT NULL, '
         'payload_json TEXT NOT NULL, created INTEGER NOT NULL)');
   }

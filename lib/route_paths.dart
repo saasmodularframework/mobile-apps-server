@@ -4,7 +4,7 @@ import 'data/instances.dart';
 import 'data/products_seed.dart';
 
 const baseUrl = 'https://mobile-apps-server.vercel.app';
-const siteName = 'Mobile Application Server - Saas Products';
+const siteName = 'Mobile Application Services - Saas Products';
 
 class Routes {
   static const home = '/';
@@ -27,9 +27,9 @@ class Routes {
   static const concernForm = '/concern-form';
   static const optOutForm = '/opt-out-form';
   static const gdprFeedback = '/gdpr-feedback';
-  static const history = '/history';
+  static const specificationBase = '/history';
   static const imageGlossary = '/image-glossary';
-  static String specification(String slug) => '/history/$slug';
+  static String specification(String slug) => '$specificationBase/$slug';
   static String versionSpec(String slug, String version) => '/p/$slug/spec/$version';
 
   static const List<(String, String)> documents = [
@@ -54,6 +54,8 @@ class Routes {
   ];
 
   static String page(String slug) => '/p/$slug';
+  /// Description page of an application: /p/<slug>/description
+  static String description(String slug) => '/p/$slug/description';
   static String application(String slug, String appSlug) => '/p/$slug/$appSlug';
   static String instance(Section s, int number) => '${s.path}/${instanceSlug(number)}';
 }
@@ -65,7 +67,6 @@ List<String> allRoutePaths() => [
       Routes.geometry,
       Routes.services,
       Routes.caseStudies,
-      Routes.history,
       for (final d in Routes.documents) d.$2,
       for (final s in seedProducts) Routes.page(s.slug),
       for (final s in seedProducts)

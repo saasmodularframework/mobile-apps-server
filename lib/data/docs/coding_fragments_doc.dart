@@ -1,10 +1,11 @@
+import 'package:hm_symbol/hm_symbol.dart';
 import '../../models/doc_block.dart';
 
 const String codingFragmentsTitle = 'Coding Fragments';
 const String codingFragmentsSubtitle = 'SQL / NoSQL, TypeScript, Java, JavaScript, Node.js, SAS, .NET, iOS';
 
 const List<DocBlock> codingFragmentsBlocks = [
-  AccordionBlock(title: 'SQL / NOSQL DATABASES', children: [CodeBlock('sql', r'''-- Example of creating a table and inserting data
+  AccordionBlock(title: 'SQL / NOSQL DATABASES', icon: HarmonySymbols.externaldrive, children: [CodeBlock('sql', r'''-- Example of creating a table and inserting data
 CREATE TABLE employees (
     employee_id INT PRIMARY KEY,
     first_name VARCHAR(100),
@@ -29,7 +30,7 @@ JOIN
     departments AS d ON e.department_id = d.department_id
 WHERE
     e.hire_date > '2012-04-04';''')]),
-  AccordionBlock(title: 'TYPESCRIPT INTERFACE', video: true, children: [CodeBlock('typescript', r'''// A class that demonstrates generics and an asynchronous method
+  AccordionBlock(title: 'TYPESCRIPT INTERFACE', icon: HarmonySymbols.code_square, video: true, children: [CodeBlock('typescript', r'''// A class that demonstrates generics and an asynchronous method
 interface Product {
     id: number;
     name: string;
@@ -75,7 +76,7 @@ productService.getItems().then(products => {
         console.log("No products found.");
     }
 });''')]),
-  AccordionBlock(title: 'JAVA SOURCE RUNTIME', video: true, children: [CodeBlock('java', r'''import java.util.Arrays;
+  AccordionBlock(title: 'JAVA SOURCE RUNTIME', icon: HarmonySymbols.cup, video: true, children: [CodeBlock('java', r'''import java.util.Arrays;
 
 public class ArraySorter {
   public static void bubbleSort(int[] arr) {
@@ -96,7 +97,7 @@ public class ArraySorter {
     System.out.println("Sorted array (Sorted Array): " + Arrays.toString(data));
   }
 }''')]),
-  AccordionBlock(title: 'JAVASCRIPT SOURCE', children: [CodeBlock('javascript', r'''// An async function to fetch data from an API
+  AccordionBlock(title: 'JAVASCRIPT SOURCE', icon: HarmonySymbols.doc_text, children: [CodeBlock('javascript', r'''// An async function to fetch data from an API
 async function fetchUserData(userId) {
     try {
         const response = await fetch(`https://api.example.com/users/${userId}`);
@@ -113,7 +114,7 @@ async function fetchUserData(userId) {
 
 // Example usage
 fetchUserData(111);''')]),
-  AccordionBlock(title: 'NODE.JS WEBAPPLICATION', video: true, children: [CodeBlock('js', r'''const http = require('http');
+  AccordionBlock(title: 'NODE.JS WEBAPPLICATION', icon: HarmonySymbols.globe_and_keyboard, video: true, children: [CodeBlock('js', r'''const http = require('http');
 const hostname = '127.0.0.1';
 const port = 3000;
 
@@ -126,7 +127,7 @@ const server = http.createServer((req, res) => {
 server.listen(port, hostname, () => {
   console.log(`Server running at http://${hostname}:${port}/`);
 });''')]),
-  AccordionBlock(title: 'SAS ANALYTICS PLATFORM', children: [CodeBlock('sas', r'''# A script to perform data analysis and create a scatter plot with ggplot2
+  AccordionBlock(title: 'SAS ANALYTICS PLATFORM', icon: HarmonySymbols.diagnostic_analytics, children: [CodeBlock('sas', r'''# A script to perform data analysis and create a scatter plot with ggplot2
 # Install and load necessary packages
 # install.packages("tidyverse")
 library(tidyverse)
@@ -155,7 +156,7 @@ ggplot(df, aes(x = x_var, y = value, color = group)) +
     color = "Group"
   ) +
   theme_minimal()''')]),
-  AccordionBlock(title: '.NET DEVELOPMENT APPLICATION', video: true, children: [CodeBlock('csharp', r'''@using Microsoft.AspNetCore.Components.Routing
+  AccordionBlock(title: '.NET DEVELOPMENT APPLICATION', icon: HarmonySymbols.square_stack_3d, video: true, children: [CodeBlock('csharp', r'''@using Microsoft.AspNetCore.Components.Routing
 @using Microsoft.AspNetCore.Components.Web
 @using System.Net.Http.Json
 @using System.Text.Json
@@ -366,7 +367,7 @@ else
         }
     }
 }''')]),
-  AccordionBlock(title: 'IOS INTERFACE APPLICATION', children: [CodeBlock('swift', r'''// A view that displays a list of users fetched from an API
+  AccordionBlock(title: 'IOS INTERFACE APPLICATION', icon: HarmonySymbols.ios, children: [CodeBlock('swift', r'''// A view that displays a list of users fetched from an API
 import SwiftUI
 
 struct User: Identifiable, Decodable {

@@ -12,14 +12,14 @@ AppEntry _e(String name, String blurb) => AppEntry(name, _slugify(name), blurb);
 
 final List<AppEntry> kApplicationEntries = [
   _e('Java Application', 'JVM service and desktop client built on the shared SaaS module contract.'),
-  _e('React Application', 'Single-page web client rendering the module with component-based views.'),
+  _e('React Application', 'Single-digits web client rendering the module with component-based views.'),
   _e('iOS Application', 'Native iPhone and iPad client with offline cache and push notifications.'),
   _e('Flutter Application', 'One Dart codebase for web, mobile and desktop using the same SQLite schema.'),
   _e('Node.js Application', 'Event-driven API and worker runtime exposing the module over HTTP and queues.'),
   _e('Augmented Reality Application', 'Spatial overlays that anchor module data onto real-world objects.'),
   _e('Webserver Application', 'Static and dynamic hosting layer that serves the module behind a reverse proxy.'),
   _e('Virtual Reality Application', 'Immersive 3D walkthrough of the module data and workflows.'),
-  _e('Blazor Application', '.NET component client running on WebAssembly or the server.'),
+  _e('Blazor Application', '.NET component client running on WebAssembly or the services.'),
   _e('Application Extensions', 'Plug-in points, hooks and add-ons that extend the module without forking it.'),
 ];
 

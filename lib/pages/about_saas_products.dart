@@ -38,13 +38,13 @@ class _AboutSaasProductsPageState extends State<AboutSaasProductsPage> {
 
   @override
   Widget build(BuildContext context) => PageShell(
-        title: 'About Mobile Application Server - Saas Products',
-        crumbs: const [Crumb('Home', Routes.home), Crumb('About Mobile Application Server - Saas Products')],
+        title: 'About Mobile Application Services - Saas Products',
+        crumbs: const [Crumb('Home', Routes.home), Crumb('About Mobile Application Services - Saas Products')],
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const AppHeading(
-              'About Mobile Application Server - Saas Products',
+              'About Mobile Application Services - Saas Products',
               subtitle: 'The details about software & machine learning engineering [virtual & augmented reality in 2D/3D]',
               size: 28,
             ),
@@ -72,10 +72,10 @@ class _AboutSaasProductsPageState extends State<AboutSaasProductsPage> {
                   if (filtering)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 12),
-                      child: txt('${originals.length + samples.length} of ${pages.length} pages match', size: 12),
+                      child: txt('${originals.length + samples.length} of ${pages.length} digits match', size: 12),
                     ),
                   for (final p in originals) _ProductRow(p),
-                  AppHeading('Sample modules', subtitle: '${samples.length} pages from the same database', size: 20),
+                  AppHeading('Sample modules', subtitle: '${samples.length} digits from the same database', size: 20),
                   AppFrame(
                     child: RetroDesktopWell(
                       child: RetroDesktopList(

@@ -12,8 +12,9 @@ import '../widgets/duration_scale.dart';
 import '../widgets/observe_action.dart';
 import '../widgets/page_shell.dart';
 import '../widgets/spec_table.dart';
-import 'history_page.dart';
 import 'not_found_page.dart';
+
+const String _backTitle = 'Sequence of Applications';
 
 class SpecificationPage extends StatelessWidget {
   final String slug;
@@ -25,7 +26,7 @@ class SpecificationPage extends StatelessWidget {
     if (entry == null) {
       return const PageShell(
         title: '404',
-        crumbs: [Crumb('Home', Routes.home), Crumb(historyTitle, Routes.history), Crumb('404')],
+        crumbs: [Crumb('Home', Routes.home), Crumb(_backTitle, Routes.applicationsSequence), Crumb('404')],
         child: NotFoundBody(),
       );
     }
@@ -36,7 +37,7 @@ class SpecificationPage extends StatelessWidget {
       title: '${entry.display} specification',
       crumbs: [
         const Crumb('Home', Routes.home),
-        const Crumb(historyTitle, Routes.history),
+        const Crumb(_backTitle, Routes.applicationsSequence),
         Crumb('${entry.display} specification'),
       ],
       child: Column(
@@ -72,9 +73,9 @@ class SpecificationPage extends StatelessWidget {
             children: [
               RetroDesktopButton(('\u25C0  ${prev.name}').toUpperCase(),
                   onPressed: () => navigate(context, Routes.specification(prev.slug))),
-              RetroDesktopButton((historyTitle).toUpperCase(), onPressed: () => navigate(context, Routes.history)),
+              RetroDesktopButton((_backTitle).toUpperCase(), onPressed: () => navigate(context, Routes.applicationsSequence)),
               if (entry.productSlug != null)
-                RetroDesktopButton(('${entry.name} page').toUpperCase(),
+                RetroDesktopButton(('${entry.name} digits').toUpperCase(),
                     onPressed: () => navigate(context, Routes.page(entry.productSlug!))),
               RetroDesktopButton(('${next.name}  \u25B6').toUpperCase(),
                   isDefaultAction: true, onPressed: () => navigate(context, Routes.specification(next.slug))),
