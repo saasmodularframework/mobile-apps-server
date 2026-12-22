@@ -71,6 +71,9 @@ mobile-apps-server/
 │   ├── fonts/                 # LiberationSans-Bold.ttf, typeface for TextGeometry (three_js_text)
 │   ├── gifs/                  # gifs, stored once in SQLite and shared by all pages
 │   ├── images/                # jpg pictures and carousel
+│   │   ├── 01.jpg … 15.jpg    # glossary / carousel pictures (two-digit names, see data/glossary_images.dart)
+│   │   ├── 001.jpg … 011.jpg  # NEW: the 11 mobile application templates (Figma exports) used by the Presentation tab
+│   │   └── 16.jpg             # NEW: panorama behind the 3D presentation stage
 │   └── videos/                # mp4
 ├── lib/
 │   ├── data/
@@ -86,7 +89,12 @@ mobile-apps-server/
 │   │   │   └── third_party_ads_doc.dart              # third-party advertising statement
 │   │   ├── applications.dart            # per-product application list (10 entries; 5 utility pages for serverside-utility), observe url
 │   │   ├── applications_sequence.dart   # the 15 applications with first and last year (2021 to 2026) for /applications-sequence
+│   │   ├── description_corpus.dart      # sentence corpus per database (mysql, pg, cass, mongo) with an {app} placeholder
+│   │   ├── description_text.dart        # builds the description document: one section per database, about 500 words per block, jump targets
+│   │   ├── glossary_images.dart         # glossary picture paths (assets/images/01.jpg … 15.jpg) and the IDE note
+│   │   ├── history.dart                 # HistoryEntry list: application name, version, start / end year, tags, specification route suffix, image asset
 │   │   ├── instances.dart               # services / case studies sections, 50 instance pages each
+│   │   ├── presentation.dart            # NEW: versions 1.1 … 6.2, 11 templates, years of development, picture per version, last-version memory
 │   │   └── products_seed.dart           # initial seed data for products, media references and catalog entries
 │   ├── forms/
 │   │   ├── compliance_config.dart       # controller name, optional mailbox, regulator links
@@ -109,20 +117,25 @@ mobile-apps-server/
 │   │   ├── components_inventory_page.dart        # /components-inventory
 │   │   ├── components_specification_page.dart    # /components-specification
 │   │   ├── db_video.dart                         # copy of widgets/db_video.dart
+│   │   ├── description_page.dart                 # /p/<product>/description: scroll_to_word text with jump buttons per database
 │   │   ├── doc_pages.dart                        # registry mapping document routes to pages
 │   │   ├── doc_view.dart                         # copy of widgets/doc_view.dart
 │   │   ├── footer.dart                           # copy of widgets/footer.dart
 │   │   ├── gdpr_compliance_page.dart             # /gdpr-compliance, with the curved colour inserts behind the document
 │   │   ├── geometry_page.dart                    # dedicated 3d geometry stage page
+│   │   ├── history_page.dart                     # /history: Sequence of Applications, title gallery and year timeline
 │   │   ├── home_page.dart                        # main page: jpg carousel, product auto slider, product cards
+│   │   ├── image_glossary_page.dart              # /image-glossary: staggered glossary pictures with term bars
 │   │   ├── instance_page.dart                    # one service or case study instance
 │   │   ├── library_page.dart                     # archive: database contents, palette and window style settings
 │   │   ├── microservices_peculiarities_page.dart # /microservices-peculiarities, with the button to the applications sequence
 │   │   ├── not_found_page.dart                   # 404 page
-│   │   ├── sample_page.dart                      # /p/<slug> with overview, video, database (read-only) and applications tabs
+│   │   ├── sample_page.dart                      # /p/<slug> with overview, presentation, video, database (read-only) and applications tabs, reopens on Presentation when coming back from a specification
 │   │   ├── section_page.dart                     # services and case studies lists
+│   │   ├── specification_page.dart               # /history/<application>-specification: specification table of one history entry
 │   │   ├── terms_of_use_page.dart                # /terms-of-use
-│   │   └── third_party_ads_page.dart             # /third-party-ads
+│   │   ├── third_party_ads_page.dart             # /third-party-ads
+│   │   └── version_spec_page.dart                # NEW: /p/<slug>/spec/<version>: picture and specification of one version, scrollable strip of all versions
 │   ├── services/
 │   │   ├── db_service.dart              # sqlite: pages, tags, media blobs, first-start seeding from assets
 │   │   ├── video_source.dart            # conditional export for mp4 playback
@@ -133,7 +146,8 @@ mobile-apps-server/
 │   │   ├── app_background.dart          # bokeh_lava_gradient page background: purple (light) / dark3 with wheat (dark), kaleidoscope pattern on top
 │   │   ├── app_theme.dart               # palette, light / dark colors, retro_desktop_ui theme builder, text helpers
 │   │   ├── app_widgets.dart             # AppFrame, AppDivider, AppHeading, AppTag, AppTap, square light / dark switcher
-│   │   └── kaleidoscope_pattern.dart    # pattern_box KaleidoscopePainter mirrored into a rosette that turns, zooms and shifts with the mouse
+│   │   ├── kaleidoscope_pattern.dart    # pattern_box KaleidoscopePainter mirrored into a rosette that turns, zooms and shifts with the mouse
+│   │   └── web_pattern.dart             # pattern_box web pattern layer for backgrounds
 │   ├── three/
 │   │   ├── fallback_stage.dart          # plain-flutter tetrahedron, shown when webgl is unavailable or another stage owns the gpu
 │   │   ├── floating_tiles.dart          # glass mosaic link tiles that glide along the screen diagonal
@@ -154,24 +168,38 @@ mobile-apps-server/
 │   │   ├── db_image.dart                # image read from sqlite with in-memory cache
 │   │   ├── db_video.dart                # mp4 player fed from sqlite
 │   │   ├── doc_view.dart                # renderer for doc blocks: text, links, tables, code with copy, cards, accordions
+│   │   ├── duration_scale.dart          # scale chart of application durations (years) for the sequence pages
 │   │   ├── footer.dart                  # liquid_glass_floating_nav bar, document links, copyright
 │   │   ├── geometry_3d.dart             # GeometryStage: rotating TetrahedronGeometry + extruded TextGeometry (three_js / three_js_geometry / three_js_text)
 │   │   ├── gif_stack_carousel.dart      # left-aligned stacked gif card carousel, changes every 4 s, calendar timeline underneath
+│   │   ├── glossary_images.dart         # glossary picture paths and IDE note (widget-side copy of data/glossary_images.dart)
+│   │   ├── glossary_term_bars.dart      # coloured bars for the terms React Native, Flutter, Android, iOS, Blazor
 │   │   ├── jpg_carousel.dart            # main page jpg carousel, calendar timeline underneath
 │   │   ├── liquid_snack.dart            # floating_snackbar success toast at the top, in a liquid glass texture
 │   │   ├── metal_form.dart              # MetalAction / MetalField: metal_shader_fx buttons and text fields for all forms
+│   │   ├── models/
+│   │   │   ├── doc_block.dart           # copy of models/doc_block.dart
+│   │   │   └── product.dart             # copy of models/product.dart
 │   │   ├── observe_action.dart          # observe action with notification badge and the overview / video / database / application cloud buttons
 │   │   ├── page_shell.dart              # shared page frame: app bar, breadcrumb, switcher, footer
+│   │   ├── parallax_frame.dart          # frame whose content shifts with a parallax effect
+│   │   ├── presentation_tab.dart        # NEW: Presentation tab: advanced_graphview version graph with template pictures in the circles, 3D ring of year cards on the 16.jpg panorama, hover button panel (grey frame, closes with ×), enlarged viewer
 │   │   ├── product_auto_slider.dart     # auto slider over all saas products, announced by the top snackbar
-│   │   ├── switch_steps.dart            # 10-step step_progress_indicator under each switch button
+│   │   ├── sequence_image_cards.dart    # image cards for the applications sequence
+│   │   ├── spec_table.dart              # two-column specification table (flutter_advanced_table) with fixed row heights
+│   │   ├── switch_steps.dart            # 10-step step_progress_indicator under each of the five switch buttons
 │   │   ├── switch_toast.dart            # flutter_toast_message_bar toast that names the button just switched to
 │   │   ├── term_search_bar.dart         # term search input / filter widget
 │   │   ├── today_calendar_timeline.dart # calendar_timeline locked to the current date and month
 │   │   └── uneven_curved_nav_bar.dart   # uneven curved navigation bar (from curved_navigation_bar / curved_labeled_navigation_bar), edge path function
 │   ├── app_state.dart                   # palette, light / dark and window style notifiers
-│   ├── main.dart                        # app entry point, sqlite factory setup, route generation
-│   ├── route_paths.dart                 # route constants, all route paths, sitemap xml builder
+│   ├── main.dart                        # app entry point, sqlite factory setup, route generation (incl. /p/<slug>/spec/<version>)
+│   ├── route_paths.dart                 # route constants (history, image glossary, description, versionSpec), all route paths, sitemap xml builder
 │   └── routes.dart                      # re-exports route_paths.dart, adds the navigation helper
+├── packages/
+│   └── scroll_to_word/
+│       ├── lib/scroll_to_word.dart      # local scroll_to_word package: text that scrolls to and highlights a word range
+│       └── pubspec.yaml                 # package manifest (path dependency)
 ├── third_party_licenses/
 │   ├── curved_labeled_navigation_bar_LICENSE.txt  # bsd-2-clause, curved_labeled_navigation_bar
 │   └── curved_navigation_bar_LICENSE.txt          # bsd-2-clause, curved_navigation_bar
@@ -189,10 +217,11 @@ mobile-apps-server/
 │   ├── sitemap.xml                      # all routes, generated
 │   ├── sqflite_sw.js                    # sqlite web worker
 │   └── sqlite3.wasm                     # sqlite for the web build
+├── windows/                             # Windows desktop runner (CMake project, runner, generated plugin registrant)
 ├── analysis_options.yaml                # dart / flutter lint and static analysis rules
 ├── LICENSE                              # repository license
 ├── pubspec.lock                         # locked dependency resolution graph
-├── pubspec.yaml                         # project dependencies and asset declarations
+├── pubspec.yaml                         # project dependencies (incl. advanced_graphview, scroll_to_word) and asset declarations
 ├── README.md                            # project documentation
 ├── schema.sql                           # pages, page_tags, media and page_media table definitions
 └── vercel.json                          # vercel rewrite of every path to /index.html

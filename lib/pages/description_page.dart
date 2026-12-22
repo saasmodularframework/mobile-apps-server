@@ -60,7 +60,7 @@ class _DescriptionPageState extends State<DescriptionPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      txt('JUMP TO', size: 11, spacing: 2, color: AppColors.light),
+                      txt('DIRECT TO', size: 11, spacing: 2, color: AppColors.light),
                       const SizedBox(height: 8),
                       Wrap(
                         spacing: 8,

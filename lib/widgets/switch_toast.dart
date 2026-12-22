@@ -5,9 +5,10 @@ ToastMessageBar? _current;
 
 Color switchAccent(String name) {
   final n = name.toLowerCase();
-  if (n.startsWith('overview')) return const Color(0xFF38BDF8);
-  if (n.startsWith('video')) return const Color(0xFFF72585);
-  if (n.startsWith('database')) return const Color(0xFF52D681);
+  if (n.startsWith('overview')) return const Color(0xFF38BDF8); 
+  if (n.startsWith('presentation')) return const Color(0xFFFF9F1C); 
+  if (n.startsWith('video')) return const Color(0xFFF72585); 
+  if (n.startsWith('database')) return const Color(0xFF52D681); 
   return const Color(0xFFFFD60A); 
 }
 

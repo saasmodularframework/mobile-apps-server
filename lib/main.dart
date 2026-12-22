@@ -10,6 +10,7 @@ import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
 import 'app_state.dart';
 import 'data/applications.dart';
 import 'data/history.dart';
+import 'data/presentation.dart' show isValidVersion;
 import 'pages/about_saas_products.dart';
 import 'pages/application_page.dart';
 import 'pages/description_page.dart';
@@ -23,6 +24,7 @@ import 'pages/not_found_page.dart';
 import 'pages/sample_page.dart';
 import 'pages/section_page.dart';
 import 'pages/specification_page.dart';
+import 'pages/version_spec_page.dart';
 import 'routes.dart';
 import 'theme/app_theme.dart';
 
@@ -113,7 +115,10 @@ Route<void> _onGenerateRoute(RouteSettings settings) {
   } else if (path.startsWith('/p/') && path.length > 3) {
     final parts = path.substring(3).split('/');
     final slug = parts.first;
-    if (parts.length == 2 && parts[1] == 'description') {
+    if (parts.length == 3 && parts[1] == 'spec' && isValidVersion(slug, parts[2])) {
+      title = '${slug.toUpperCase()} \u00B7 v${parts[2]} specification';
+      page = VersionSpecPage(key: ValueKey(path), slug: slug, version: parts[2]);
+    } else if (parts.length == 2 && parts[1] == 'description') {
       title = '${slug.toUpperCase()} \u00B7 Description';
       page = DescriptionPage(key: ValueKey(path), slug: slug);
     } else if (parts.length == 2 && applicationFor(slug, parts[1]) != null) {

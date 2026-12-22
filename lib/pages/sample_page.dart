@@ -7,6 +7,7 @@ import '../routes.dart';
 import '../services/db_service.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_widgets.dart';
+import '../data/presentation.dart' show takeReturnToPresentation;
 import '../widgets/async_body.dart';
 import '../widgets/breadcrumb.dart';
 import '../widgets/db_image.dart';
@@ -15,6 +16,7 @@ import '../widgets/geometry_3d.dart';
 import '../widgets/gif_stack_carousel.dart';
 import '../widgets/observe_action.dart';
 import '../widgets/page_shell.dart';
+import '../widgets/presentation_tab.dart';
 import '../widgets/switch_steps.dart';
 import '../widgets/switch_toast.dart';
 import 'not_found_page.dart';
@@ -36,13 +38,14 @@ class SamplePage extends StatefulWidget {
 
 class _SamplePageState extends State<SamplePage> {
   late Future<_Data> _future;
-  int _tab = 0;
+  late int _tab;
 
-  static const _tabLabels = ['Overview', 'Video', 'Database', 'Applications'];
+  static const _tabLabels = ['Overview', 'Presentation', 'Video', 'Database', 'Applications'];
 
   @override
   void initState() {
     super.initState();
+    _tab = takeReturnToPresentation(widget.slug) ? 1 : 0;
     _future = _load();
   }
 
@@ -61,8 +64,9 @@ class _SamplePageState extends State<SamplePage> {
 
   Widget _tabContent(Product p, _Data d) => switch (_tab) {
         0 => _overview(p),
-        1 => d.videos.isEmpty ? txt('No MP4 stored for this digits.') : DbVideo(media: d.videos.first),
-        2 => _database(p, d),
+        1 => PresentationTab(slug: p.slug),
+        2 => d.videos.isEmpty ? txt('No MP4 stored for this page.', color: AppColors.light) : DbVideo(media: d.videos.first),
+        3 => _database(p, d),
         _ => _applications(p),
       };
 
@@ -71,7 +75,7 @@ class _SamplePageState extends State<SamplePage> {
         title: widget.slug.toUpperCase(),
         crumbs: [
           const Crumb('Home', Routes.home),
-          const Crumb('About Mobile Application Services - Saas Products', Routes.about),
+          const Crumb('About Mobile Application Server - Saas Products', Routes.about),
           Crumb(widget.slug.toUpperCase()),
         ],
         child: AsyncBody<_Data>(
@@ -147,7 +151,7 @@ class _SamplePageState extends State<SamplePage> {
             txt(p.summary, size: 16, weight: FontWeight.w700, color: AppColors.light, height: 1.4),
             const SizedBox(height: 12),
             for (final para in p.body.split('\n\n'))
-              Padding(padding: const EdgeInsets.only(bottom: 10), child: txt(para, height: 1.55)),
+              Padding(padding: const EdgeInsets.only(bottom: 10), child: txt(para, height: 1.55, color: AppColors.light)),
             const SizedBox(height: 6),
             Center(
               child: RetroDesktopButton(
@@ -166,7 +170,7 @@ class _SamplePageState extends State<SamplePage> {
           AppFrame(padding: const EdgeInsets.all(6), child: GeometryStage(key: ValueKey('geo-${p.slug}'), label: p.title, height: 220)),
           const SizedBox(height: 12),
           RetroDesktopCard(
-            title: (isUtilityProduct(p.slug) ? 'Utility digits' : 'Applications').toUpperCase(),
+            title: (isUtilityProduct(p.slug) ? 'Utility pages' : 'Applications').toUpperCase(),
             child: RetroDesktopWell(
               child: RetroDesktopList(
                 children: [
@@ -200,13 +204,13 @@ class _SamplePageState extends State<SamplePage> {
                 txt(p.summary, size: 16, weight: FontWeight.w700, color: AppColors.light, height: 1.4),
                 const SizedBox(height: 12),
                 for (final para in p.body.split('\n\n'))
-                  Padding(padding: const EdgeInsets.only(bottom: 10), child: txt(para, height: 1.55)),
+                  Padding(padding: const EdgeInsets.only(bottom: 10), child: txt(para, height: 1.55, color: AppColors.light)),
               ],
             ),
           ),
           const SizedBox(height: 12),
           RetroDesktopCard(
-            title: ('Media rows on this digits').toUpperCase(),
+            title: ('Media rows on this page').toUpperCase(),
             child: RetroDesktopWell(
               child: RetroDesktopList(
                 children: [
