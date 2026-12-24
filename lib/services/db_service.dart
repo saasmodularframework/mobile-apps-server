@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show debugPrint, listEquals;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
@@ -26,7 +27,32 @@ class Db {
       onTimeout: () => throw Exception('SQLite did not start. On web run: dart run sqflite_common_ffi_web:setup'),
     );
     await _seedIfEmpty(d);
+    await _refreshImages(d);
     return d;
+  }
+
+  static Future<void> _refreshImages(Database d) async {
+    for (var n = 1; n <= kGlossaryImageCount; n++) {
+      final path = glossaryImagePath(n);
+      final name = path.split('/').last;
+      try {
+        final fresh = await _asset(path);
+        final rows = await d.query('media', columns: ['bytes'], where: 'name = ?', whereArgs: [name], limit: 1);
+        if (rows.isEmpty) {
+          await d.insert('media', {
+            'kind': 'jpg',
+            'name': name,
+            'mime': 'image/jpeg',
+            'bytes': fresh,
+            'created': DateTime.now().millisecondsSinceEpoch,
+          });
+        } else if (!listEquals(rows.first['bytes'] as List<int>, fresh)) {
+          await d.update('media', {'bytes': fresh}, where: 'name = ?', whereArgs: [name]);
+        }
+      } catch (e) {
+        debugPrint('Could not refresh $path: $e');
+      }
+    }
   }
 
   static Future<void> _upgrade(Database d, int oldVersion, int newVersion) async {
