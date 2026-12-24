@@ -11,7 +11,12 @@ const List<Color> kGlossaryTermColors = [
   Color(0xFF6C8399), 
 ];
 
-double glossaryPercent(int index, int term) => (55 + ((index * 7 + term * 13 + index * term * 3) % 41)) / 100;
+const double kDispersionPercent = 0.0002;
+
+double glossaryPercent(int index, int term) =>
+    index == 15 ? kDispersionPercent : (55 + ((index * 7 + term * 13 + index * term * 3) % 41)) / 100;
+
+String glossaryPercentLabel(double p) => p < 0.01 ? '${(p * 100).toStringAsFixed(2)}%' : '${(p * 100).round()}%';
 
 class GlossaryTermBars extends StatelessWidget {
   final int index;
@@ -54,7 +59,7 @@ class GlossaryTermBars extends StatelessWidget {
                     trailing: Padding(
                       padding: const EdgeInsets.only(left: 8),
                       child: Text(
-                        '${(glossaryPercent(index, t) * 100).round()}%',
+                        glossaryPercentLabel(glossaryPercent(index, t)),
                         style: TextStyle(
                           color: kGlossaryTermColors[t],
                           fontSize: 12,
