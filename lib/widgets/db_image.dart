@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter/widgets.dart';
 
 import '../services/db_service.dart';
@@ -31,7 +32,10 @@ class DbImage extends StatelessWidget {
           fit: fit,
           cacheWidth: cacheWidth,
           gaplessPlayback: true,
-          errorBuilder: (_, _, _) => placeholder,
+          errorBuilder: (_, error, _) {
+            debugPrint('Image $id could not be decoded: $error');
+            return placeholder;
+          },
         );
       },
     );
