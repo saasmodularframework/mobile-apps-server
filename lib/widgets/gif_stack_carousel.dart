@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter/widgets.dart';
 import 'package:stacked_card_carousel/stacked_card_carousel.dart';
 
+import '../data/glossary_images.dart';
 import '../models/product.dart';
 import '../services/db_service.dart';
 import '../theme/app_theme.dart';
@@ -42,7 +43,9 @@ class _GifStackCarouselState extends State<GifStackCarousel> {
 
   Future<List<_Gif>> _load() async {
     final slug = widget.slug;
-    final refs = slug == null ? await Db.allMedia(kind: 'gif') : await Db.mediaFor(slug, 'gif');
+    final gifRefs = slug == null ? await Db.allMedia(kind: 'gif') : await Db.mediaFor(slug, 'gif');
+    final dispersion = await Db.mediaByName(glossaryImagePath(kGlossaryImageCount).split('/').last);
+    final refs = [...gifRefs, if (dispersion != null) dispersion];
     final gifs = <_Gif>[for (final r in refs) _Gif(r, await Db.bytes(r.id))];
     if (mounted && gifs.length > 1) _startTimer(gifs.length);
     return gifs;
@@ -104,7 +107,7 @@ class _GifStackCarouselState extends State<GifStackCarousel> {
                 ),
               ),
               ),
-              txt('${gifs.length} GIFS FROM SQLITE  \u00B7  CARD ${roman(_index + 1)}',
+              txt('${gifs.length} CARDS FROM SQLITE  \u00B7  CARD ${roman(_index + 1)}',
                   size: 11, spacing: 2, color: AppColors.light, align: TextAlign.left),
               const SizedBox(height: 10),
               const SizedBox(width: 340, child: TodayCalendarTimeline()),

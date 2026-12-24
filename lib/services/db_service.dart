@@ -5,6 +5,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
+import '../data/glossary_images.dart';
 import '../data/products_seed.dart';
 import '../models/product.dart';
 
@@ -20,7 +21,7 @@ class Db {
 
   static Future<Database> _openAndSeed() async {
     final path = p.join(await getDatabasesPath(), 'saas.db');
-    final d = await openDatabase(path, version: 4, onCreate: _create, onUpgrade: _upgrade).timeout(
+    final d = await openDatabase(path, version: 5, onCreate: _create, onUpgrade: _upgrade).timeout(
       const Duration(seconds: 10),
       onTimeout: () => throw Exception('SQLite did not start. On web run: dart run sqflite_common_ffi_web:setup'),
     );
@@ -65,7 +66,11 @@ class Db {
     final jpgs = <String, Uint8List>{};
     for (var i = 1; i <= gifCount; i++) {
       gifs['${_two(i)}.gif'] = await _asset('assets/gifs/${_two(i)}.gif');
-      jpgs['${_two(i)}.jpg'] = await _asset('assets/images/${_two(i)}.jpg');
+    }
+
+    for (var n = 1; n <= kGlossaryImageCount; n++) {
+      final path = glossaryImagePath(n);
+      jpgs[path.split('/').last] = await _asset(path);
     }
     final videos = <String, Uint8List>{
       'reel.mp4': await _asset('assets/videos/reel.mp4'),
@@ -172,6 +177,12 @@ class Db {
         'JOIN media m ON m.id = pm.media_id WHERE pm.slug = ? AND m.kind = ? ORDER BY pm.position',
         [slug, kind]);
     return rows.map(_ref).toList();
+  }
+
+  static Future<MediaRef?> mediaByName(String name) async {
+    final d = await db;
+    final rows = await d.rawQuery('SELECT id, kind, name, length(bytes) AS size FROM media WHERE name = ?', [name]);
+    return rows.isEmpty ? null : _ref(rows.first);
   }
 
   static Future<List<MediaRef>> allMedia({String? kind}) async {

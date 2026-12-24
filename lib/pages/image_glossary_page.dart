@@ -60,6 +60,8 @@ class ImageGlossaryPage extends StatelessWidget {
                           children: [
                             txt((i + 1).toString().padLeft(2, '0'),
                                 size: 22, weight: FontWeight.w700, color: AppColors.light, keepCase: true),
+                            if (glossaryTitle(i) != null)
+                              txt(glossaryTitle(i)!, size: 15, weight: FontWeight.w700, color: AppColors.light, keepCase: true),
                             const SizedBox(height: 4),
                             txt(kGlossaryNote, size: 12, color: AppColors.light, keepCase: true),
                           ],

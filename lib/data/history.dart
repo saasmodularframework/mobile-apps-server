@@ -1,3 +1,4 @@
+import 'glossary_images.dart';
 import 'products_seed.dart';
 
 
@@ -83,6 +84,7 @@ final List<HistoryEntry> kHistory = [
   _fromSeed('repairs-application', 'repairs-application'),
   _fromSeed('vr-repair-application', 'vr-repair-application'),
   _fromSeed('ar-repair-application', 'ar-repair-application'),
+  _fromSeed('dispersion', 'dispersion'),
 ];
 
 int get historyFirstYear => kHistory.map((e) => e.startYear).reduce((a, b) => a < b ? a : b);
@@ -124,6 +126,5 @@ String historyImageAsset(HistoryEntry e) {
   final slug = e.productSlug;
   final seed = slug == null ? -1 : seedProducts.indexWhere((p) => p.slug == slug);
   final i = seed >= 0 ? seed : kHistory.indexOf(e);
-  final n = (i % kOriginalProducts) + 1;
-  return 'assets/images/${n.toString().padLeft(2, '0')}.jpg';
+  return glossaryImagePath((i % kOriginalProducts) + 1);
 }
