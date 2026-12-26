@@ -219,7 +219,7 @@ class _ProductCard extends StatelessWidget {
             maxLines: 2,
           ),
           subtitle: txt(
-            'DIGITS ${product.position + 1} / 50',
+            'SAAS ${product.position + 1} / 50',
             size: 10,
             spacing: 2,
           ),

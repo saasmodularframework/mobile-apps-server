@@ -23,7 +23,7 @@ const List<SeedProduct> seedProducts = [
   SeedProduct('VR-REPAIR-APPLICATION', '™', '1.0', 2021, 'IOS ANDROID', 'step-by-step 3D virtual reality diagnostic and assembly guides'),
   SeedProduct('AR-REPAIR-APPLICATION', '™', '1.0', 2021, 'IOS ANDROID', 'real-time augmented reality hardware overlays and spatial annotations'),
   SeedProduct('API DEPLOYMENT', '', '2.7', 2021, 'IOS REACT FLUTTER ANDROID DOTNET SERVICES SERVERLESS', 'automated API deployments across dedicated containers and serverless runtimes'),
-  SeedProduct('DISPERSION', '™', '1.0', 2026, 'REACT-NATIVE FLUTTER ANDROID IOS BLAZOR', 'dispersion analysis of application metrics: variance, standard deviation and spread per platform'),
+  SeedProduct('TERRAIN-BLUEPRINTS', '™', '1.0', 2026, 'REACT-NATIVE FLUTTER ANDROID IOS BLAZOR', 'dispersion analysis of application metrics: variance, standard deviation and spread per platform'),
   SeedProduct('TEMPLATE MODULE 15', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
   SeedProduct('TEMPLATE MODULE 16', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),
   SeedProduct('TEMPLATE MODULE 17', '', '2.0', 2026, 'REACT FLUTTER ANDROID SWIFTUI DOTNET', 'template module description'),

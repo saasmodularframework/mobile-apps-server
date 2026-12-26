@@ -9,7 +9,7 @@ String glossaryImagePath(int number) {
   return '$kGlossaryImageDir/${file.toString().padLeft(2, '0')}.$kGlossaryImageExt';
 }
 
-String? glossaryTitle(int index) => index == 15 ? 'dispersion\u2122' : null;
+String? glossaryTitle(int index) => index == 15 ? 'terrain-blueprints\u2122' : null;
 
 final List<String> kGlossaryImages = [
   for (var n = 1; n <= kGlossaryImageCount; n++) glossaryImagePath(n),

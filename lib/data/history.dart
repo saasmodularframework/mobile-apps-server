@@ -84,7 +84,7 @@ final List<HistoryEntry> kHistory = [
   _fromSeed('repairs-application', 'repairs-application'),
   _fromSeed('vr-repair-application', 'vr-repair-application'),
   _fromSeed('ar-repair-application', 'ar-repair-application'),
-  _fromSeed('dispersion', 'dispersion'),
+  _fromSeed('terrain-blueprints', 'terrain-blueprints'),
 ];
 
 int get historyFirstYear => kHistory.map((e) => e.startYear).reduce((a, b) => a < b ? a : b);
